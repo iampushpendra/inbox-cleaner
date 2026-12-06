@@ -22,11 +22,13 @@ def load_queue(topics_path: Path = TOPICS_PATH) -> Optional[dict]:
             path = draft
         if not check_readiness(path, repo_root=root):
             return dict(topic, action="publish")
+    # Review existing drafts before drafting new ones, so a daily run publishes
+    # the backlog instead of stockpiling drafts nobody has reviewed.
     for topic in pending:
-        if not (root / "internal/blog-drafts" / f'{topic["slug"]}.html').exists():
-            return dict(topic, action="draft")
+        if (root / "internal/blog-drafts" / f'{topic["slug"]}.html').exists():
+            return dict(topic, action="review")
     if pending:
-        return dict(pending[0], action="review")
+        return dict(pending[0], action="draft")
     return None
 
 

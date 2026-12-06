@@ -30,9 +30,9 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   exit 1
 fi
 
-# Process up to 3 blogs per day, prioritized by priority level
+# Process up to 5 blogs per day, prioritized by priority level
 published=0
-max_blogs=3
+max_blogs=5
 
 for ((i=1; i<=max_blogs; i++)); do
   # Select topic: prioritize by priority level (1 first, then 2), using original publish_blog.py logic
@@ -47,15 +47,11 @@ for ((i=1; i<=max_blogs; i++)); do
   export BLOG_JOB_ACTION="${selection%% *}"
   export BLOG_JOB_SLUG="${selection#* }"
   slug="$BLOG_JOB_SLUG"
-  if [ "$BLOG_JOB_ACTION" = "review" ]; then
-    echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ) Pending drafts await evidence review; nothing ready to publish ===" >> scripts/daily_publish.log
-    break
-  fi
 
-  if ! /Users/pushpendrasingh/.local/bin/claude -p "$(cat scripts/daily_publish_prompt.md)" \
-    --allowedTools "Bash Read Write Edit Glob Grep" \
+  if ! opencode run --standalone -m omniroute/free --auto \
+    "$(cat scripts/daily_publish_prompt.md)" \
     >> scripts/daily_publish.log 2>&1; then
-    notify_failure "claude publish run failed (check auth: run 'claude' interactively to re-login if session expired)"
+    notify_failure "opencode publish run failed (check OmniRoute: launchctl kickstart gui/\$(id -u)/com.omniroute.autostart)"
     break
   fi
 
