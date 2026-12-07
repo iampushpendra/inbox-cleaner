@@ -77,6 +77,18 @@ for ((i=1; i<=max_blogs; i++)); do
     continue
   fi
 
+  # The agent may defer an overlapping draft instead of publishing it; that is
+  # a successful outcome, not a missing post.
+  status=$(python3 -c "
+import json
+topics = json.loads(open('scripts/blog-topics.json').read())
+print(next((t['status'] for t in topics if t['slug'] == '$slug'), 'unknown'))
+")
+  if [ "$status" = "deferred" ]; then
+    echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ) Deferred as overlap: $slug ===" >> scripts/daily_publish.log
+    continue
+  fi
+
   # A zero CLI exit status can still be a refusal or incomplete generation.
   # Confirm the selected article is committed on the remote before reporting success.
   if ! git fetch origin main >> scripts/daily_publish.log 2>&1 ||
@@ -86,18 +98,6 @@ for ((i=1; i<=max_blogs; i++)); do
     break
   fi
 
-  # Mark as published in the topic queue
-  python3 -c "
-import json
-from pathlib import Path
-TOPICS_PATH = Path('scripts/blog-topics.json')
-topics = json.loads(TOPICS_PATH.read_text())
-for topic in topics:
-    if topic['slug'] == '$slug':
-        topic['status'] = 'published'
-        break
-TOPICS_PATH.write_text(json.dumps(topics, indent=2) + '\n'
-"
   echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ) Blog $i published: $slug ===" >> scripts/daily_publish.log
   published=$((published + 1))
 done
