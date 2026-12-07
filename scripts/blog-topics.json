@@ -1845,7 +1845,7 @@
     "slug": "gmail-counts-vs-storage-by-sender",
     "target_query": "does the sender with the most gmail emails use the most storage",
     "eyebrow": "Gmail Storage",
-    "status": "pending",
+    "status": "published",
     "cluster": "size",
     "answer_angle": "Contrast counts with message bytes using a small worked example; explain the extension cannot report reclaimed GB.",
     "priority": 1,
