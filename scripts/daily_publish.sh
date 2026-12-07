@@ -48,10 +48,21 @@ for ((i=1; i<=max_blogs; i++)); do
   export BLOG_JOB_SLUG="${selection#* }"
   slug="$BLOG_JOB_SLUG"
 
-  if ! opencode run --standalone -m omniroute/free --auto \
-    "$(cat scripts/daily_publish_prompt.md)" \
-    >> scripts/daily_publish.log 2>&1; then
-    notify_failure "opencode publish run failed (check OmniRoute: launchctl kickstart gui/\$(id -u)/com.omniroute.autostart)"
+  # Free OpenCode models, tried in order until one completes the run.
+  agent_ok=0
+  for model in opencode/deepseek-v4.1-flash-free \
+               opencode/seaglass-alpha-free \
+               opencode/mimo-v2.6-flash-free; do
+    if opencode run --standalone -m "$model" --auto \
+      "$(cat scripts/daily_publish_prompt.md)" \
+      >> scripts/daily_publish.log 2>&1; then
+      agent_ok=1
+      break
+    fi
+    echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ) $model failed; trying next free model ===" >> scripts/daily_publish.log
+  done
+  if [ "$agent_ok" -ne 1 ]; then
+    notify_failure "every free model failed for $slug"
     break
   fi
 

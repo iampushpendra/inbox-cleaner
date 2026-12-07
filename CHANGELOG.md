@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning: see `VERSION` file (semver, no `package.json` — this isn't a Node/build project).
 
+## [Unreleased]
+
+### Editorial pipeline
+
+- The daily blog job now writes with OpenCode's free models (`opencode/deepseek-v4.1-flash-free`, falling back to `seaglass-alpha-free` then `mimo-v2.6-flash-free`) instead of `claude -p`, runs once a day at 09:00 and publishes up to 5 articles per run. OmniRoute's free routing was tried and rejected: its combo lands on gemini-3.1-flash-lite and its `oc/*` upstreams return 400/429.
+- Topic selection reviews existing drafts before drafting new ones, so a daily run works through the reviewed backlog instead of stockpiling unreviewed drafts.
+- A scheduled run may now perform a real source review and promote its own evidence record to `publish_ready` before publishing; a draft that fails review is deferred so the queue keeps moving.
+- No product or extension version change — `product_manifest_version` stays 3.4.0, so existing evidence records remain valid.
+
 ## [3.4.0] - 2026-10-27
 
 ### Extension — account-bound cleanup, exact review counts, protections and receipts
