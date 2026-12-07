@@ -1787,7 +1787,7 @@
     "slug": "gmail-delete-from-sender-keep-recent",
     "target_query": "how to delete emails from one sender but keep recent emails",
     "eyebrow": "Sender Cleanup",
-    "status": "pending",
+    "status": "published",
     "cluster": "sender",
     "answer_angle": "Combine from and age criteria in native Gmail and explain why extension sender-wide removal cannot preserve this scope.",
     "priority": 2,

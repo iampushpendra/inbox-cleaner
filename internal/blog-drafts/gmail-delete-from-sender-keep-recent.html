@@ -16,7 +16,7 @@
     "@type": "Article",
     "headline": "How to Delete Emails from One Sender but Keep Recent Ones in Gmail",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-07",
     "author": { "@type": "Organization", "name": "Inbox Cleaner" },
     "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
   }
@@ -74,7 +74,7 @@
   <div class="blog-wrap">
     <span class="blog-eyebrow">Sender Cleanup</span>
     <h1 class="blog-h1">How to Delete Emails from One Sender but Keep Recent Ones in Gmail</h1>
-    <p class="blog-meta">Updated October 2026 · 4 min read</p>
+    <p class="blog-meta">Updated December 2026 · 4 min read</p>
 
     <div class="blog-body">
 
@@ -94,7 +94,7 @@
         <tbody>
           <tr><td>The last 30 days</td><td><code>from:sender@example.com older_than:30d</code></td><td><code>from:sender@example.com newer_than:30d</code></td><td>The cutoff rolls forward each day, so the same search finds more mail next week.</td></tr>
           <tr><td>The last 3 months</td><td><code>from:sender@example.com older_than:3m</code></td><td><code>from:sender@example.com newer_than:3m</code></td><td>Same rolling cutoff. Google doesn't document how many days a month counts as, so expect small differences near the boundary.</td></tr>
-          <tr><td>Everything from this year</td><td><code>from:sender@example.com before:2026/01/01</code></td><td><code>from:sender@example.com after:2025/12/31</code></td><td>A fixed date doesn't move. Change it yourself when the year changes.</td></tr>
+          <tr><td>Everything from this year</td><td><code>from:sender@example.com before:2026/01/01</code></td><td><code>from:sender@example.com after:2025/12/31</code></td><td>A fixed date doesn't move. Gmail doesn't say whether the boundary date is included, so check any 31 December and 1 January mail by hand.</td></tr>
           <tr><td>Roughly the latest 20 emails</td><td><code>from:sender@example.com before:YYYY/MM/DD</code>, using the date of the 20th newest email</td><td><code>from:sender@example.com after:YYYY/MM/DD</code></td><td>Gmail has no operator for "the last N emails". You turn a count into a date by hand, and emails sent on the boundary day can land on either side.</td></tr>
           <tr><td>Recent mail plus anything you starred</td><td><code>from:sender@example.com older_than:3m -is:starred</code></td><td><code>from:sender@example.com is:starred</code></td><td>Google warns that conversations with excluded criteria may still appear. Check the starred search before you trash anything.</td></tr>
         </tbody>
@@ -122,10 +122,10 @@
       </div>
 
       <h2>Can a sender cleanup extension keep recent emails?</h2>
-      <p>Not Inbox Cleaner. It runs in an open Gmail tab in desktop Chrome, ranks senders by email count, and moves all the selected senders' mail to Trash, including archived mail. It does not carry over a date, starred, category or size limit from a search you ran. So for this job, where recent mail must stay, use the native Gmail search above. The extension fits when you want a sender gone completely, such as a newsletter you no longer read. Its counts are email counts, not storage size.</p>
+      <p>Not with a rolling rule. Inbox Cleaner, as published in the Chrome Web Store, runs in an open Gmail tab in desktop Chrome, ranks senders by email count, and moves a selected sender's mail to Trash, including archived mail. It has no "last 3 months" or "latest 20 emails" setting, and it does not carry a date, starred, category or size limit over from a search you ran. So for the keep rules in the table above, use the native Gmail search and rerun it as the cutoff moves. The extension fits when the sender can go entirely, such as a newsletter you no longer read. Its counts are email counts, not storage size.</p>
       <p>If the old mail is history you might want later, rather than clutter, consider archiving instead. The <a href="../blog/gmail-archive-vs-delete.html">Gmail archive vs delete guide</a> explains what each one does to storage and search.</p>
 
-      <p>Source review: 19 October 2026. The operators, the conversation-matching caveat, the select-all link, the "Delete this message" option, conversation view settings and the 30-day Trash window were checked against the linked Google help pages for Gmail on a computer. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
+      <p>Source review: 7 December 2026. The operators, the conversation-matching caveat, the select-all link, the "Delete this message" option, conversation view settings and the 30-day Trash window were checked against the linked Google help pages for Gmail on a computer. The extension paragraph was checked against the published Chrome Web Store listing and its packaged build. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
 
       <h2>Frequently asked questions</h2>
       <div class="faq-list">

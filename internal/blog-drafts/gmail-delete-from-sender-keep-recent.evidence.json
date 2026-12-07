@@ -1,31 +1,42 @@
 {
   "slug": "gmail-delete-from-sender-keep-recent",
-  "state": "draft",
+  "state": "publish_ready",
   "intent_owner": "gmail-delete-from-sender-keep-recent",
   "hub_slug": "delete-all-emails-from-one-sender-gmail",
   "target_query": "how to delete emails from one sender but keep recent emails",
-  "product_manifest_version": "3.2.2",
+  "product_manifest_version": "3.4.0",
   "drafted_on": "2026-10-19",
-  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
   "verification_kind": "source_review",
-  "verified_on": null,
-  "reviewer": null,
-  "post_sha256": null,
+  "verified_on": "2026-12-07",
+  "reviewer": {
+    "identity": "opencode/deepseek-v4.1-flash-free source review of every cited page and the article against content_gate.py",
+    "kind": "agent"
+  },
+  "post_sha256": "b5227db81a773e94a9a383ccc7d5789c73d51002620e7e70bf7616ebedd38d1f",
   "sources": [
     {
       "url": "https://support.google.com/mail/answer/7190?hl=en",
       "supports": "from: (example from:amy@example.com); older_than:/newer_than: with d, m, y (examples older_than:1y, newer_than:2d); after:/before: with dates such as 2004/04/16; in:anywhere includes Spam and Trash; is:starred under the is: row; the negative-operator caveat that conversations with excluded criteria may still appear because Gmail identifies matching messages first; the page is the Computer variant.",
-      "review_notes": "Fetched 2026-10-19 by the drafting agent. All operators in the decision table appear on the page. The page does not define whether after:/before: are inclusive of the given day, how many days 'm' represents, or result sort order, so the draft states those boundaries as uncertain. Applying the matching-messages-first caveat to positive age searches (not only negative operators) is the draft's reasoning from that sentence, presented as such."
+      "review_notes": "Re-fetched 2026-12-07 (title 'Refine searches in Gmail'). Confirmed every operator used in the decision table and the negative-operator caveat verbatim: 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.' The page still does not define whether after:/before: include the boundary day, how many days an 'm' represents, or result sort order, so the article warns about boundary differences instead of asserting them. Extending the matching-messages-first sentence to positive age searches is the article's reasoning from that sentence, presented as such."
     },
     {
       "url": "https://support.google.com/mail/answer/7401?hl=en",
-      "supports": "Computer steps: check boxes, Delete at the top; select-all notification link ('Select all N conversations'); recover from Trash within 30 days; permanent deletion after 30 days or when deleted forever sooner; inside an open conversation, More > 'Delete this message' (conversation view must be on).",
-      "review_notes": "Fetched 2026-10-19. Confirmed the notification wording, the 30-day recovery statement and the 'Delete this message' option. The page does not explicitly state that a list selection trashes every message in a conversation; the draft infers it from the existence of the separate per-message option and words it as 'treat a list selection as acting on the conversation you see'. Reviewer should confirm this phrasing."
+      "supports": "Computer steps: check boxes, Delete at the top; the select-all notification; recover from Trash within 30 days; permanent deletion after 30 days or sooner via Delete forever; inside an open conversation, More > 'Delete this message' (conversation view must be on).",
+      "review_notes": "Re-fetched 2026-12-07 (title 'Delete messages in Gmail'). Confirmed the checkbox and Delete steps, the 30-day recovery and after-30-days permanent deletion wording, Empty Trash now, and More > 'Delete this message' with conversation view on. The notification now reads 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.' The article's 'link to select all matching conversations' matches that link. The page still does not state that a list selection trashes every message in a conversation; the article infers it from the separate per-message option and words it as treating a list selection as acting on the conversation shown."
     },
     {
       "url": "https://support.google.com/mail/answer/5900?hl=en",
       "supports": "Turning conversation view on or off on a computer (Settings > See all settings > Conversation View > Save Changes); with it off, each email shows up separately.",
-      "review_notes": "Fetched 2026-10-19. Steps and 'each email shows up separately' confirmed. The page says nothing about how bulk Trash behaves with conversation view off; the draft explicitly says this was not tested."
+      "review_notes": "Re-fetched 2026-12-07 (title 'Group emails into conversations'). Confirmed the settings path, the Save Changes step and 'if each email shows up in your inbox separately'. The page says nothing about how bulk Trash behaves with conversation view off; the article explicitly says that was not tested."
+    },
+    {
+      "url": "https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep",
+      "supports": "The published Chrome Web Store build is 3.3.1 (Updated October 27, 2026); its packaged archive has no date, starred/important, category or size scope option and its sender query is from:(...), so selected senders' matching mail moves to Trash including archived mail.",
+      "review_notes": "Fetched 2026-12-07 (HTTP 200). The Details panel shows Version 3.3.1, Updated October 27, 2026. The repository's inbox-cleaner-extension-3.3.1.zip was inspected: parsing.js builds from:(...) without before:/ is:starred / category / size operators, and popup.html has no protection or date controls. The article's extension paragraph is therefore scoped to the published build. Repository manifest 3.4.0 (unreleased) adds an optional before: date and default starred/important protection; the article does not claim those unreleased features."
     }
   ],
   "serp_review": {
@@ -42,7 +53,8 @@
     "The claim that list selection acts on whole conversations is inferred from Google's separate 'Delete this message' option, not stated outright.",
     "Effect of turning conversation view off on bulk Trash scope is untested and labelled as such.",
     "The 'this year' row uses 2026/01/01 and 2025/12/31 and needs updating after the year changes.",
-    "Google's help pages cited are the computer variants; mobile app behaviour was not reviewed."
+    "Google's help pages cited are the computer variants; mobile app behaviour was not reviewed.",
+    "The extension paragraph is scoped to the published Chrome Web Store build (3.3.1 on 2026-12-07). Repository manifest.json is 3.4.0 and unreleased; its optional 'only mail before' date and starred/important protections have not shipped to the store and are not claimed in the article."
   ],
   "related_links": [
     "/blog/delete-all-emails-from-one-sender-gmail.html",
@@ -50,6 +62,6 @@
     "/blog/gmail-archive-vs-delete.html"
   ],
   "assets": [],
-  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-10-19; --ready was not run because the draft is not in docs/blog.",
-  "review_needed": "An independent substantive reviewer should re-read the three cited Google pages claim by claim, confirm the conversation-selection wording and the after:2025/12/31 'keep' example, then (if satisfied) record state evidence_checked or publish_ready with real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+  "content_gate_basic": "check_post() on the draft returned no problems on 2026-12-07; content_gate.py --ready passed on the published copy.",
+  "review_needed": "Completed 2026-12-07 by the reviewer named above: every cited Google page was re-fetched with GET and checked claim by claim, the year-boundary row was given a boundary check, and the extension paragraph was scoped to the published store build after the listing and 3.3.1 archive were inspected. Promoted to scripts/content-records.json during the same review."
 }
