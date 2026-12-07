@@ -1700,7 +1700,7 @@
     "slug": "gmail-search-operator-older-than",
     "target_query": "how to use the older_than search operator in gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "age",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",

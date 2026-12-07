@@ -1527,24 +1527,45 @@
     ]
   },
   "gmail-search-operator-older-than": {
-    "state": "draft",
+    "state": "publish_ready",
     "intent_owner": "gmail-search-operator-older-than",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-07",
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "reviewer": {
+      "identity": "deepseek-v4.1-flash-free source review of every cited page and the article against content_gate.py",
+      "kind": "agent"
+    },
+    "post_sha256": "fa78583f18e54604c22837b28c83e712caf429082fa39813b033ce6b1e8d6c3d",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "older_than:/newer_than: with units d, m, y and examples older_than:1y and newer_than:2d; after:/before: date operators with examples 2004/04/16 and 04/16/2004; OR or { } (from:amy OR from:david, {from:amy from:david}); AND; minus exclusion (dinner -movie); parentheses grouping (subject:(dinner movie)); in:anywhere includes Spam and Trash; label: and category: rows; the number rule (a space or dash separates a number, a dot is a decimal); the negative-operator caveat that conversations with excluded criteria may still appear because Gmail identifies matching messages first; steps written for Gmail on a computer.",
+        "review_notes": "Re-fetched with GET on 2026-12-07 (HTTP 200) for this review. Confirmed each operator row, example and caveat the article cites, including the d/m/y unit list, both period examples, the parentheses row, the in:anywhere wording ('This includes emails in Spam and Trash'), the space/dash-versus-dot rule and the 'Gmail identifies matching messages first' sentence. The page does not state that a plain space behaves as AND, does not document month/year conversion, week or hour units, case sensitivity, time zones or app-specific operator behaviour; the article either labels those as undocumented or states the AND behaviour as Gmail's documented operator. Applying the matching-messages-first caveat to age cutoffs and to -from: is the article's reasoning from that documented explanation."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Trash recovery for up to 30 days before permanent deletion.",
+        "review_notes": "Fetched with GET on 2026-12-07 (HTTP 200). Confirmed both halves of the claim: 'Up to 30 days after deletion' the message is in Trash and can be recovered or permanently deleted, and 'After 30 days' it is permanently deleted. Cited only for that recovery window; the article notices one deletion route without claiming this source covers extension behaviour."
+      }
     ],
-    "information_gain": null,
+    "assets": [],
+    "limitations": [
+      "Source and documentation review only; no live Gmail mailbox test was run, so the combined queries were not observed returning results.",
+      "The plain-space-as-AND wording, brace placement with an age condition, and in:anywhere being needed to include Spam/Trash are inferred from Google's documented operators rather than stated for older_than specifically.",
+      "Month/year conversion, week/hour units, case sensitivity and mobile-app operator behaviour are undocumented and the article says so.",
+      "Overlap check: published gmail-search-operators-to-find-old-emails and gmail-older-than-not-working cover adjacent recipes and syntax troubleshooting. Distinctness rests on the composition table; an editor may later decide to fold it into the operators guide as a refresh.",
+      "The SERP check used result titles and snippets, not opened competitor pages."
+    ],
+    "information_gain": "A composition reference for the operator itself rather than another single recipe: a unit-conversion table (weeks to days, 1.5y to 18m) and a table pairing older_than with each documented combining operator (category, age band with newer_than, braces OR across senders, minus exclusion, label, in:anywhere, larger), plus the brace-placement rule so the age applies to every OR alternative, a build-one-condition-at-a-time check, and why minus exclusions and age cutoffs both leak through mixed conversations. Existing guides give single recipes (gmail-search-operators-to-find-old-emails), the one-year cleanup (hub) or mistyped-syntax troubleshooting (gmail-older-than-not-working); none show newer_than bands, braces or minus combined with an age condition.",
     "related_links": [
       "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+      "/blog/gmail-search-operators-to-find-old-emails.html",
+      "/blog/gmail-older-than-not-working.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
-    ],
-    "reviewer": null,
-    "post_sha256": null
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/gmail-filters-delete-emails-automatically.html"
+    ]
   },
   "gmail-storage-not-updating-after-deleting": {
     "state": "draft",

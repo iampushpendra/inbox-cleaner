@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://inbox-cleaner.vercel.app/</loc></url>
-  <url><loc>https://inbox-cleaner.vercel.app/blog/</loc><lastmod>2026-10-17</lastmod></url>
+  <url><loc>https://inbox-cleaner.vercel.app/blog/</loc><lastmod>2026-10-18</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/privacy.html</loc></url>
   <url><loc>https://inbox-cleaner.vercel.app/tools/gmail-cleanup-search-builder/</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/tools/gmail-storage-troubleshooter/</loc><lastmod>2026-10-17</lastmod></url>
+  <url><loc>https://inbox-cleaner.vercel.app/blog/gmail-search-operator-older-than.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/blog/delete-zoom-meeting-emails-gmail.html</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/blog/gmail-bulk-delete-not-working.html</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/blog/gmail-older-than-not-working.html</loc><lastmod>2026-12-07</lastmod></url>
