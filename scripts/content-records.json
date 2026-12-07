@@ -1690,24 +1690,63 @@
     "assets": []
   },
   "gmail-delete-old-promotions-keep-recent": {
-    "state": "draft",
+    "state": "publish_ready",
     "intent_owner": "gmail-delete-old-promotions-keep-recent",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-07",
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "reviewer": {
+      "identity": "opencode/deepseek-v4.1-flash-free source review of every cited page and the article against content_gate.py",
+      "kind": "agent"
+    },
+    "post_sha256": "8410a63cd5a73ec427d0ba6d6e6e99a4fa1447b328f8c9e2c49e2aa6197ceaed",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "category:promotions (category: row); older_than:/newer_than: with d, m, y; after:/before: with dates such as 2004/04/16; OR and curly braces {from:amy from:david} meaning any of these; in:archive ('Search for archived messages'); in:anywhere includes Spam and Trash; the caveat that Gmail identifies matching messages first. Computer variant.",
+        "review_notes": "Re-fetched 2026-12-07 (HTTP 200, title 'Refine searches in Gmail - Computer'). Confirmed every operator used in the table and steps, the braces example, in:archive, in:anywhere including Spam and Trash, and the sentence 'Gmail identifies matching messages first'. The page still does not define the day length of 'm', whether before:/after: include the boundary day, or whether category: searches include archived mail, so the article labels each as undocumented. The article presents the mixed-conversation caveat as reasoning from Google's sentence, not as a quote about positive age searches."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Computer steps: check boxes, Delete at the top; the select-all notification ('All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'); 'Up to 30 days after deletion' recovery and 'After 30 days: The message is permanently deleted'; More > 'Delete this message' inside an open conversation.",
+        "review_notes": "Re-fetched 2026-12-07 (HTTP 200, title 'Delete messages in Gmail - Computer'). Confirmed the checkbox and Delete steps, the notification wording and link, the 30-day recovery and permanent-deletion wording, and 'Delete this message' with conversation view on. The 30-day clock is now directly supported by '30 days after deletion' wording, so the article's statement that the clock starts at deletion rather than arrival is no longer only an inference. The page still does not say that a list selection trashes every message in a conversation; the article words it as treating the list selection as acting on the conversation shown."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/3094499?hl=en",
+        "supports": "Promotions defined as 'Deals, offers, and other promotional emails'; moving an email to a different category tab by drag and drop; 'Archived emails don't appear in categories.' with All mail as the place to find them; category: search instructions.",
+        "review_notes": "Re-fetched 2026-12-07 (HTTP 200, title 'Organize your emails into categories - Computer'). Confirmed the Promotions definition, the drag-and-drop move to another tab, the archived-mail sentence and the category: search instructions. The page does not state that moving a message to Primary removes it from category:promotions results; the article says it 'should' and tells the reader to rerun the search."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6579?hl=en",
+        "supports": "Filters are introduced as a way to manage incoming mail (label, archive, delete, star, forward); the creation flow (search options, Create filter, choose action); 'only new messages will be affected' for forwarding rules.",
+        "review_notes": "Re-fetched 2026-12-07 (HTTP 200, title 'Create rules to filter your emails'). Confirmed the incoming-mail framing and the action list. The page documents no age condition and no way to apply a filter later to existing mail, so the article's rejection of an older_than:30d standing filter is reasoning presented as such, consistent with the published Gmail filters guide."
+      },
+      {
+        "url": "https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep",
+        "supports": "The published Chrome Web Store build is 3.3.1 (Updated October 27, 2026); its sender query is from:(...) with no date, category, starred/important or size scope, so selected senders' matching mail moves to Trash including archived mail and no date limit is carried over from a search.",
+        "review_notes": "Fetched 2026-12-07 (HTTP 200). The Details panel showed Version 3.3.1, Updated October 27, 2026. The repository's inbox-cleaner-extension-3.3.1.zip was inspected: parsing.js builds from:(...) with no older_than/before:/category:/is:/size operators, and the popup exposes no date or protection controls. The article's extension answer is therefore scoped to the published build. Repository manifest 3.4.0 is unreleased and adds an optional before: date and starred/important defaults; the article does not claim those."
+      }
     ],
-    "information_gain": null,
+    "limitations": [
+      "Source and documentation review only; no live Gmail mailbox test was run and no screenshots were produced.",
+      "Length of an 'm' month and inclusiveness of before:/after: are undocumented; the table warns about boundary differences rather than stating behaviour.",
+      "Whether a category:promotions search includes archived mail is undocumented and untested; the article says so and suggests in:archive as a separate check.",
+      "That moving a message to Primary removes it from category:promotions results is inferred, and the reader is told to rerun the search.",
+      "The claim that a list selection acts on whole conversations is inferred from Google's separate 'Delete this message' option, not stated outright.",
+      "The Trash period is described by Google as 30 days after deletion; the article reads that as the date the message was trashed, which Google does not spell out for every case such as admin-restored mail.",
+      "The fixed-date example before:2026/11/07 is 30 days before this review date and needs updating as time passes.",
+      "The rescue search matches words only; receipts without 'receipt', 'order' or 'invoice' are missed, as the article states.",
+      "Google's help pages cited are the computer variants; mobile app behaviour was not reviewed.",
+      "The extension paragraph is scoped to the published Chrome Web Store build (3.3.1 on 2026-12-07). Repository manifest.json 3.4.0 is unreleased; its optional before: date and starred/important defaults are not claimed in the article."
+    ],
+    "information_gain": "A five-row search table for this exact job (delete, keep preview, receipt rescue with documented {} OR syntax, fixed-date alternative, 30d vs 1m) each with what it can miss; a rescue-before-delete step for receipts and return labels filed as promotions; an explicit explanation of why an older_than filter cannot act as a 30-day expiry; the archived-mail gap between the Promotions tab and search (quoted from Google); and the 'two 30-day clocks' clarification separating the search cutoff from Trash permanent deletion. Published owners cover this in one line each (hub: category:promotions older_than:1y; promotions guide: category:promotions older_than:6m).",
     "related_links": [
       "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/gmail-filters-delete-emails-automatically.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-counts-vs-storage-by-sender": {
     "state": "draft",

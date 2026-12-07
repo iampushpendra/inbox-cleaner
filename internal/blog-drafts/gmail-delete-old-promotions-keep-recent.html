@@ -16,7 +16,7 @@
     "@type": "Article",
     "headline": "How to Delete Gmail Promotions Older Than 30 Days but Keep Recent Ones",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-07",
     "author": { "@type": "Organization", "name": "Inbox Cleaner" },
     "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
   }
@@ -75,7 +75,7 @@
   <div class="blog-wrap">
     <span class="blog-eyebrow">Gmail Search</span>
     <h1 class="blog-h1">How to Delete Gmail Promotions Older Than 30 Days but Keep Recent Ones</h1>
-    <p class="blog-meta">Updated October 2026 · 4 min read</p>
+    <p class="blog-meta">Updated December 2026 · 4 min read</p>
 
     <div class="blog-body">
 
@@ -96,7 +96,7 @@
           <tr><td>Delete: promotions older than 30 days</td><td><code>category:promotions older_than:30d</code></td><td>The cutoff rolls forward each day. A result can be a conversation that also holds a newer message.</td></tr>
           <tr><td>Keep preview: the last 30 days</td><td><code>category:promotions newer_than:30d</code></td><td>Only promotions. Mail in other tabs is untouched by this whole job anyway.</td></tr>
           <tr><td>Rescue check: records filed as promotions</td><td><code>category:promotions older_than:30d {receipt order invoice}</code></td><td>Word matching only. A receipt that doesn't use these words won't show, so skim the delete results too.</td></tr>
-          <tr><td>Fixed cutoff instead of rolling</td><td><code>category:promotions before:2026/09/19</code></td><td>The date doesn't move. Google doesn't say whether the boundary day is included, so expect differences on that day.</td></tr>
+          <tr><td>Fixed cutoff instead of rolling</td><td><code>category:promotions before:2026/11/07</code></td><td>2026/11/07 is 30 days before this review. The date doesn't move, so change it each time. Google doesn't say whether the boundary day is included, so expect differences on that day.</td></tr>
           <tr><td>Month instead of days</td><td><code>category:promotions older_than:1m</code></td><td>Google doesn't say how many days <code>m</code> counts as. Use <code>30d</code> when you mean 30 days.</td></tr>
         </tbody>
       </table>
@@ -133,9 +133,9 @@
       <p>There are two separate 30-day periods here. Your search cutoff is about when a promotion arrived. Google's deletion help says a message in Trash is permanently deleted after 30 days, counted from when you trashed it, unless you delete it forever sooner. So a promotion that arrived 31 days ago and is trashed today stays recoverable for about another 30 days. If you need the space back sooner, the <a href="../blog/how-to-delete-emails-older-than-a-year-gmail.html">guide to deleting emails older than a year</a> covers bigger age cleanups, and storage use depends on message size, not how many promotions you remove.</p>
 
       <h2>Can Inbox Cleaner keep recent promotions?</h2>
-      <p>No. Inbox Cleaner runs in an open Gmail tab in desktop Chrome, ranks senders by email count and moves all of a selected sender's mail to Trash, including archived mail. It doesn't carry over a date, category, starred or size limit from a search you ran. Use the native Gmail search above for "older than 30 days". The extension fits when you want a store or newsletter gone completely, as described in the <a href="../blog/delete-all-emails-from-one-sender-gmail.html">guide to deleting all emails from one sender in Gmail</a>. Its counts are email counts, not storage size.</p>
+      <p>No, not in the build published in the Chrome Web Store. Inbox Cleaner runs in an open Gmail tab in desktop Chrome, ranks senders by email count and moves a selected sender's mail to Trash, including archived mail. It doesn't carry a date, category, starred or size limit over from a search you ran, so the native search above remains the tool for "older than 30 days". The extension fits when you want a store or newsletter gone completely, as described in the <a href="../blog/delete-all-emails-from-one-sender-gmail.html">guide to deleting all emails from one sender in Gmail</a>. Its counts are email counts, not storage size.</p>
 
-      <p>Source review: 19 October 2026. The operators, the matching-messages caveat, the select-all link, "Delete this message", the 30-day Trash period, category moves, the archived-mail note and the filter description were checked against the linked Google help pages for Gmail on a computer. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
+      <p>Source review: 7 December 2026. The operators, the matching-messages caveat, the select-all link, "Delete this message", the 30-day Trash period, moving an email between categories, the archived-mail note and the filter description were checked against the linked Google help pages for Gmail on a computer. The extension paragraph was checked against the Chrome Web Store listing, which showed version 3.3.1, and against that version's packaged files. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
 
       <h2>Frequently asked questions</h2>
       <div class="faq-list">

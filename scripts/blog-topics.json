@@ -1816,7 +1816,7 @@
     "slug": "gmail-delete-old-promotions-keep-recent",
     "target_query": "how to delete gmail promotions older than 30 days but keep recent ones",
     "eyebrow": "Gmail Search",
-    "status": "pending",
+    "status": "published",
     "cluster": "age",
     "answer_angle": "Use a manual combined query, explain thread review and explicitly reject age-based standing filters.",
     "priority": 1,
