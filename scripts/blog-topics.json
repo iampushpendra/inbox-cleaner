@@ -1671,7 +1671,7 @@
     "slug": "gmail-older-than-not-working",
     "target_query": "why is older_than not working in gmail",
     "eyebrow": "Gmail Search",
-    "status": "pending",
+    "status": "published",
     "cluster": "age",
     "answer_angle": "Contrast valid underscore/colon syntax with common mistyped variants from the query export.",
     "priority": 1,
