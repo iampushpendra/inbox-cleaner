@@ -1568,24 +1568,56 @@
     ]
   },
   "gmail-storage-not-updating-after-deleting": {
-    "state": "draft",
+    "state": "publish_ready",
     "intent_owner": "gmail-storage-not-updating-after-deleting",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-07",
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "reviewer": {
+      "identity": "opencode/deepseek-v4.1-flash-free source review of every cited page and the article against content_gate.py",
+      "kind": "agent"
+    },
+    "post_sha256": "22f5d33ee1c5dfcfc83b5ba6be4beb526f0eeced901b0cb2b2bd267fbb41c194",
+    "sources": [
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Storage shared across Gmail, Drive and Photos; Gmail storage includes messages and attachments in Spam and Trash; after a large number of deletions it normally takes up to 48\u201372 hours for Google's systems to update storage space; storage breakdown by service.",
+        "review_notes": "Re-fetched 2026-12-07 (title 'How your Google storage works'). Confirmed the shared-quota wording, the sentence 'Gmail messages and attachments, which includes your Spam and Trash folders', and the 48\u201372 hour update sentence verbatim. The article uses the window as Google's stated normal update time, not a countdown or guarantee, and does not present 15 GB as universal."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Deleted messages are moved to Trash; up to 30 days to recover; after 30 days permanently deleted; Delete forever and Empty Trash now on a computer.",
+        "review_notes": "Re-fetched 2026-12-07. Confirmed 'When you delete a message in Gmail, it's moved to Trash', the 30-day recovery and after-30-days permanent deletion wording, and 'Empty Trash now'. Page does not discuss storage; the Trash-counts-until-removed claim is cited to 9312312."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/78892?hl=en",
+        "supports": "Recommended IMAP settings: messages deleted from an IMAP folder can be found in the Gmail 'All Mail' label; saving deleted messages in Trash makes them permanently deleted from Gmail in 30 days.",
+        "review_notes": "Re-fetched 2026-12-07. Confirmed the All Mail sentence and the warning about changing IMAP settings to save deleted messages in Trash. The article keeps hedged 'can' wording because the outcome depends on the mail client and Gmail's IMAP settings; individual client setup steps were not tested."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "in: prefixed search filters and larger: size filters (larger:10M example).",
+        "review_notes": "Re-fetched 2026-12-07 and read the operator table: in:anywhere, in:archive, in:snoozed and larger:10M are listed. in:trash and in:spam are not itemized on this page, so the article pairs them with opening Trash from the sidebar and checking the Spam folder, and cites the page only for the in:/larger: syntax. The negative-operator mixed-conversation caveat is not restated here because the article does not use a negative operator."
+      }
     ],
-    "information_gain": null,
+    "limitations": [
+      "Source and documentation review only. No live Gmail mailbox, IMAP client or storage-page test was run, and no screenshots exist.",
+      "IMAP behaviour depends on the client and on Gmail IMAP settings. The article uses hedged 'can' wording and doesn't verify specific clients.",
+      "The phone-app swipe default (archive versus delete) was not found in a Google source, so the article doesn't claim it.",
+      "Google's 48\u201372 hour figure is described as 'normally', not guaranteed. The article doesn't give a countdown.",
+      "Workspace pooled or admin-set quotas are not covered.",
+      "in:trash and in:spam are not itemized on the cited Google search-operator page; the review pairs them with the Trash sidebar and Spam folder paths a reader can follow from Google's deletion help."
+    ],
+    "information_gain": "A symptom \u2192 cause \u2192 check \u2192 next-step table for 'I deleted and nothing changed'. It covers mail still in Trash or Spam, deletion in an IMAP client that leaves mail in All Mail (sourced to Google's IMAP settings page), Drive or Photos dominating, count versus size (larger:10M), the wrong account, and Google's stated 48\u201372 hour update window. A matching ordered checklist follows. Existing site pages state the Trash and 48\u201372 hour facts. None of them diagnose why the number didn't move after a deletion, and none cover the IMAP All Mail route.",
     "related_links": [
       "/blog/gmail-mailbox-full-cant-receive-emails.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/how-to-permanently-delete-gmail-emails.html",
+      "/blog/gmail-delete-emails-by-size.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-empty-trash-storage-still-full": {
     "state": "draft",

@@ -1729,7 +1729,7 @@
     "slug": "gmail-storage-not-updating-after-deleting",
     "target_query": "why is gmail storage still full after deleting emails",
     "eyebrow": "Gmail Storage",
-    "status": "pending",
+    "status": "published",
     "cluster": "storage",
     "answer_angle": "Distinguish Trash, other Google services and reporting delays with source-backed checks and no invented countdown.",
     "priority": 1,
