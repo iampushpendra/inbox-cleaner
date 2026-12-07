@@ -16,7 +16,7 @@
     "@type": "Article",
     "headline": "Why Is older_than Not Working in Gmail?",
     "datePublished": "2026-10-17",
-    "dateModified": "2026-10-17",
+    "dateModified": "2026-12-07",
     "author": { "@type": "Organization", "name": "Inbox Cleaner" },
     "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
   }
@@ -28,7 +28,7 @@
     "name": "Why Is older_than Not Working in Gmail?",
     "step": [
       { "@type": "HowToStep", "name": "Type the documented form", "text": "In Gmail on a computer, click the search box and type older_than:1y exactly: lowercase, underscore, colon, no spaces, a whole number and the unit d, m or y." },
-      { "@type": "HowToStep", "name": "Cross-check with a fixed date", "text": "Run a before: search with a date about one year ago, such as before:2025/10/17, and compare the two result sets. Expect small differences near the boundary." },
+      { "@type": "HowToStep", "name": "Cross-check with a fixed date", "text": "Run a before: search for the same cutoff written year/month/day, such as before:2025/12/07 for 7 December 2025, and compare the two result sets. Expect small differences near the boundary." },
       { "@type": "HowToStep", "name": "Add other conditions one at a time", "text": "Add one extra condition, such as from:sender@example.com, rerun the search, and only then add the next. If results disappear, the last condition you added is the cause." },
       { "@type": "HowToStep", "name": "Widen the scope if mail seems missing", "text": "If you expect matches in Spam or Trash, add in:anywhere, which Google documents as including Spam and Trash." },
       { "@type": "HowToStep", "name": "Open mixed conversations before acting", "text": "Open conversations that show recent dates. Gmail matches messages first, so a returned conversation can contain newer messages than your cutoff." }
@@ -79,7 +79,7 @@
   <div class="blog-wrap">
     <span class="blog-eyebrow">Gmail Search</span>
     <h1 class="blog-h1">Why Is older_than Not Working in Gmail?</h1>
-    <p class="blog-meta">Updated October 2026 · 4 min read</p>
+    <p class="blog-meta">Updated December 2026 · 4 min read</p>
 
     <div class="blog-body">
 
@@ -113,7 +113,7 @@
       <h2>How do I check that my older_than search is working?</h2>
       <ol class="blog-steps">
         <li><strong>Type the documented form.</strong> In Gmail on a computer, click the search box and enter <code>older_than:1y</code> exactly. Retype it rather than pasting from another page; pasted text can carry different characters that look the same.</li>
-        <li><strong>Cross-check with a fixed date.</strong> Run <code>before:2025/10/17</code>, using today's date minus one year, and compare the two result sets. They should broadly agree. Expect small differences near the boundary, because Google doesn't document exactly how the rolling cutoff is calculated.</li>
+        <li><strong>Cross-check with a fixed date.</strong> Run the same cutoff as a fixed date, written year/month/day — for example <code>before:2025/12/07</code> for 7 December 2025 — and compare the two result sets. They should broadly agree. Expect small differences near the boundary, because Google doesn't document exactly how the rolling cutoff is calculated.</li>
         <li><strong>Add other conditions one at a time.</strong> Add <code>from:sender@example.com</code> or <code>category:promotions</code>, rerun the search, and only then add the next condition. If the results disappear, the last condition you added is the cause, not <code>older_than</code>.</li>
         <li><strong>Widen the scope if mail seems missing.</strong> If you expect old mail in Spam or Trash, add <code>in:anywhere</code>, which Google documents as including Spam and Trash.</li>
         <li><strong>Open mixed conversations before acting.</strong> Open any result that shows a recent date before you select or delete it.</li>
@@ -129,7 +129,7 @@
       </div>
 
       <h2>Why doesn't older_than work in a Gmail filter?</h2>
-      <p>Filters test each email as it arrives. A newly delivered email is never a year old, so an age condition in a filter has nothing to match at delivery time. Google's help says you can turn a search into a filter, but it doesn't describe filters as scheduled age-based cleanup. Run the age search by hand when you want to review old mail. See <a href="../blog/gmail-filters-delete-emails-automatically.html">what Gmail filters can and cannot do automatically</a>.</p>
+      <p>Filters test each email as it arrives, so a newly delivered email is never a year old and an age condition has nothing to match at delivery time. Google's <a href="https://support.google.com/mail/answer/6579?hl=en">filter help</a> describes filters as a way to manage incoming mail and suggests checking a search first, then creating a filter from the results. It doesn't describe filters as scheduled age-based cleanup. Run the age search by hand when you want to review old mail. See <a href="../blog/gmail-filters-delete-emails-automatically.html">what Gmail filters can and cannot do automatically</a>.</p>
 
       <h2>Does older_than work in the Gmail mobile app?</h2>
       <p>Google's search operator reference covers Gmail on a computer and doesn't say whether the Android or iPhone apps support operators. If a search behaves unexpectedly on your phone, repeat it in Gmail on a computer before concluding the syntax is wrong.</p>
@@ -137,7 +137,7 @@
       <h2>When is a sender-wide cleanup a better fit?</h2>
       <p>Sometimes the real goal is clearing out a few heavy senders, and age doesn't matter. In that case a date search is the wrong tool. Inbox Cleaner runs in an open Gmail tab in desktop Chrome, groups senders by email count, and moves the selected senders' emails to Trash. That action covers all of a sender's mail. It does not keep your <code>older_than</code> cutoff, so newer mail from that sender goes too. Counts are email counts, not storage size. If the age limit matters, stay with the native search. For the sender-only approach, see <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender in Gmail</a>. Mail in Trash is normally recoverable for up to 30 days, as described in Google's <a href="https://support.google.com/mail/answer/7401?hl=en">deletion and recovery help</a>.</p>
 
-      <p>Source review: 17 October 2026. Syntax, date formats, the <code>in:anywhere</code> scope and the conversation-matching caveat were checked against the linked Google help pages. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
+      <p>Source review: 7 December 2026. Syntax, date formats, the <code>in:anywhere</code> scope and the conversation-matching caveat were checked against the linked Google search help page; the filter wording was checked against the linked filter help page; the Trash recovery window against the deletion help page. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
 
       <h2>Frequently asked questions</h2>
       <div class="faq-list">

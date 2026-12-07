@@ -16,7 +16,7 @@
     "@type": "Article",
     "headline": "Why Is Gmail Storage Still Full After Deleting Emails?",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-07",
     "author": { "@type": "Organization", "name": "Inbox Cleaner" },
     "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
   }
@@ -54,7 +54,7 @@
       {
         "@type": "Question",
         "name": "Does archiving emails free up Gmail storage?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Archived mail stays in All Mail and still uses storage. Only mail that has left Trash stops counting." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Archived mail stays in All Mail and still uses storage. Mail stops counting only when it is permanently removed, for example by emptying Trash or after the 30-day Trash period. Spam counts too until it is removed." }
       }
     ]
   }
@@ -75,7 +75,7 @@
   <div class="blog-wrap">
     <span class="blog-eyebrow">Gmail Storage</span>
     <h1 class="blog-h1">Why Is Gmail Storage Still Full After Deleting Emails?</h1>
-    <p class="blog-meta">Updated October 2026 · 4 min read</p>
+    <p class="blog-meta">Updated December 2026 · 4 min read</p>
 
     <div class="blog-body">
 
@@ -105,12 +105,12 @@
         </tbody>
       </table>
       </div>
-      <p>Spam belongs in the first row as well: it counts toward storage the same way. Search <code>in:spam</code> to see what's in it. The <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operator reference</a> documents <code>in:</code> and <code>larger:</code>.</p>
+      <p>Spam belongs in the first row as well: it counts toward storage the same way. Check the Spam folder, or search <code>in:spam</code>. The <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operator reference</a> documents the <code>in:</code> and <code>larger:</code> filter syntax.</p>
 
       <h2>How do I check each cause in order?</h2>
       <ol class="blog-steps">
         <li><strong>Confirm the account.</strong> Check that the Google Account showing full storage is the same account you deleted mail from.</li>
-        <li><strong>Look in Trash.</strong> In Gmail on a computer, search <code>in:trash</code>. If the deleted messages are there, they still count. Also search <code>in:spam</code>.</li>
+        <li><strong>Look in Trash.</strong> In Gmail on a computer, search <code>in:trash</code> or open Trash from the left sidebar. If the deleted messages are there, they still count. Also check Spam.</li>
         <li><strong>Check mail deleted in another app.</strong> If you deleted in an IMAP client, search Gmail on the web for one of those messages. If it's there without Trash, the app archived it rather than deleting it.</li>
         <li><strong>Read the storage breakdown.</strong> Open the account's Google storage page and see which service uses the most space. If Drive or Photos dominates, deleting more email won't help much.</li>
         <li><strong>Check message sizes.</strong> Search <code>larger:10M</code> to find large messages that remain. Look at the results before deleting. This is a size threshold, not a guarantee of how much space you'll get back.</li>
@@ -131,7 +131,7 @@
       <h2>Will a sender cleanup tool lower my storage?</h2>
       <p>Not on its own. Inbox Cleaner groups Gmail mail by sender in desktop Chrome, with Gmail open in a tab, and moves the senders you choose to Trash. Like ordinary Gmail deletion, that mail keeps counting toward storage until Trash is emptied or the 30-day period ends. The extension shows message counts, not storage size. It also can't limit a sender-wide cleanup by date, size, category or starred status. For storage problems, a <a href="../blog/gmail-delete-emails-by-size.html">size-based Gmail search</a> is usually a better place to start. Use sender cleanup when a few senders fill your inbox with mail you don't need. See <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a> for the native method.</p>
 
-      <p>Source review: 19 October 2026. The Trash, Spam, shared-storage, 48–72 hour and IMAP All Mail statements were checked against the linked Google help pages. This is a documentation review. No live mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
+      <p>Source review: 7 December 2026. The Trash and Spam, shared-storage, 30-day, 48–72 hour and IMAP All Mail statements were re-checked against the linked Google Help pages. This is a documentation review. No live mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
 
       <h2>Frequently asked questions</h2>
       <div class="faq-list">
@@ -145,7 +145,7 @@
         </div>
         <div class="faq-item">
           <p class="faq-q">Does archiving emails free up Gmail storage?</p>
-          <p class="faq-a">No. Archived mail stays in All Mail and still uses storage. Only mail that has left Trash stops counting.</p>
+          <p class="faq-a">No. Archived mail stays in All Mail and still uses storage. Mail stops counting only when it is permanently removed, for example by emptying Trash or after the 30-day Trash period. Spam counts too until it is removed.</p>
         </div>
       </div>
 

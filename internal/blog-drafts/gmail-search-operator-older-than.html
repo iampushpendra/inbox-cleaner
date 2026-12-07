@@ -16,7 +16,7 @@
     "@type": "Article",
     "headline": "How to Use the older_than Search Operator in Gmail",
     "datePublished": "2026-10-18",
-    "dateModified": "2026-10-18",
+    "dateModified": "2026-12-07",
     "author": { "@type": "Organization", "name": "Inbox Cleaner" },
     "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
   }
@@ -78,7 +78,7 @@
   <div class="blog-wrap">
     <span class="blog-eyebrow">Gmail Tips</span>
     <h1 class="blog-h1">How to Use the older_than Search Operator in Gmail</h1>
-    <p class="blog-meta">Updated October 2026 · 5 min read</p>
+    <p class="blog-meta">Updated December 2026 · 5 min read</p>
 
     <div class="blog-body">
 
@@ -102,7 +102,7 @@
           <tr><td>1 year</td><td><code>older_than:1y</code></td><td>A rolling age. The set changes from day to day.</td></tr>
         </tbody>
       </table>
-      <p>Google's reference says a space or a dash separates a number in a query, so keep the number and unit together. If a search returns nothing or the wrong mail, compare what you typed with these examples before changing anything else.</p>
+      <p>Google's reference says a space or a dash separates a number in a query, so keep the number and unit together. If a search returns nothing or the wrong mail, compare what you typed with these examples, then see <a href="../blog/gmail-older-than-not-working.html">why older_than is not working in Gmail</a> before changing anything else.</p>
 
       <h2>How do I combine older_than with other operators?</h2>
       <p>This is where older_than becomes useful. Google documents <code>AND</code>, <code>OR</code> or braces <code>{ }</code>, the minus sign <code>-</code> for exclusions, and parentheses <code>( )</code> for grouping. The table shows each one with an age condition. The sender addresses are placeholders. Copy the real address from a message in your mailbox.</p>
@@ -120,7 +120,7 @@
           <tr><td>Old and large</td><td><code>older_than:1y larger:10M</code></td><td>Old messages over 10 MB. Results are not sorted by size.</td></tr>
         </tbody>
       </table>
-      <p>Two rules make these easier to get right. A plain space between conditions means all of them must match, so the age band needs both halves. And put <code>OR</code> alternatives inside braces, so the age condition applies to every alternative rather than to only one of them.</p>
+      <p>Two rules make these easier to get right. Conditions separated by a space behave like <code>AND</code>, so the age band needs both halves. And put <code>OR</code> alternatives inside braces, so the age condition applies to every alternative rather than to only one of them.</p>
 
       <h2>How do I build and check a combined search?</h2>
       <ol class="blog-steps">
@@ -142,12 +142,12 @@
 
       <h2>When is older_than the wrong tool?</h2>
       <p>Use <code>before:</code> when you need a fixed calendar date that will not move, such as <code>before:2025/01/01</code>. Google documents dates in the form 2004/04/16 and 04/16/2004. And don't put an age condition in a filter as if it were a timer. Filters test each email as it arrives, and new mail is never a year old. See <a href="../blog/gmail-filters-delete-emails-automatically.html">what Gmail filters can do automatically</a>.</p>
-      <p>Sometimes age doesn't matter and the goal is clearing out a few heavy senders. Inbox Cleaner runs in an open Gmail tab in desktop Chrome, groups senders by email count, and moves the selected senders' emails to Trash. That action covers all of a sender's mail. It does not keep an older_than cutoff, so the sender's recent mail goes too. Counts are email counts, not storage size. If the age limit matters, use the native search. For the sender-only approach, see <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender in Gmail</a>. Mail in Trash is normally recoverable for up to 30 days, as described in Google's <a href="https://support.google.com/mail/answer/7401?hl=en">deletion and recovery help</a>.</p>
+      <p>Sometimes age doesn't matter and the goal is clearing out a few heavy senders. Inbox Cleaner runs in an open Gmail tab in desktop Chrome, groups senders by email count, and moves the selected senders' matching mail to Trash. That action treats a sender's mail as one set, not just the old part of it. Starred and important mail are excluded by default, and you can set an optional <code>before:</code> date during review, but there is no <code>older_than</code> cutoff; without that date, the sender's recent mail goes too. Counts are email counts, not storage size. If the age limit matters, use the native search. For the sender-only approach, see <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender in Gmail</a>. Mail in Trash is normally recoverable for up to 30 days, as described in Google's <a href="https://support.google.com/mail/answer/7401?hl=en">deletion and recovery help</a>.</p>
 
       <h2>Does older_than work in the Gmail app?</h2>
       <p>Google's reference walks through the steps for Gmail on a computer. It doesn't say whether the Android or iPhone apps handle each operator the same way. If a combined search behaves unexpectedly on your phone, repeat it in Gmail on a computer.</p>
 
-      <p>Source review: 18 October 2026. The units, examples, combining operators (AND, OR, braces, minus, parentheses), the <code>in:anywhere</code> scope, the number-separation rule and the matching-messages-first caveat were checked against the linked Google help pages. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
+      <p>Source review: 7 December 2026. The units, examples, combining operators (AND, OR, braces, minus, parentheses), the <code>in:anywhere</code> scope, the number-separation rule and the matching-messages-first caveat were checked against the linked Google help pages. No live-mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
 
       <h2>Frequently asked questions</h2>
       <div class="faq-list">
