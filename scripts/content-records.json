@@ -1795,24 +1795,69 @@
     "assets": []
   },
   "gmail-inbox-empty-storage-full": {
-    "state": "draft",
+    "state": "publish_ready",
     "intent_owner": "gmail-inbox-empty-storage-full",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-07",
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "reviewer": {
+      "identity": "opencode/seaglass-alpha-free source review of every cited page and the article against content_gate.py",
+      "kind": "agent"
+    },
+    "post_sha256": "4f45ef7ab6a20c2880c95ffd29a9e4b7d547fbe77f2fa500597929c25fad2cc7",
+    "sources": [
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Each Google Account includes up to 15 GB shared across Gmail, Drive and Photos; 'Gmail messages and attachments, which includes your Spam and Trash folders' count; Drive files, Photos, Android and WhatsApp backups count; large deletions normally take up to 48–72 hours to update.",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'How your Google storage works - Google One Help'). Confirmed shared 15 GB across Gmail, Drive and Photos; 'Gmail messages and attachments, which includes your Spam and Trash folders'; Drive, Photos and backup counts; and 'normally takes up to 48–72 hours' after a large deletion."
+      },
+      {
+        "url": "https://support.google.com/drive/answer/6374270?hl=en",
+        "supports": "Trash and Spam count against the storage limit until permanently cleared; allow up to 48–72 hours; Gmail search example has:attachment larger:10M; backups and hidden app data under other storage.",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Manage your storage in Drive, Gmail & Photos'). Confirmed Spam and Trash count until permanently cleared, up to 48–72 hours for updates, the has:attachment larger:10M Gmail example, backups and hidden app data."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "Operators in:anywhere ('This includes emails in Spam and Trash'), in:archive, category:, label:, from:me, has:attachment, larger:; negative-operator/conversation caveat (Gmail identifies matching messages first).",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Refine searches in Gmail - Computer'). Confirmed in:anywhere including Spam/Trash, in:archive, category:, label:, from:me, has:attachment, larger:, operator combination, and Gmail's conversation caveat. in:sent and in:spam are not listed. Combined searches were checked against documented syntax, not run in a live mailbox."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6576?hl=en",
+        "supports": "Archived messages no longer appear in the inbox but can be found under All mail; in:archive search; replies return archived conversations to the inbox.",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Archive Gmail messages - Computer'). Confirmed archived mail leaves Inbox but stays under All Mail, More → All Mail, in:archive, and that a reply returns an archived conversation to Inbox."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/118708?hl=en",
+        "supports": "Labels are different from folders; 'When you delete an email, it's removed from every label and your inbox.'",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Create & manage labels in Gmail - Computer'). Confirmed 'Labels are different from folders' and 'When you delete an email, it's removed from every label and your inbox.' The label-is-not-a-copy reading is inferred; per-label byte accounting is not separately stated."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/3094499?hl=en",
+        "supports": "Default inbox type sorts mail into Primary, Social, Promotions, Updates and Forums; category: search; 'Archived emails don't appear in categories'.",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Organize your emails into categories - Computer'). Confirmed Default inbox categories Primary, Social, Promotions, Updates and Forums; category: syntax; archived emails do not appear in categories."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Deleted messages move to Trash; recoverable up to 30 days; Empty Trash now; select-all banner extends selection beyond the current page.",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Delete messages in Gmail - Computer'). Confirmed Trash, recovery up to 30 days, permanent deletion, Empty Trash now, and select-all extension from current page to all matching conversations."
+      }
     ],
-    "information_gain": null,
+    "limitations": [
+      "Source and documentation review only. No live Gmail mailbox test was run; the combined searches were not executed and no screenshots exist.",
+      "The 'label is not a copy / does not change storage' framing is inferred from Gmail's labels help ('removed from every label'), not a direct Google storage statement.",
+      "The storage page's per-service breakdown is described generically; its exact UI was not checked live.",
+      "The 48–72 hour update timing is Google's 'normally' figure, not a guarantee.",
+      "Covers personal accounts in Gmail on a computer; mobile app views and Workspace admin quotas are out of scope."
+    ],
     "related_links": [
       "/blog/gmail-mailbox-full-cant-receive-emails.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/gmail-delete-emails-by-size.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "information_gain": "A location map of every place Gmail mail can sit outside the inbox view (category tabs, archive/All Mail, labels, Sent, Spam, Trash, outside Gmail), each paired with a Google-documented way to check it, plus the 'label is a tag, not a copy' clarification sourced to the labels help page, and a size-first search order using in:anywhere (documented as including Spam and Trash). Top results list generic causes but did not show tabs, label copies or per-location operators. Avoids the undocumented in:sent/in:spam operators other pages use.",
+    "assets": []
   },
   "gmail-larger-smaller-size-difference": {
     "state": "draft",

@@ -1874,7 +1874,7 @@
     "slug": "gmail-inbox-empty-storage-full",
     "target_query": "why is gmail storage full when my inbox is empty",
     "eyebrow": "Gmail Storage",
-    "status": "pending",
+    "status": "published",
     "cluster": "storage",
     "answer_angle": "Explain Inbox versus All Mail, Sent, Trash and shared Google storage without confusing labels with copies.",
     "priority": 1,
