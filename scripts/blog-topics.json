@@ -3813,7 +3813,7 @@
     "slug": "delete-invoice-emails-gmail",
     "target_query": "how to bulk delete old invoice emails in gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "sender",
     "priority": 2,
     "evidence_basis": "adjacent_cluster",

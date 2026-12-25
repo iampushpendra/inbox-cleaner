@@ -1,0 +1,74 @@
+{
+  "slug": "delete-invoice-emails-gmail",
+  "state": "draft",
+  "intent_owner": "delete-invoice-emails-gmail",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to bulk delete old invoice emails in gmail",
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "subject:, from:, has:attachment, before: (received date), OR, parentheses grouping, minus exclusion, and the caveat that conversations with excluded criteria may still appear.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: operators and the negative-operator caveat confirmed. The combined invoice queries are compositions of these operators and were not run."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Select box, notification link to select all conversations, Delete, up to 30 days in Trash, recovery, no recovery after permanent deletion.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: these points confirmed. The select-all link is described for a folder or category, not specifically for search results."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/30719?hl=en",
+      "supports": "Download an attachment with the download icon, or add it to Drive.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: both paths confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/9261412?hl=en",
+      "supports": "More, then Download message saves an .eml file; a desktop mail client is needed to open it.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: steps and the desktop client note confirmed."
+    },
+    {
+      "url": "https://www.irs.gov/taxtopics/tc305",
+      "supports": "Keep supporting records until the period of limitations expires; 3-year, 6-year, no-limit, property, 7-year bad debt or worthless securities claim, and 4-year employment tax rules.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: each rule confirmed. The December 2026 cutoff example and the written-off invoice illustration are the article's own application, not IRS statements."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Filters can delete incoming mail.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: delete is listed as a filter action. The page describes no age-based deletion."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en",
+      "supports": "Archiving removes mail from the inbox without deleting it; archived mail is still found under All Mail.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Conversation view can be turned off under See all settings, then Save Changes.",
+      "review_notes": "Opened 2026-12-25 through WebFetch: the setting and save step confirmed. The page says nothing about how deletion behaves with it off."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-12-25",
+    "query": "how to bulk delete old invoice emails in gmail",
+    "results_reviewed": ["zapier.com/blog/how-to-mass-delete-emails-gmail (opened)", "clean.email/blog/email-providers/mass-delete-emails-on-gmail (opened)", "other results (search summary only)"],
+    "observation": "Neither opened page addresses invoice retention periods. Zapier advises saving important files before deleting all mail; Clean Email mentions protecting or excluding receipts.",
+    "limitation": "One standard web search and two opened pages; not a full ranking review."
+  },
+  "information_gain": "Turns 'old' into a defensible invoice cutoff with a dated US worked example and an exceptions table, separates invoices with attachments from those where the email or a billing link is the record, and warns how conversation threads can sweep up sent or newer invoices.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test and no screenshots; the search queries were not run, so the brief's request for a tested example is not met.",
+    "Retention guidance covers selected US federal tax rules from IRS Topic 305 only. It is not tax advice and does not cover state or non-US rules.",
+    "Deletion of mixed conversations was not tested.",
+    "Computer version of Gmail only; mobile apps not covered.",
+    "Source pages were read through WebFetch, which returns extracts.",
+    "Extension statements were checked against scripts/product-facts.json only."
+  ],
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-bank-statement-emails-safely-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "verdict": "publish",
+  "verdict_reason": "The invoice-specific cutoff, record-saving and thread warnings add to the existing guides and are supported by sources opened today, with the lack of a live mailbox test disclosed in the article."
+}
