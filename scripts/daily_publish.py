@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +30,12 @@ DRAFTS = ROOT / "internal/blog-drafts"
 TOPICS = ROOT / "scripts/blog-topics.json"
 RECORDS = ROOT / "scripts/content-records.json"
 PROPOSALS = DRAFTS / "topic-proposals.json"
+
+
+def utc_today():
+    """Date written into pages. Vercel builds in UTC and rejects later dates, and
+    India is already on the next day from midnight to 05:30."""
+    return datetime.now(timezone.utc).date()
 
 
 class Stop(Exception):
@@ -105,7 +111,7 @@ def published_list():
 
 def stamp(path, new):
     """Dates come from the day of publication, never from the model."""
-    html, today = path.read_text(), date.today()
+    html, today = path.read_text(), utc_today()
     fields = "Published|Modified" if new else "Modified"
     html = re.sub(rf'("date(?:{fields})":\s*)"[^"]*"', rf'\g<1>"{today}"', html)
     html = re.sub(r"Updated [A-Z][a-z]+ \d{4}", f"Updated {today:%B %Y}", html)
@@ -117,7 +123,7 @@ def approve(slug, topic, sidecar):
     records = json.loads(RECORDS.read_text())
     record = {k: v for k, v in evidence.items() if not k.startswith("verdict")}
     record.update(
-        state="publish_ready", verified_on=str(date.today()), verification_kind="source_review",
+        state="publish_ready", verified_on=str(utc_today()), verification_kind="source_review",
         intent_owner=topic["intent_owner"], assets=evidence.get("assets") or [],
         product_manifest_version=json.loads((ROOT / "manifest.json").read_text())["version"],
         reviewer=dict(identity=f"Claude ({MODEL}) separate source review session", kind="agent"),
@@ -138,10 +144,11 @@ def push(message, paths):
 
 def wait_live(slug, minutes=6):
     url = f"{growth.SITE}blog/{slug}.html"
+    modified = growth.modified_dates(ROOT)[slug]
     for _ in range(minutes * 4):
         try:
             with urllib.request.urlopen(f"{url}?v={int(time.time())}", timeout=15) as reply:
-                if f'"dateModified": "{date.today()}"' in reply.read().decode():
+                if re.search(rf'"dateModified":\s*"{modified}"', reply.read().decode()):
                     return True
         except OSError:
             pass
@@ -173,7 +180,7 @@ def article(slug, kind, gsc, ledger):
         raise Skip("no topic entry")
     draft, sidecar = DRAFTS / f"{slug}.html", DRAFTS / f"{slug}.evidence.json"
     files = [str(p.relative_to(ROOT)) for p in (draft, sidecar)]
-    context = dict(slug=slug, topic=topic, today=str(date.today()), published=published_list(),
+    context = dict(slug=slug, topic=topic, today=str(utc_today()), published=published_list(),
                    queries=growth.queries_for(gsc, slug, topic["target_query"]),
                    page=gsc["pages"].get(slug, {}), results=growth.results(ledger, gsc)[-15:])
     if kind == "refresh":
@@ -238,6 +245,9 @@ def article(slug, kind, gsc, ledger):
     log(f"{verb}ed {slug} ({'live' if live else 'pushed, NOT yet seen live'})")
     if live:
         indexnow([f"blog/{slug}.html", "blog/"])
+    else:
+        # Every later push would sit behind the same broken build.
+        raise Stop(f"{slug} is on GitHub but did not go live; check the Vercel build")
     return True
 
 

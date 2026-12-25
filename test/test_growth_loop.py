@@ -44,6 +44,17 @@ class GrowthLoopTest(unittest.TestCase):
         self.assertEqual(g.slug_of(g.SITE + "blog/x.html#part"), "x")
         self.assertEqual(g.slug_of(g.SITE), "home")
 
+    def test_pages_are_dated_in_utc(self):
+        """Vercel builds in UTC; an Indian date after midnight fails its future-date check."""
+        import tempfile
+        from datetime import datetime, timezone
+        import daily_publish
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "x.html"
+            path.write_text('"datePublished": "2020-01-01", "dateModified": "2020-01-01"')
+            daily_publish.stamp(path, new=True)
+            self.assertEqual(path.read_text().count(str(datetime.now(timezone.utc).date())), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

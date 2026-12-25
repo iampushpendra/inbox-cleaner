@@ -2072,12 +2072,12 @@
       "kind": "agent"
     },
     "verification_kind": "source_review",
-    "verified_on": "2026-12-26",
+    "verified_on": "2026-12-25",
     "reviewer": {
       "identity": "Claude (sonnet) separate source review session",
       "kind": "agent"
     },
-    "post_sha256": "fcfdcd46d99c5e21de1a8c89174da397fa1b593fa4f0f3fa20b44968c6fd9bdd",
+    "post_sha256": "d5df603c7b5d76640eba72cbfa52afc1289531e046590ffe8f6f593203d5b0a6",
     "sources": [
       {
         "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
