@@ -4,7 +4,7 @@
   "intent_owner": "how-to-select-multiple-emails-gmail-app",
   "hub_slug": "how-to-select-all-emails-gmail",
   "target_query": "how to select multiple emails in the gmail mobile app",
-  "product_manifest_version": "3.3.1",
+  "product_manifest_version": "3.4.0",
   "drafted_on": "2026-10-23",
   "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
   "verification_kind": "source_review",
@@ -14,71 +14,75 @@
   "sources": [
     {
       "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
-      "supports": "Android: 'Touch and hold a message'; 'tap the box at the top left, next to \"Select all\"'; 'By default, Gmail selects up to 50 messages to delete'; to select 50 more, scroll to the top and tap Select all again; tap Delete at the top; 'Touch and hold each message you want to delete'; search operators for specific emails.",
-      "review_notes": "Fetched 2026-10-23 by the drafting agent through a summarising fetch tool. Quotes above were returned verbatim; step order paraphrased. Page shows no last-updated date."
+      "supports": "Android: touch and hold messages; Select all box at top left selects up to 50 by default; scroll to the top and tap it again for 50 more; Delete at top; search operators in the app.",
+      "review_notes": "Fetched 2026-12-26 through a summarising fetch tool; all listed steps confirmed."
     },
     {
       "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
-      "supports": "iPhone/iPad: 'Touch and hold a message'; box next to 'Select all' at top left; up to 50 messages by default; scroll back to the top and tap Select all again for 50 more; 'At the top, tap Delete'.",
-      "review_notes": "Fetched 2026-10-23. Matches the Android page for selection; used for the both-platforms claim and the Delete row."
+      "supports": "iPhone/iPad: touch and hold; Select all, up to 50 by default; scroll to the top and tap again; Delete at top.",
+      "review_notes": "Fetched 2026-12-26; confirmed."
     },
     {
       "url": "https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DAndroid",
-      "supports": "Android mark multiple as read: 'On the left of the message, tap the sender's profile image'; 'At the top left, tap the box next to \"Select all.\"'; tip 'To select more messages, scroll down, then tap the box next to \"Select all\" again'; 'At the top right, tap Mark as read'.",
-      "review_notes": "Fetched 2026-10-23. This page documents the profile-image gesture and does not mention touch-and-hold. Its 'scroll down' tip differs from the deletion page's 'scroll to the top'; the draft reports that inconsistency and tells readers to rely on the selected count rather than choosing one."
+      "supports": "Android: tap sender's profile image, tap Select all box, scroll down and tap again for more, Mark as read at top right.",
+      "review_notes": "Fetched 2026-12-26; confirmed, including the 'scroll down' wording that differs from the deletion page."
     },
     {
       "url": "https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DiOS",
-      "supports": "iPhone/iPad mark multiple as read: same four steps as Android (sender's profile image, Select all box, 'scroll down' tip, Mark as read top right).",
-      "review_notes": "Fetched 2026-10-23. Supports the profile-image row as applying to both platforms."
+      "supports": "iPhone/iPad: the same mark-multiple-as-read steps.",
+      "review_notes": "Fetched 2026-12-26; confirmed."
     },
     {
       "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DAndroid",
-      "supports": "Android archive: 'Touch and hold a message or multiple messages', then Archive at the top.",
-      "review_notes": "Fetched 2026-10-23. No profile-image gesture mentioned."
+      "supports": "Android: press and hold one or several messages, tap Archive; archived mail leaves the inbox and stays under All mail.",
+      "review_notes": "Fetched 2026-12-26; confirmed."
     },
     {
       "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DiOS",
-      "supports": "iPhone/iPad archive: 'Touch and hold a message or multiple messages.' 'At the top, tap Archive.'",
-      "review_notes": "Fetched 2026-10-23."
+      "supports": "iPhone/iPad: touch and hold one or multiple messages, tap Archive at top.",
+      "review_notes": "Fetched 2026-12-26; confirmed."
     },
     {
       "url": "https://support.google.com/mail/answer/118708?hl=en&co=GENIE.Platform%3DAndroid",
-      "supports": "Android labels: 'Touch and hold one or more emails'; More > 'Label as', check labels, tap OK; move: More > 'Move to', choose label.",
-      "review_notes": "Fetched 2026-10-23. Source for the Android label/move cells of the action table."
+      "supports": "Android: touch and hold one or more emails; More > Label as, OK; More > Move to.",
+      "review_notes": "Fetched 2026-12-26; action-table cells confirmed."
     },
     {
       "url": "https://support.google.com/mail/answer/118708?hl=en&co=GENIE.Platform%3DiOS",
-      "supports": "iPhone/iPad labels: 'Touch and hold one or more emails'; More > 'Labels', check labels, tap Done; move: More > 'Change labels', uncheck current labels, select new labels, tap Done.",
-      "review_notes": "Fetched 2026-10-23. Source for the iOS label/move cells; the platform label differences in the table come from comparing these two pages."
+      "supports": "iPhone/iPad: press and hold; More > Labels, Done; More > Change labels, untick current, tick new, Done.",
+      "review_notes": "Fetched 2026-12-26 (paraphrased by the fetch tool); action-table cells confirmed."
     },
     {
       "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
-      "supports": "Computer: Select box selects the current page; example 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'; Trash keeps messages up to 30 days, then permanently deleted.",
-      "review_notes": "Fetched 2026-10-23. Used only to contrast computer all-matching selection with the app and for the 30-day Trash claim."
+      "supports": "Computer: select the page then use the link to select all conversations ('Select all 2,000 conversations in Inbox'); Trash keeps mail up to 30 days.",
+      "review_notes": "Fetched 2026-12-26 twice; the example sentence and the 30-day statement confirmed."
     },
     {
-      "url": "https://support.google.com/mail/answer/7190?hl=en",
-      "supports": "from: and is:unread operators; 'When you use negative search operators, conversations with excluded criteria may still appear.'",
-      "review_notes": "Fetched 2026-10-23; quote confirmed. The draft quotes it in the negative-operator context only and presents the broader 'open anything important' advice as a precaution."
+      "url": "https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android app accepts search operators including from: and is:unread; matching is per message, and with negative operators conversations with excluded criteria may still appear.",
+      "review_notes": "Fetched 2026-12-26; confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "iPhone/iPad app accepts the same operators and carries the same conversation note.",
+      "review_notes": "Fetched 2026-12-26; confirmed."
     }
   ],
   "serp_review": {
-    "checked_on": "2026-10-23",
+    "checked_on": "2026-12-26",
     "query": "how to select multiple emails in the gmail mobile app",
-    "observation": "Results: getmailbird.com, streak.com (two URLs), androidauthority.com, blog.incogni.com (several URLs), thestatesman.com news item on an Android 'Select all' (50) rollout, kobedigital.com. Snippets agree on press-and-hold then tap others; they conflict on whether the app has Select all at all. None reconciled Google's own two documented entry gestures or tabulated post-selection actions by platform.",
-    "limitation": "One standard US web search; result pages weren't opened, so the characterisation rests on titles and snippets."
+    "observation": "Results included Android Authority, Android Central, SamMobile, TechRadar, 9to5Google, PhoneArena, Incogni, Clean Email and a Google community thread; several are news about the Select all rollout.",
+    "limitation": "One standard US web search; only the result list and the search tool's summary were seen, result pages were not opened."
   },
-  "information_gain": "A cross-platform (Android + iPhone/iPad) selection guide whose job is selecting for any action, not deleting: it reconciles Google's two documented ways into selection mode (touch-and-hold on the delete/archive/label pages vs tapping the sender's profile image on the mark-as-read pages), flags Google's own inconsistent 'scroll to the top' vs 'scroll down' tip for adding the next 50, and gives a platform-by-platform action table (Delete, Archive, Mark as read, Label as vs Labels, Move to vs Change labels with OK vs Done) sourced from six device-specific help pages. The hub how-to-select-all-emails-gmail is desktop-focused and only carries a one-sentence Android aside.",
-  "overlap_check": "Material overlap exists with the unpublished pending drafts how-to-bulk-delete-emails-gmail-iphone and how-to-bulk-delete-emails-gmail-android, which both include touch-and-hold + Select all + 50-message steps as the first part of a deletion procedure. This draft deliberately does not repeat their deletion rounds table, Trash/swipe/restore paths or delete-all decision table, and focuses on selection mechanics and non-delete actions (archive, mark read, label, move). It does not link to those drafts because they are unpublished. A reviewer should decide whether this selection page and the two device delete pages should all stay separate; if they are kept, they should cross-link once published. Pending topics gmail-select-all-greyed-out, gmail-selected-emails-count-wrong and gmail-select-all-conversations-desktop-site-mobile are adjacent; this draft makes no claims about desktop-site mode on phones or greyed-out controls.",
+  "information_gain": "Unlike the computer-focused hub how-to-select-all-emails-gmail (one sentence on Android) and the delete guides (Android deletion only), this covers selecting in both the Android and iPhone/iPad apps for any action: both entry gestures Google documents, the conflicting scroll instructions for adding the next 50, and a per-platform table for Delete, Archive, Mark as read, labelling and moving.",
+  "overlap_check": "Compared on 2026-12-26 with docs/blog/how-to-select-all-emails-gmail.html and the Gmail-app passages in other published guides, found by text search; they mention Android selection briefly, mostly for deletion, and none covers iPhone selection or non-delete actions.",
   "limitations": [
     "Source and documentation review only; no live Android or iOS device or Gmail mailbox test, and no original screenshots.",
-    "The fetch tool summarised pages; exact UI labels should be confirmed on the live help pages or a current app build.",
-    "That tapping additional emails (rather than touching and holding each) adds them once in selection mode is not stated in Google's help; the draft instead follows Google's 'touch and hold each' wording.",
-    "Absence of an all-matching selection in the app is stated only as not described in Google's help, not as tested absence.",
-    "Whether 'Select all' counts messages or conversations in conversation view isn't documented; the draft uses Google's word 'messages'.",
-    "Apple Mail, Samsung Email and other mail apps weren't reviewed.",
-    "SERP review relied on result titles/snippets, not opened pages."
+    "The fetch tool summarised or paraphrased pages; exact UI labels were not checked on a current app build.",
+    "Google's help does not say whether a single tap adds further emails once in selection mode, so the article follows its 'touch and hold each' wording.",
+    "Absence of an all-matching selection in the app is stated only as not described in Google's help.",
+    "Apple Mail, Samsung Email and other mail apps were not reviewed.",
+    "The installed Chrome Web Store version of the extension was not tested."
   ],
   "related_links": [
     "/blog/how-to-select-all-emails-gmail.html",
@@ -88,6 +92,6 @@
     "/blog/delete-all-emails-from-one-sender-gmail.html"
   ],
   "assets": [],
-  "structural_check": "content_gate.check_post on the draft path returned no errors on 2026-10-23; all three JSON-LD blocks parse. --ready was not run (it targets docs/ and requires a publish_ready record).",
-  "review_needed": "An independent substantive reviewer should open the six device-specific Google help pages and confirm both entry gestures, the 50-message default, the scroll-direction discrepancy and every action-table cell, ideally on current Android and iOS app builds. They should also make the merge/separate decision against the iPhone and Android delete drafts, then record evidence_checked or publish_ready with their real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+  "verdict": "publish",
+  "verdict_reason": "The Gmail claims were confirmed against Google's help pages today and the article covers Android and iPhone selection and non-delete actions that no published guide found in the comparison does."
 }

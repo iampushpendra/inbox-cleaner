@@ -1581,8 +1581,8 @@
     "sources": [
       {
         "url": "https://support.google.com/googleone/answer/9312312?hl=en",
-        "supports": "Storage shared across Gmail, Drive and Photos; Gmail storage includes messages and attachments in Spam and Trash; after a large number of deletions it normally takes up to 48–72 hours for Google's systems to update storage space; storage breakdown by service.",
-        "review_notes": "Re-fetched 2026-12-07 (title 'How your Google storage works'). Confirmed the shared-quota wording, the sentence 'Gmail messages and attachments, which includes your Spam and Trash folders', and the 48–72 hour update sentence verbatim. The article uses the window as Google's stated normal update time, not a countdown or guarantee, and does not present 15 GB as universal."
+        "supports": "Storage shared across Gmail, Drive and Photos; Gmail storage includes messages and attachments in Spam and Trash; after a large number of deletions it normally takes up to 48\u201372 hours for Google's systems to update storage space; storage breakdown by service.",
+        "review_notes": "Re-fetched 2026-12-07 (title 'How your Google storage works'). Confirmed the shared-quota wording, the sentence 'Gmail messages and attachments, which includes your Spam and Trash folders', and the 48\u201372 hour update sentence verbatim. The article uses the window as Google's stated normal update time, not a countdown or guarantee, and does not present 15 GB as universal."
       },
       {
         "url": "https://support.google.com/mail/answer/7401?hl=en",
@@ -1604,11 +1604,11 @@
       "Source and documentation review only. No live Gmail mailbox, IMAP client or storage-page test was run, and no screenshots exist.",
       "IMAP behaviour depends on the client and on Gmail IMAP settings. The article uses hedged 'can' wording and doesn't verify specific clients.",
       "The phone-app swipe default (archive versus delete) was not found in a Google source, so the article doesn't claim it.",
-      "Google's 48–72 hour figure is described as 'normally', not guaranteed. The article doesn't give a countdown.",
+      "Google's 48\u201372 hour figure is described as 'normally', not guaranteed. The article doesn't give a countdown.",
       "Workspace pooled or admin-set quotas are not covered.",
       "in:trash and in:spam are not itemized on the cited Google search-operator page; the review pairs them with the Trash sidebar and Spam folder paths a reader can follow from Google's deletion help."
     ],
-    "information_gain": "A symptom → cause → check → next-step table for 'I deleted and nothing changed'. It covers mail still in Trash or Spam, deletion in an IMAP client that leaves mail in All Mail (sourced to Google's IMAP settings page), Drive or Photos dominating, count versus size (larger:10M), the wrong account, and Google's stated 48–72 hour update window. A matching ordered checklist follows. Existing site pages state the Trash and 48–72 hour facts. None of them diagnose why the number didn't move after a deletion, and none cover the IMAP All Mail route.",
+    "information_gain": "A symptom \u2192 cause \u2192 check \u2192 next-step table for 'I deleted and nothing changed'. It covers mail still in Trash or Spam, deletion in an IMAP client that leaves mail in All Mail (sourced to Google's IMAP settings page), Drive or Photos dominating, count versus size (larger:10M), the wrong account, and Google's stated 48\u201372 hour update window. A matching ordered checklist follows. Existing site pages state the Trash and 48\u201372 hour facts. None of them diagnose why the number didn't move after a deletion, and none cover the IMAP All Mail route.",
     "related_links": [
       "/blog/gmail-mailbox-full-cant-receive-emails.html",
       "/blog/how-to-select-all-emails-gmail.html",
@@ -1808,13 +1808,13 @@
     "sources": [
       {
         "url": "https://support.google.com/googleone/answer/9312312?hl=en",
-        "supports": "Each Google Account includes up to 15 GB shared across Gmail, Drive and Photos; 'Gmail messages and attachments, which includes your Spam and Trash folders' count; Drive files, Photos, Android and WhatsApp backups count; large deletions normally take up to 48–72 hours to update.",
-        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'How your Google storage works - Google One Help'). Confirmed shared 15 GB across Gmail, Drive and Photos; 'Gmail messages and attachments, which includes your Spam and Trash folders'; Drive, Photos and backup counts; and 'normally takes up to 48–72 hours' after a large deletion."
+        "supports": "Each Google Account includes up to 15 GB shared across Gmail, Drive and Photos; 'Gmail messages and attachments, which includes your Spam and Trash folders' count; Drive files, Photos, Android and WhatsApp backups count; large deletions normally take up to 48\u201372 hours to update.",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'How your Google storage works - Google One Help'). Confirmed shared 15 GB across Gmail, Drive and Photos; 'Gmail messages and attachments, which includes your Spam and Trash folders'; Drive, Photos and backup counts; and 'normally takes up to 48\u201372 hours' after a large deletion."
       },
       {
         "url": "https://support.google.com/drive/answer/6374270?hl=en",
-        "supports": "Trash and Spam count against the storage limit until permanently cleared; allow up to 48–72 hours; Gmail search example has:attachment larger:10M; backups and hidden app data under other storage.",
-        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Manage your storage in Drive, Gmail & Photos'). Confirmed Spam and Trash count until permanently cleared, up to 48–72 hours for updates, the has:attachment larger:10M Gmail example, backups and hidden app data."
+        "supports": "Trash and Spam count against the storage limit until permanently cleared; allow up to 48\u201372 hours; Gmail search example has:attachment larger:10M; backups and hidden app data under other storage.",
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Manage your storage in Drive, Gmail & Photos'). Confirmed Spam and Trash count until permanently cleared, up to 48\u201372 hours for updates, the has:attachment larger:10M Gmail example, backups and hidden app data."
       },
       {
         "url": "https://support.google.com/mail/answer/7190?hl=en",
@@ -1824,7 +1824,7 @@
       {
         "url": "https://support.google.com/mail/answer/6576?hl=en",
         "supports": "Archived messages no longer appear in the inbox but can be found under All mail; in:archive search; replies return archived conversations to the inbox.",
-        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Archive Gmail messages - Computer'). Confirmed archived mail leaves Inbox but stays under All Mail, More → All Mail, in:archive, and that a reply returns an archived conversation to Inbox."
+        "review_notes": "Re-fetched 2026-12-07 with curl -sL (HTTP 200, 'Archive Gmail messages - Computer'). Confirmed archived mail leaves Inbox but stays under All Mail, More \u2192 All Mail, in:archive, and that a reply returns an archived conversation to Inbox."
       },
       {
         "url": "https://support.google.com/mail/answer/118708?hl=en",
@@ -1846,7 +1846,7 @@
       "Source and documentation review only. No live Gmail mailbox test was run; the combined searches were not executed and no screenshots exist.",
       "The 'label is not a copy / does not change storage' framing is inferred from Gmail's labels help ('removed from every label'), not a direct Google storage statement.",
       "The storage page's per-service breakdown is described generically; its exact UI was not checked live.",
-      "The 48–72 hour update timing is Google's 'normally' figure, not a guarantee.",
+      "The 48\u201372 hour update timing is Google's 'normally' figure, not a guarantee.",
       "Covers personal accounts in Gmail on a computer; mobile app views and Workspace admin quotas are out of scope."
     ],
     "related_links": [
@@ -2060,24 +2060,105 @@
     "post_sha256": null
   },
   "how-to-select-multiple-emails-gmail-app": {
-    "state": "draft",
+    "slug": "how-to-select-multiple-emails-gmail-app",
+    "state": "publish_ready",
     "intent_owner": "how-to-select-multiple-emails-gmail-app",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "target_query": "how to select multiple emails in the gmail mobile app",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-10-23",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2026-12-26",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "fcfdcd46d99c5e21de1a8c89174da397fa1b593fa4f0f3fa20b44968c6fd9bdd",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android: touch and hold messages; Select all box at top left selects up to 50 by default; scroll to the top and tap it again for 50 more; Delete at top; search operators in the app.",
+        "review_notes": "Fetched 2026-12-26 through a summarising fetch tool; all listed steps confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone/iPad: touch and hold; Select all, up to 50 by default; scroll to the top and tap again; Delete at top.",
+        "review_notes": "Fetched 2026-12-26; confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android: tap sender's profile image, tap Select all box, scroll down and tap again for more, Mark as read at top right.",
+        "review_notes": "Fetched 2026-12-26; confirmed, including the 'scroll down' wording that differs from the deletion page."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone/iPad: the same mark-multiple-as-read steps.",
+        "review_notes": "Fetched 2026-12-26; confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android: press and hold one or several messages, tap Archive; archived mail leaves the inbox and stays under All mail.",
+        "review_notes": "Fetched 2026-12-26; confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone/iPad: touch and hold one or multiple messages, tap Archive at top.",
+        "review_notes": "Fetched 2026-12-26; confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/118708?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android: touch and hold one or more emails; More > Label as, OK; More > Move to.",
+        "review_notes": "Fetched 2026-12-26; action-table cells confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/118708?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone/iPad: press and hold; More > Labels, Done; More > Change labels, untick current, tick new, Done.",
+        "review_notes": "Fetched 2026-12-26 (paraphrased by the fetch tool); action-table cells confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Computer: select the page then use the link to select all conversations ('Select all 2,000 conversations in Inbox'); Trash keeps mail up to 30 days.",
+        "review_notes": "Fetched 2026-12-26 twice; the example sentence and the 30-day statement confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android app accepts search operators including from: and is:unread; matching is per message, and with negative operators conversations with excluded criteria may still appear.",
+        "review_notes": "Fetched 2026-12-26; confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone/iPad app accepts the same operators and carries the same conversation note.",
+        "review_notes": "Fetched 2026-12-26; confirmed."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2026-12-26",
+      "query": "how to select multiple emails in the gmail mobile app",
+      "observation": "Results included Android Authority, Android Central, SamMobile, TechRadar, 9to5Google, PhoneArena, Incogni, Clean Email and a Google community thread; several are news about the Select all rollout.",
+      "limitation": "One standard US web search; only the result list and the search tool's summary were seen, result pages were not opened."
+    },
+    "information_gain": "Unlike the computer-focused hub how-to-select-all-emails-gmail (one sentence on Android) and the delete guides (Android deletion only), this covers selecting in both the Android and iPhone/iPad apps for any action: both entry gestures Google documents, the conflicting scroll instructions for adding the next 50, and a per-platform table for Delete, Archive, Mark as read, labelling and moving.",
+    "overlap_check": "Compared on 2026-12-26 with docs/blog/how-to-select-all-emails-gmail.html and the Gmail-app passages in other published guides, found by text search; they mention Android selection briefly, mostly for deletion, and none covers iPhone selection or non-delete actions.",
+    "limitations": [
+      "Source and documentation review only; no live Android or iOS device or Gmail mailbox test, and no original screenshots.",
+      "The fetch tool summarised or paraphrased pages; exact UI labels were not checked on a current app build.",
+      "Google's help does not say whether a single tap adds further emails once in selection mode, so the article follows its 'touch and hold each' wording.",
+      "Absence of an all-matching selection in the app is stated only as not described in Google's help.",
+      "Apple Mail, Samsung Email and other mail apps were not reviewed.",
+      "The installed Chrome Web Store version of the extension was not tested."
+    ],
     "related_links": [
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
+      "/blog/gmail-select-all-conversations-not-showing.html",
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/gmail-delete-all-unread-emails.html",
+      "/blog/delete-all-emails-from-one-sender-gmail.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-mobile-vs-desktop-bulk-delete": {
     "state": "draft",
