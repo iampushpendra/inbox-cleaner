@@ -2254,7 +2254,7 @@
     "slug": "how-long-does-bulk-delete-take-gmail",
     "target_query": "how long does it take to bulk delete emails in gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
@@ -2277,7 +2277,8 @@
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail",
       "gmail-archive-vs-delete"
-    ]
+    ],
+    "deferred_reason": "The article cannot say how long a bulk delete takes because nothing was measured and Google publishes no figure, and most of the rest repeats published guides."
   },
   {
     "slug": "gmail-select-all-greyed-out",
