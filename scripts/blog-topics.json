@@ -2578,7 +2578,7 @@
     "slug": "gmail-older-than-vs-before",
     "target_query": "what is the difference between older_than and before in gmail",
     "eyebrow": "Gmail Search",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "age",
     "answer_angle": "Compare rolling age and fixed calendar boundaries with concrete dated examples and a repeatable verification step.",
     "priority": 1,
@@ -2601,7 +2601,8 @@
       "how-to-delete-emails-older-than-a-year-gmail",
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail"
-    ]
+    ],
+    "deferred_reason": "Published guides already explain the rolling-age versus fixed-date difference, and without a mailbox test of the actual cutoff this draft adds too little to justify a separate page."
   },
   {
     "slug": "gmail-delete-old-unread-keep-recent",
