@@ -149,6 +149,21 @@ def wait_live(slug, minutes=6):
     return False
 
 
+def indexnow(slugs):
+    """Tell Bing, Yandex, Naver and Seznam about changed pages. Best effort."""
+    host = growth.SITE.split("/")[2]
+    key = next(p.stem for p in (ROOT / "docs").glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem))
+    body = dict(host=host, key=key, keyLocation=f"{growth.SITE}{key}.txt",
+                urlList=[growth.SITE + path for path in slugs])
+    request = urllib.request.Request("https://api.indexnow.org/indexnow", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as reply:
+            log(f"indexnow: {len(slugs)} URLs, HTTP {reply.status}")
+    except OSError as error:
+        log(f"indexnow failed: {error}")
+
+
 def article(slug, kind, gsc, ledger):
     """Take one article from topic to live page. Returns False if review defers it."""
     clean()
@@ -219,7 +234,10 @@ def article(slug, kind, gsc, ledger):
     ledger.append(dict(date=str(date.today()), slug=slug, kind=kind,
                        before=gsc["pages"].get(slug, dict(clicks=0, impressions=0, position=None))))
     growth.save("ledger.json", ledger)
-    log(f"{verb}ed {slug} ({'live' if wait_live(slug) else 'pushed, NOT yet seen live'})")
+    live = wait_live(slug)
+    log(f"{verb}ed {slug} ({'live' if live else 'pushed, NOT yet seen live'})")
+    if live:
+        indexnow([f"blog/{slug}.html", "blog/"])
     return True
 
 

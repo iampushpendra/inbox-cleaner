@@ -12,6 +12,7 @@ Versioning: see `VERSION` file (semver, no `package.json` — this isn't a Node/
 - Writing and review moved back to Claude Code, in separate sessions with file and web tools only. `scripts/daily_publish.py` does approval, gates, commits and pushes.
 - Added `scripts/growth_loop.py`: Search Console data now ranks new topics, picks one weak page a day to rework, records before/after figures and supplies new topics weekly.
 - Target is 5 new posts and 1 refresh a day, with catch-up runs at 2 PM and 8 PM.
+- Every published or reworked page is sent to IndexNow (Bing, Yandex, Naver, Seznam).
 
 Earlier in this release:
 
