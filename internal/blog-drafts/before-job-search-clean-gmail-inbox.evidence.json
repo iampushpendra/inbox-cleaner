@@ -1,0 +1,92 @@
+{
+  "slug": "before-job-search-clean-gmail-inbox",
+  "state": "draft",
+  "intent_owner": "before-job-search-clean-gmail-inbox",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to clean your gmail inbox before a job search",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-30",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "'Each Google Account includes up to 15 GB of storage, which is shared across Gmail, Google Drive, and Google Photos.' Over quota: 'Your ability to send and receive email in Gmail can be impacted.' Storage includes 'Gmail messages and attachments, which includes your Spam and Trash folders.' Supports the storage table row, step 1 and FAQ 1.",
+      "review_notes": "Fetched 2026-11-30 via web-fetch subagent, HTTP 200, no redirect. The page does NOT say whether incoming mail bounces to the sender, so the article only repeats 'can be impacted' and avoids saying recruiters' mail will bounce. 'Deleting mail only frees space once it leaves Trash' is an inference from Trash counting toward storage."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/1366858?hl=en",
+      "supports": "Computer steps: open Gmail, More > Spam, check the box next to the email, 'At the top, click Not spam.' Supports the Spam table row and step 6.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. The page gives no retention period for Spam, so the article states none. 'A first message from an unfamiliar company or hiring platform can be filtered' is general framing, not a Google statement about recruiter mail."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Filters: click 'Show search options' in the search box, enter criteria, click 'Create filter', 'Choose what you'd like the filter to do', click Create filter. Filters can 'send email to a label'. Supports step 5.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. The page does not list the dialog's individual options; the article therefore does not mention 'Never send it to Spam' and only says to apply the label. 'Put the alias in the To field' relies on the standard search-options form, which the fetched page did not quote field-by-field."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/118708?hl=en",
+      "supports": "'On the left, next to \"Labels,\" click Create new label', enter a name, click 'Create'. Supports step 4.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/22370?hl=en",
+      "supports": "'Use Gmail aliases': 'An easy way to sort your email is to add categories after your username', example janedoe+school@gmail.com goes to janedoe@gmail.com, followed by creating filters. Supports step 5 and FAQ 2.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. The page also notes 'Send as' for third-party addresses ends January 2027, which this article does not use. No Google source says whether job-board sign-up forms accept '+'; the article only says to fall back to the plain address if a form rejects it."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/15433283?hl=en",
+      "supports": "'Next to the sender's name, click Unsubscribe'; 'some senders may require you to go to their website'; 'it may take a few days for you to stop receiving emails'. Supports step 3.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. The older URL mail/answer/8151 now covers blocking and links here for unsubscribing, so 8151 is not cited."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "category: ('If you use inbox categories'), older_than: (d/m/y), has:attachment, filename:pdf, is:starred examples; caveat 'When you use negative search operators, conversations with excluded criteria may still appear... Gmail identifies matching messages first.' Supports step 2 and the 'What shouldn't I delete' section.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. The to: operator used in the final section was not quoted in this fetch; the reviewer should confirm it on the page. Example searches combine documented operators but were not run in a live mailbox."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'When you delete a message in Gmail, it's moved to Trash.' Up to 30 days recoverable; 'After 30 days... The message is permanently deleted.' Supports the Trash sentence.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-30",
+    "query": "how to clean your gmail inbox before a job search",
+    "results_reviewed": [
+      "clean.email 'How to Clean Up Gmail Inbox Quickly' and 'How Can I Clean Out My Gmail Inbox Quickly' (snippets)",
+      "ClickUp 'how to clean up your Gmail inbox' (snippet)",
+      "Make Tech Easier inbox zero guide (snippet)",
+      "Incogni 'How to clear your Gmail inbox' (snippet)",
+      "Fox News / CyberGuy 'how to clean up your Gmail inbox' (snippet)",
+      "Streak, Spike, eM Client and PCWorld Gmail cleanup guides (snippets)"
+    ],
+    "observation": "Every result reviewed is a generic Gmail cleanup or inbox-zero guide. None addresses a job search: none puts storage and Spam checks ahead of tidying because they affect whether replies arrive, none suggests a plus-alias sign-up plus label filter for job boards, and none says which records to keep before deleting.",
+    "limitation": "One standard US web search; pages judged from titles and snippets only."
+  },
+  "information_gain": "A job-search-specific readiness order: a check/why/what-to-do table that ranks storage (Google: over quota can impact sending and receiving) and Spam ahead of clutter, a six-step setup ending in a '+jobs' plus-alias sign-up routed to a Job search label by a filter (so alerts can be found and removed with one to: search later), a records-to-keep list with a has:attachment filename:pdf search, and guidance that sender-wide extension cleanup suits retail/newsletter clutter but not job-related senders.",
+  "overlap_check": "delete-job-alert-emails-gmail (published) owns deleting job-alert emails after or during a search; this draft only links to it in the final section and does not repeat its procedure. Hub delete-all-emails-from-one-sender-gmail owns sender deletion; linked, not repeated. gmail-mailbox-full-cant-receive-emails owns the full-storage problem; linked from the table. how-to-unsubscribe-from-emails-gmail, how-to-select-all-emails-gmail and gmail-archive-vs-delete are linked for their jobs.",
+  "limitations": [
+    "Documentation and source review only. No live mailbox testing and no screenshots.",
+    "Example searches (category:promotions older_than:6m, has:attachment filename:pdf, older_than:1y -is:starred, to:yourname+jobs@gmail.com) were not run against real mail.",
+    "Google's storage page says sending and receiving 'can be impacted' when over quota; it does not say mail bounces, and the article claims no more than that.",
+    "The filter help page does not enumerate dialog options or the To field; the filter step's field names rely on the standard search-options form and should be rechecked in the live UI.",
+    "No source covers whether job-board sign-up forms accept plus addresses or whether employers' first messages are commonly marked spam; the article frames these as possibilities, not findings.",
+    "Extension guidance is version-neutral (works in an open Gmail tab in desktop Chrome, groups by sender, moves to Trash, sender-wide action cannot keep starred/date/category limits) and claims no 3.4.0-only features.",
+    "SERP review was one standard search judged from snippets."
+  ],
+  "related_links": [
+    "/blog/delete-job-alert-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/how-to-unsubscribe-from-emails-gmail.html",
+    "/blog/gmail-mailbox-full-cant-receive-emails.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "a32eac82b6c5280447891da2ce32dc076ff574da3587ef61e41cc49db18498d6",
+  "review_needed": "An independent reviewer should re-open the sources, confirm the to: operator on answer/7190 and the filter dialog's To field and label option in the live Gmail UI, confirm the extension paragraph against the build live on the Chrome Web Store, confirm the article stays distinct from delete-job-alert-emails-gmail, then record evidence_checked or publish_ready with a real reviewer identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-find-large-emails-without-attachments.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Find Large Gmail Emails Without Attachments | Inbox Cleaner</title>
+  <meta name="description" content="Search Gmail for larger:5M -has:attachment to list big messages with no regular attachment, then open them to see what makes them large before deleting.">
+  <meta property="og:title" content="How to Find Large Gmail Emails Without Attachments | Inbox Cleaner">
+  <meta property="og:description" content="Search Gmail for larger:5M -has:attachment to list big messages with no regular attachment, then open them to see what makes them large before deleting.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-find-large-emails-without-attachments.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Find Large Gmail Emails Without Attachments",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Find Large Gmail Emails Without Attachments",
+    "step": [
+      { "@type": "HowToStep", "name": "Search the whole size band", "text": "In Gmail on a computer, search larger:5M and note how many conversations match." },
+      { "@type": "HowToStep", "name": "Exclude regular attachments", "text": "Search larger:5M -has:attachment to list large messages that Gmail does not treat as having an attachment." },
+      { "@type": "HowToStep", "name": "Open a few results", "text": "Open each candidate and look at the body for embedded pictures, long forwarded chains or newsletter-style layouts." },
+      { "@type": "HowToStep", "name": "Inspect the raw message if needed", "text": "Next to Reply, click More and then Show original to see the full raw message, including any embedded image parts." },
+      { "@type": "HowToStep", "name": "Review conversations before deleting", "text": "Check every message in a matching conversation, select only what you reviewed, and move it to Trash." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does larger: measure the attachment or the whole email?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google describes larger:, smaller: and size: as finding emails by their size. It does not say the operator measures only attachments, so treat it as a whole-message filter." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does has:attachment include inline images?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google does not say. Its search reference lists inline images as a separate kind of content under has:, but gives no operator for them. Open results to check rather than relying on either assumption." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do Google Drive links make an email large?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A Drive link is a link, not the file. When attachments exceed Gmail's 25 MB sending limit, Gmail replaces them with a Drive link, and that file is stored in Drive rather than inside the email." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Storage</span>
+    <h1 class="blog-h1">How to Find Large Gmail Emails Without Attachments</h1>
+    <p class="blog-meta">Updated November 2026 · 4 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To find large Gmail emails without attachments, search <code>larger:5M -has:attachment</code> in Gmail on a computer. Gmail's size operators filter on message size, not just file size, so this lists big messages that have no regular attachment. Open a few to see what makes them large, usually embedded pictures or long forwarded chains, and review each conversation before you move anything to Trash.
+      </div>
+
+      <p>You searched <code>larger:10M</code>, expected a list of PDFs and videos, and found emails with no paperclip icon. That is normal. Google describes <code>larger:</code>, <code>smaller:</code> and <code>size:</code> as ways to "find emails by their size" (<a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operators</a>). It does not say they measure attachments only, so anything stored in the message counts.</p>
+
+      <h2>Which search finds big emails that have no attachment?</h2>
+      <ol class="blog-steps">
+        <li><strong>Search the size band.</strong> Search <code>larger:5M</code> and note how many conversations match.</li>
+        <li><strong>Exclude regular attachments.</strong> Search <code>larger:5M -has:attachment</code>. The minus sign excludes a criterion, and <code>has:attachment</code> is Google's documented attachment operator.</li>
+        <li><strong>Open a few results.</strong> Look at the body for embedded pictures, newsletter-style layouts or long chains of quoted replies.</li>
+        <li><strong>Inspect the raw message if the body looks small.</strong> Next to Reply, click More and then <strong>Show original</strong>. Google says the full message opens in a new window (<a href="https://support.google.com/mail/answer/29436?hl=en">view an email's full header</a>). Long blocks of encoded text usually belong to an embedded image or another file part.</li>
+        <li><strong>Review before deleting.</strong> Check every message in a matching conversation, then select only what you reviewed and move it to Trash (<a href="https://support.google.com/mail/answer/7401?hl=en">delete or recover Gmail messages</a>).</li>
+      </ol>
+      <p>Try <code>larger:2M -has:attachment</code> if the 5 MB search is empty. For thresholds and size bands in general, use <a href="../blog/how-to-find-biggest-emails-gmail.html">how to find the biggest emails in Gmail</a>.</p>
+
+      <h2>What usually makes an email big without an attachment?</h2>
+      <p>This table is a reading guide for what you see after opening a result. It is based on Google's documentation plus general email structure, not on a measured test mailbox.</p>
+      <table>
+        <thead>
+          <tr><th>What you see when you open it</th><th>Likely size source</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Photos or screenshots shown inside the text</td><td>Inline images stored in the message. Google lists inline images as separate from attachments under <code>has:</code>.</td><td>Save any picture you need, then delete the message.</td></tr>
+          <tr><td>A long thread with many quoted replies</td><td>Each reply repeating earlier content, sometimes including earlier images</td><td>Keep the newest message if it has the full history, after checking it really does.</td></tr>
+          <tr><td>A newsletter or marketing layout</td><td>Images and heavy formatting in the body</td><td>Usually safe to remove after a quick look. Consider sender cleanup if one sender sends many.</td></tr>
+          <tr><td>A Drive link instead of a file</td><td>Not the link. Over-limit files are stored in Drive, not in the email.</td><td>Look elsewhere for the size. Deleting the email does not free the file's Drive storage.</td></tr>
+          <tr><td>Nothing visible explains the size</td><td>An attachment or embedded part that Gmail does not count as <code>has:attachment</code></td><td>Use Show original, or keep it if you can't tell what it is.</td></tr>
+        </tbody>
+      </table>
+      <p>Google says that for personal accounts, attachments over the 25 MB limit are removed and "added as a Google Drive link in the email" (<a href="https://support.google.com/mail/answer/6584?hl=en">Gmail attachment limits</a>). Those files count toward Drive storage, not the email's size.</p>
+
+      <h2>Why can a result still contain an attachment?</h2>
+      <p>Gmail matches messages, then shows conversations. Google warns that with negative operators, "conversations with excluded criteria may still appear" because Gmail "identifies matching messages first" (<a href="https://support.google.com/mail/answer/7190?hl=en">search operator tips</a>). One large message without an attachment can bring in a thread where another reply carries the PDF you need. Open the conversation before selecting it.</p>
+      <p>Google also doesn't document whether <code>has:attachment</code> matches inline images. Depending on the answer, some picture-heavy emails may be missing from the <code>-has:attachment</code> list or may appear in both lists. Comparing <code>larger:5M</code>, <code>larger:5M has:attachment</code> and <code>larger:5M -has:attachment</code> shows how your mailbox splits, but conversation counts are not bytes and may overlap.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Should I delete these in Gmail or with a sender cleanup tool?</h2>
+      <p>Use Gmail search when size is the reason. Inbox Cleaner groups senders by email count in an open Gmail tab in desktop Chrome, and moves the selected senders' mail to Trash. It has no size or attachment filter, and counts are not storage measurements. It fits when the big emails turn out to be newsletters from a few senders you no longer want, like the workflow in <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>.</p>
+      <p>To act on a reviewed size search at scale, see <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail</a> and the size workflow in <a href="../blog/gmail-delete-emails-by-size.html">how to delete Gmail emails by size safely</a>. Gmail storage counts messages and attachments, including Spam and Trash, and Google says updates after large deletions can take 48–72 hours (<a href="https://support.google.com/googleone/answer/9312312?hl=en">Google One storage</a>). If Gmail isn't your main storage user, start with <a href="../blog/how-to-free-up-gmail-storage.html">how to free up Gmail storage</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does larger: measure the attachment or the whole email?</p>
+          <p class="faq-a">Google describes larger:, smaller: and size: as finding emails by their size. It does not say the operator measures only attachments, so treat it as a whole-message filter.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does has:attachment include inline images?</p>
+          <p class="faq-a">Google does not say. Its search reference lists inline images as a separate kind of content under has:, but gives no operator for them. Open results to check rather than relying on either assumption.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Do Google Drive links make an email large?</p>
+          <p class="faq-a">A Drive link is a link, not the file. When attachments exceed Gmail's 25 MB sending limit, Gmail replaces them with a Drive link, and that file is stored in Drive rather than inside the email.</p>
+        </div>
+      </div>
+
+      <p><em>Source review: Google help pages for search operators, attachment limits, full headers, deletion and storage checked 25 November 2026. Extension scope checked against repository version 3.4.0 product facts (published store version 3.2.1). No live mailbox test or screenshot is claimed. The table is guidance, not measured results.</em></p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

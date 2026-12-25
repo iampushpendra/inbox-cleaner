@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/how-much-storage-do-emails-take-gmail.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Much Storage Do Emails Take Up in Gmail? | Inbox Cleaner</title>
+  <meta name="description" content="No single number: Gmail counts each message's full size, attachments included, plus Spam and Trash. Estimate your own mix with five size-band searches.">
+  <meta property="og:title" content="How Much Storage Do Emails Take Up in Gmail? | Inbox Cleaner">
+  <meta property="og:description" content="No single number: Gmail counts each message's full size, attachments included, plus Spam and Trash. Estimate your own mix with five size-band searches.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/how-much-storage-do-emails-take-gmail.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How Much Storage Do Emails Take Up in Gmail?",
+    "datePublished": "2026-11-26",
+    "dateModified": "2026-11-26",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How Much Storage Do Emails Take Up in Gmail?",
+    "step": [
+      { "@type": "HowToStep", "name": "Check the Gmail share of your quota", "text": "Open your Google storage breakdown and note how much of the shared quota Gmail uses compared with Drive and Photos." },
+      { "@type": "HowToStep", "name": "Run the five size-band searches", "text": "In desktop Gmail, search in:anywhere with each band in turn: smaller:100K, larger:100K smaller:1M, larger:1M smaller:5M, larger:5M smaller:10M, and larger:10M. Note the result count for each." },
+      { "@type": "HowToStep", "name": "Turn counts into a rough range", "text": "Multiply each band's count by its lower and upper size bound to get a minimum and maximum for that band. Treat the result as a rough range, not a measurement." },
+      { "@type": "HowToStep", "name": "Review the heaviest band first", "text": "Open the band that contributes the most estimated space and review those conversations before deleting anything." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does an email's text take up much Gmail storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually not compared with attachments. Google does not publish an average message size, but a single attachment near the 25 MB personal limit outweighs a very large number of text-only messages. Run the size-band searches to see your own mix." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do emails in Spam and Trash still take up storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google counts Gmail messages and attachments, including the Spam and Trash folders, until they are permanently removed." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a Google Drive link in an email use my Gmail storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The link itself is part of a small message. The linked file is stored in Google Drive and counts toward its owner's storage, not as a Gmail attachment." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Inbox Cleaner show how many megabytes each sender uses?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It ranks senders by email count, and counts are not bytes. Use Gmail size searches when you need to know where the space is." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <div class="blog-nav-right">
+    <a class="nav-blog-link" href="/blog/">All guides</a>
+    <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+  </div>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How Much Storage Do Emails Take Up in Gmail?</h1>
+    <p class="blog-meta">Updated November 2026 · 4 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> Gmail has no fixed storage cost per email. Each message counts at its own size, attachments included, and mail in Spam and Trash counts too. All of it comes out of the same quota as Drive and Photos, which is 15 GB on a free account. Attachments usually dominate. To estimate your own mix, run five <code>larger:</code>/<code>smaller:</code> size-band searches in desktop Gmail.
+      </div>
+
+      <p>Google doesn't publish an average email size, and any single figure you see quoted is somebody's estimate. What Google does document is what counts and how to search by size. That's enough to measure your own mailbox roughly, without guessing.</p>
+
+      <h2>What counts toward Gmail storage?</h2>
+      <p>Google's storage policy counts "Gmail messages and attachments, which includes your Spam and Trash folders." Each Google Account includes up to 15 GB, "shared across Gmail, Google Drive, and Google Photos" (<a href="https://support.google.com/googleone/answer/9312312?hl=en">Google One storage policy</a>). Paid plans and Workspace accounts can have a different allowance, so check the quota your account actually shows.</p>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Counts toward storage?</th><th>Source note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Message text, HTML and inline images</td><td>Yes, as part of the message</td><td>Included in "Gmail messages"</td></tr>
+          <tr><td>Attachments up to the 25 MB personal limit</td><td>Yes</td><td>"Attachments count toward your Google storage" (<a href="https://support.google.com/mail/answer/6584?hl=en">Gmail attachments help</a>)</td></tr>
+          <tr><td>Files over the limit, sent as a Drive link</td><td>In Drive, against the file owner's storage, not as a Gmail attachment</td><td>Gmail "adds it as a Google Drive link"</td></tr>
+          <tr><td>Spam and Trash</td><td>Yes, until permanently removed</td><td>Google One storage policy</td></tr>
+          <tr><td>Archived mail</td><td>Yes, because archiving only hides mail from the Inbox</td><td>Archived mail is still Gmail mail</td></tr>
+        </tbody>
+      </table>
+      <p>A message can also take more space than the files you attached. In its Workspace receiving limits, Google says message size limits apply "after encoding, which adds about a 37% increase" (<a href="https://knowledge.workspace.google.com/admin/gmail/gmail-receiving-limits-in-google-workspace?hl=en">Workspace receiving limits</a>). Google doesn't say whether the storage meter or the <code>size:</code> search uses that encoded size. So read a file's own size as a lower bound for the email that carries it, not as an exact figure.</p>
+
+      <h2>How do I estimate how much space my emails use?</h2>
+      <p>Gmail's search reference lists <code>size:</code>, <code>larger:</code> and <code>smaller:</code> to "find emails by their size," with <code>larger:10M</code> as an example (<a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operators</a>). If you count matches in fixed size bands, you get a rough size profile of your mailbox. That isn't the same as hunting for the biggest messages, which our guide on <a href="../blog/how-to-find-biggest-emails-gmail.html">how to find the biggest emails in Gmail</a> covers.</p>
+      <ol class="blog-steps">
+        <li><strong>Check the Gmail share first.</strong> Open your Google storage breakdown and see how much space Gmail uses next to Drive and Photos. If Drive or Photos takes most of it, no amount of email maths will solve the problem.</li>
+        <li><strong>Run the five band searches.</strong> In desktop Gmail, search each band below. Adding <code>in:anywhere</code> includes Spam and Trash, which also count. Write down the result count for each.</li>
+        <li><strong>Turn counts into a range.</strong> Multiply each count by the band's lower and upper bound. Add up the minimums and maximums separately.</li>
+        <li><strong>Review the heaviest band first.</strong> Open the band with the largest estimated total and review those conversations before deleting anything.</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Search</th><th>Band</th><th>Space per match, roughly</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>in:anywhere smaller:100K</code></td><td>Text and light HTML mail</td><td>Under 100 KB</td></tr>
+          <tr><td><code>in:anywhere larger:100K smaller:1M</code></td><td>Image-heavy newsletters, small attachments</td><td>100 KB to 1 MB</td></tr>
+          <tr><td><code>in:anywhere larger:1M smaller:5M</code></td><td>Typical documents and photos</td><td>1 to 5 MB</td></tr>
+          <tr><td><code>in:anywhere larger:5M smaller:10M</code></td><td>Large documents, several photos</td><td>5 to 10 MB</td></tr>
+          <tr><td><code>in:anywhere larger:10M</code></td><td>The heaviest attachments</td><td>10 MB and up</td></tr>
+        </tbody>
+      </table>
+      <p>Treat the bands as approximate. Google's search page doesn't define whether K and M mean 1,000 or 1,024, and it doesn't say how messages exactly on a boundary are counted. Results are also conversations. A matching thread can contain messages of other sizes, and a very large result count may only be shown approximately.</p>
+
+      <h2>What does a worked estimate look like?</h2>
+      <p>These numbers are invented to show the arithmetic. They are not measurements from a real mailbox. Suppose your band counts come back as 40,000, 6,000, 900, 120 and 30.</p>
+      <table>
+        <thead>
+          <tr><th>Band</th><th>Count</th><th>Minimum</th><th>Maximum</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Under 100 KB</td><td>40,000</td><td>~0</td><td>4 GB</td></tr>
+          <tr><td>100 KB–1 MB</td><td>6,000</td><td>0.6 GB</td><td>6 GB</td></tr>
+          <tr><td>1–5 MB</td><td>900</td><td>0.9 GB</td><td>4.5 GB</td></tr>
+          <tr><td>5–10 MB</td><td>120</td><td>0.6 GB</td><td>1.2 GB</td></tr>
+          <tr><td>Over 10 MB</td><td>30</td><td>0.3 GB</td><td>No fixed ceiling; open each one</td></tr>
+        </tbody>
+      </table>
+      <p>The ranges are wide, and that's the honest result. Even so, they show where to look. The 40,000 small emails can't use more than about 4 GB in total. The 150 messages over 5 MB use at least 0.9 GB between them, and they take far fewer decisions to review. To narrow a wide band, split it, for example <code>larger:100K smaller:300K</code> and <code>larger:300K smaller:1M</code>. When the total doesn't roughly match the Gmail figure in your storage breakdown, keep the difference in mind. Your bands may be miscounted, or the breakdown may still be catching up after recent deletions.</p>
+
+      <h2>Why can the total change slowly after I delete mail?</h2>
+      <p>Deleted mail goes to Trash, and Trash still counts until it's emptied or its messages are removed after 30 days (<a href="https://support.google.com/mail/answer/7401?hl=en">Gmail delete and recover help</a>). Google also says it "normally takes up to 48–72 hours" for storage to update accurately after a large deletion. If mail has already stopped arriving, follow our checklist for <a href="../blog/gmail-mailbox-full-cant-receive-emails.html">a full Gmail mailbox that can't receive email</a> before deleting more.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>When does sender cleanup help, and when does size matter more?</h2>
+      <p>If the heaviest band is large attachments, native Gmail is the right tool. Our guide to <a href="../blog/gmail-delete-emails-by-size.html">deleting Gmail emails by size</a> walks through the review. If the space is spread across thousands of newsletters and notifications, clearing whole senders can be more practical. See <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>, and <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail</a> for the select-all-conversations step.</p>
+      <p>Inbox Cleaner is a Chrome extension that runs in an open Gmail tab in desktop Chrome. It ranks senders by email count and moves the senders you select to Trash. Counts are not bytes, and the extension doesn't measure storage or apply a size filter. Use the size bands above to find out where the space is. Use sender cleanup when the volume really is the problem.</p>
+
+      <p class="blog-meta">Source review: 26 November 2026. Storage scope, attachment limits, encoding overhead, size operators and Trash behaviour were checked against the linked Google pages. The worked example is illustrative. No live-mailbox test or original screenshot is claimed.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does an email's text take up much Gmail storage?</p>
+          <p class="faq-a">Usually not compared with attachments. Google does not publish an average message size, but a single attachment near the 25 MB personal limit outweighs a very large number of text-only messages. Run the size-band searches to see your own mix.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Do emails in Spam and Trash still take up storage?</p>
+          <p class="faq-a">Yes. Google counts Gmail messages and attachments, including the Spam and Trash folders, until they are permanently removed.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does a Google Drive link in an email use my Gmail storage?</p>
+          <p class="faq-a">The link itself is part of a small message. The linked file is stored in Google Drive and counts toward its owner's storage, not as a Gmail attachment.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can Inbox Cleaner show how many megabytes each sender uses?</p>
+          <p class="faq-a">No. It ranks senders by email count, and counts are not bytes. Use Gmail size searches when you need to know where the space is.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

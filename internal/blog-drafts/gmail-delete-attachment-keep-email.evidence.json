@@ -1,0 +1,75 @@
+{
+  "slug": "gmail-delete-attachment-keep-email",
+  "state": "draft",
+  "intent_owner": "gmail-delete-attachment-keep-email",
+  "hub_slug": "gmail-delete-emails-by-size",
+  "target_query": "can i delete an attachment in gmail but keep the email",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/30719?hl=en",
+      "supports": "'To remove original attachments when you reply to or forward a message, on the right of the attachment, click Remove attachment.' 'Attachments are included when you forward a message, but aren't automatically included when you reply to a message.' Download (hover, click Download) and Download to Google Drive ('Click Add to Drive'; 'You can't add certain attachments to Google Drive'). Computer version.",
+      "review_notes": "Fetched 2026-11-25 by the drafting agent via a fetch subagent; quotes as reported. No option to remove an attachment from a received message is documented. The page does not mention a 25 MB limit or Drive links, and the article makes no such claim. The 'certain attachments can't be added to Drive' caveat is not in the article; reviewer may add it to step 1."
+    },
+    {
+      "url": "https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify",
+      "supports": "'Modifies the labels and the Classification Label values on the specified message.' Request body only has addLabelIds, removeLabelIds, addClassificationLabels, removeClassificationLabelIds.",
+      "review_notes": "Fetched 2026-11-25. The page does not explicitly say content cannot be edited; the article says Google 'publishes no way to edit' content, which follows from the method list. Reviewer should confirm that wording is not overstated."
+    },
+    {
+      "url": "https://developers.google.com/gmail/api/reference/rest/v1/users.messages",
+      "supports": "Method list: batchDelete, batchModify, delete, get, import, insert, list, modify, send, trash, untrash. insert: 'Directly inserts a message into only this user's mailbox similar to IMAP APPEND'. import: 'Imports a message into only this user's mailbox, with standard email delivery scanning and classification'.",
+      "review_notes": "Fetched 2026-11-25. No content-edit method listed. Basis for the add-on checklist's expectation that such tools create a copy and remove the original; labelled in the article as reasoning, not product testing."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Delete a message in a conversation: open the message, next to Reply click More, then Delete this message (requires conversation view). Deleted messages move to Trash; recoverable up to 30 days, then permanently deleted.",
+      "review_notes": "Fetched 2026-11-25. All points confirmed by quote."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Storage includes 'Gmail messages and attachments, which includes your Spam and Trash folders'; up to 15 GB shared across Gmail, Drive and Photos; 'it normally takes up to 48–72 hours for Google's systems to accurately update the storage space.'",
+      "review_notes": "Fetched 2026-11-25. Quotes confirmed. The 48–72 hour sentence refers to 'files' generally; the article phrases it as 'large deletions'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "larger:, has:attachment search operators used in the size-check section.",
+      "review_notes": "Not re-fetched in this run; the same operators are cited by published posts gmail-delete-emails-by-size and how-to-find-biggest-emails-gmail. Reviewer should recheck."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "can i delete an attachment in gmail but keep the email",
+    "observation": "Standard web search returned Mozilla support threads (Thunderbird detach), Apple Community threads (Apple Mail Remove Attachments), a clean.email guide, a Chrome Web Store extension listing that strips attachments, a Google Workspace Marketplace add-on (listing updated 2022-12-16), and a Google Groups GAM thread. Results agree Gmail web can't do it natively and point to third-party tools; forum users report desktop-client detach either only affects the local copy or produces a duplicate server copy. None cite Google's Remove attachment scope, explain why (the Gmail API's modify only touches labels), or give a keep-file/keep-text/keep-thread decision table.",
+    "limitation": "A single standard search, US results only; not a full SERP capture. Third-party products were not named in the article because their behaviour could not be verified (the Chrome Web Store listing did not render for the fetcher)."
+  },
+  "information_gain": "(1) Sourced explanation of why it is impossible: Google's Remove attachment applies only to replies/forwards, and the Gmail API's messages.modify only changes labels, with no content-edit method, so every 'removal' is really copy-then-delete. (2) A decision table by what the reader wants to keep (file only, text only, both, rest of the conversation, neither) with what each option gives up. (3) Step-by-step forward-to-self workaround with an explicit note that the copy is a new message from you dated today. (4) A vendor-neutral checklist for attachment-removal add-ons and desktop clients derived from the API constraint. (5) A size check before bothering, plus the Trash/storage timing.",
+  "overlap_check": "Published gmail-delete-emails-by-size (hub) and how-to-find-biggest-emails-gmail cover finding/deleting large mail; both linked, neither addresses removing only the attachment. Unpublished drafts gmail-save-attachments-before-delete and gmail-delete-old-attachments-keep-recent each answer this question in one FAQ/short section and name this slug as the intent owner; once published they should link here. No published page owns this query.",
+  "limitations": [
+    "Source and documentation review only; no live Gmail mailbox test was run and no screenshots were produced.",
+    "The forward-to-self workaround is not a documented Gmail feature and was not tested. The statements that the copy is from you, dated today, in a new conversation, and that Gmail usually adds original details as text in a forward, are ordinary Gmail behaviour, not sourced.",
+    "The add-on checklist is reasoning from the Gmail API reference, not testing of any third-party product; no product is named.",
+    "That an Add to Drive copy survives deleting the email is ordinary behaviour (a separate Drive copy), not quoted from the attachments page.",
+    "Computer versions of Google help only; Gmail mobile apps were not reviewed, and the FAQ says so.",
+    "Inbox Cleaner statements checked against scripts/product-facts.json for repository 3.4.0 (unreleased; store 3.2.1): sender-scoped Trash/Archive, no attachment scope."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-permanently-delete-gmail-emails.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-25; --ready not run because the draft is not in docs/blog.",
+  "review_needed": "An independent substantive reviewer should re-read the cited Google pages claim by claim (Remove attachment scope, forward includes attachments, messages.modify scope, Delete this message, Trash 30 days, storage counting), decide whether the unsourced ordinary-behaviour statements about forwards and Drive copies are acceptably hedged, consider adding the 'certain attachments can't be added to Drive' caveat, then (if satisfied) promote to scripts/content-records.json with real identity, verified_on and post_sha256."
+}

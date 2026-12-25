@@ -1,0 +1,81 @@
+{
+  "slug": "delete-emails-shared-mailbox-workspace",
+  "state": "draft",
+  "intent_owner": "delete-emails-shared-mailbox-workspace",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to delete emails in a shared google workspace mailbox",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-28",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://knowledge.workspace.google.com/admin/users/create-a-shared-inbox?hl=en",
+      "supports": "'Supported editions for this feature: Business Starter, Business Standard, and Business Plus.' Shared inbox is built on delegation: 'you can add users as delegates to sales@example.com to create a shared inbox'. 'Once a shared inbox is set up, a delegate can read, send, and delete messages.' Phased rollout: 'If you don't see it in your Google Admin console yet, use delegated Gmail accounts instead.' Supports table row 1, quick answer and the phased-rollout paragraph.",
+      "review_notes": "Fetched 2026-11-28 via web-fetch subagent, HTTP 200, 'Last updated 2026-11-10 UTC'. Page states no license requirement, no member limit and nothing about mobile; the article claims none of these."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/138350?hl=en",
+      "supports": "Delegate 'can read, send, and delete emails in your account'; can't chat or change the password. Opening: click profile picture, choose the account marked 'Delegated', opens in a new tab. 'It can take up to 24 hours before a delegate can use your account'; invitation 'expires after a week'. Work/school: 'you can only add other people or groups in your organization as your delegate'; ask admin to make sure delegation is turned on. 40 concurrent users typical; heavy use or automated processes 'such as APIs or browser extensions' might reduce it. Lists features unavailable in Gmail for Android/iPhone/iPad. Supports step 1, table row 2, FAQ 2 and 4, the extension concurrency caveat and the desktop-only advice.",
+      "review_notes": "Fetched 2026-11-28 (Computer version), HTTP 200, no last-updated date shown. Android/iPhone tabs not fetched, so the article does not describe mobile access steps. Page does not say whose Trash a delegate's deletions go to."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/users/delegate-a-users-email-address",
+      "supports": "Admin setting 'Let users delegate access to their mailbox to other users in the domain' under Apps > Google Workspace > Gmail > User Settings > Mail delegation. 'Delegates can read, send, and delete messages for the delegated account.' Supports the admin-setting mention in Sources and FAQ 2.",
+      "review_notes": "Fetched 2026-11-28, 'Last updated 2026-11-10 UTC'. Does not state the default value of the setting or what happens to deleted mail."
+    },
+    {
+      "url": "https://support.google.com/a/answer/167430?hl=en",
+      "supports": "Collaborative Inbox: resolve by marking 'complete, needing no further action, or a duplicate'; filter to unresolved conversations. 'You can delete conversations you resolved. If you do, they disappear permanently and you can't restore them.' Supports table row 3, the collaborative-inbox section and FAQ 3.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200, no last-updated date shown. Page does not say whether group deletion affects members' emailed copies; the article explicitly says Google doesn't document this. groups/answer/6366651 returned 404 and was not used."
+    },
+    {
+      "url": "https://support.google.com/groups/answer/2464975?hl=en",
+      "supports": "'Who can moderate content' 'includes approving, deleting, and locking messages and conversations.' Owners have all permissions by default; managers can do everything owners can except delete the group, make an owner, or change an owner's role. Supports 'managers have it by default' in the table and collaborative-inbox section.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200; fetched text truncated, no last-updated date. The 'managers by default' wording is derived from the manager-defaults list; reviewer should confirm a group's custom permission settings can override it (article says 'by default')."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'When you delete a message in Gmail, it's moved to Trash.' Up to 30 days: can recover from Trash; after 30 days permanently deleted. Supports step 5, quick answer and FAQ 1.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. Page doesn't address Workspace retention or shared accounts; that deletions land in the shared account's own Trash is an inference from delegates acting 'in your account'."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-28",
+    "query": "how to delete emails in a shared google workspace mailbox",
+    "results_reviewed": [
+      "Google Workspace Admin Help: Create a shared inbox (several authuser duplicates) - admin setup, read in full",
+      "Google Workspace Admin Help: Manage email storage with auto delete settings - admin-level auto-delete (snippet only)",
+      "Google Workspace KB 'Unable to delete emails in bulk on Gmail' (localized hi/es-419 versions; snippet only)",
+      "VCU 'Clean up your Google Mail' university IT page (snippet only)",
+      "Gmail power users Google Group thread on deleting from multiple mailboxes (snippet only)",
+      "MultCloud 'How to Delete Google Workspace Emails' (snippet only)",
+      "UiPath forum thread on deleting from a delegated mailbox via automation (snippet only)"
+    ],
+    "observation": "Results split between admin-side setup/auto-delete docs, generic cleanup pages and automation forums. None reviewed explains from the user side that 'shared mailbox' means three different Workspace setups with different delete semantics (shared delegated account with 30-day Trash vs Groups collaborative inbox where deleted resolved conversations are permanent), or the delegate concurrency caveat for extensions.",
+    "limitation": "One standard US web search; non-Google results judged from snippets only."
+  },
+  "information_gain": "A decision table that distinguishes the three setups people call a 'shared mailbox' in Google Workspace (admin shared inbox, delegated mailbox, Google Group collaborative inbox) and maps each to how to open it, who can delete, and what deletion does, including that deletions in a delegated/shared account affect every delegate but go to Trash, while deleted resolved Groups conversations are unrecoverable. Adds shared-mailbox-specific deletion steps (confirm the tab shows the shared address, agree with the team, post a removal note) and Google's documented caveat that browser extensions may reduce concurrent delegate capacity.",
+  "overlap_check": "Hub delete-all-emails-from-one-sender-gmail covers one-sender deletion and is linked rather than repeated. how-to-select-all-emails-gmail and gmail-archive-vs-delete are linked for selection and archive decisions. Unpublished draft clean-up-google-workspace-inbox (own work inbox, Vault/admin restore) explicitly defers shared mailboxes; this draft does not repeat its Vault/25-day material. Unpublished draft gmail-cleanup-for-multiple-accounts mentions delegation only as an account-management option in one table row and FAQ; reviewer should confirm no collision when both publish.",
+  "limitations": [
+    "Documentation and source review only. No live Workspace shared inbox, delegated mailbox or Google Group was tested, and there are no screenshots.",
+    "Inbox Cleaner was not tested in a delegated-account tab; the article says so and recommends native Gmail there. Content scripts match only https://mail.google.com/*, so the 'does not run in Google Groups' claim comes from manifest.json.",
+    "Android/iPhone versions of the delegation page were not fetched; the article gives desktop steps only and makes no mobile access claim.",
+    "'Deletes affect every delegate and go to the shared account's Trash' is an inference from delegation acting in one account plus the generic Trash page; Google's pages do not state it explicitly.",
+    "Google's Groups pages do not document how deleting a group conversation relates to members' emailed copies; the article says so instead of claiming either way.",
+    "Shared inbox is in a phased rollout and limited to Business editions; menus and availability vary by edition and over time.",
+    "The Chrome Web Store build is 3.2.1 while the repository manifest is 3.4.0 (unreleased); extension claims are limited to long-standing behavior (open Gmail tab, sender grouping, Trash, counts not bytes, no exceptions in sender-wide deletion).",
+    "SERP review used one standard search; most third-party pages were judged from snippets."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "544fd4b50a00ced2b52293a7d7959854d02e02eaa821d8c3aa34b22d8b058ae0",
+  "review_needed": "An independent reviewer should re-open the six sources; confirm the shared-inbox editions and phased-rollout wording, the 'managers by default' moderation claim, and the permanent-deletion sentence for resolved collaborative-inbox conversations; decide whether the 'deletes affect every delegate / shared Trash' inference is acceptable as worded; check the extension paragraph against the published 3.2.1 build; and confirm no overlap with the clean-up-google-workspace-inbox and gmail-cleanup-for-multiple-accounts drafts. Then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

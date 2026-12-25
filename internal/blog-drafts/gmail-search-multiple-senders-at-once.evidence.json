@@ -1,0 +1,70 @@
+{
+  "slug": "gmail-search-multiple-senders-at-once",
+  "state": "draft",
+  "intent_owner": "gmail-search-multiple-senders-at-once",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to search gmail for multiple senders at once",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-27",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Operator rows: OR or { } 'Find emails that match one or more of your search criteria' with examples from:amy OR from:david and {from:amy from:david}; ( ) 'Group multiple search terms together' with example subject:(dinner movie); from:, to:, in:anywhere ('This includes emails in Spam and Trash'), older_than:, is:unread. Negative-operator tip: 'conversations with excluded criteria may still appear... because Gmail identifies matching messages first'.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent (Computer tab; page also has Android and iPhone tabs, not read). Basis for the braces-mean-OR statement, the form table and the recipe operators. The page does NOT document OR-vs-implicit-AND precedence, any limit on OR terms, a from:{a b} form, from:( ) as OR, or alias behaviour; the article states the first three as undocumented and makes no alias claim. Recipe combinations are built from documented operators but were not run in a mailbox."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer steps: check the Select box to select the current page, click the link in the notification to select all conversations, click Delete. Deleted messages move to Trash; recoverable 'Up to 30 days after deletion'; after 30 days permanently deleted.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent; page title now 'Delete messages in Gmail - Computer'. Supports the 'What do I do with the results?' deletion paragraph only."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Create a filter: click Show search options, enter search criteria, click Search to check, click Create filter, choose actions, click Create filter. Page addresses computer use.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. The page does not document OR/braces in the From field and does not state that non-forwarding filters apply to existing mail; the article says the former and makes no claim about the latter."
+    },
+    {
+      "url": "https://workspaceupdates.googleblog.com/2021/09/perform-refined-email-searches-with-new.html",
+      "supports": "Sept 21, 2021: clicking the 'From' chip in Gmail on web lets you 'type a name, choose from a list of suggested senders, or search for emails from multiple senders'; available to Workspace customers and personal Google Accounts.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. The post is from 2021 and does not show the query the chip builds; the article labels it an announcement and tells readers to read the search box after using it. Current chip UI was not observed."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-27",
+    "query": "how to search gmail for multiple senders at once",
+    "results_reviewed": [
+      "gmass.co gmail-search guide (snippet: suggests from:(sender1 sender2 sender3))",
+      "mailmeteor.com/blog/gmail-search-operators (opened via subagent: OR and { } as OR, from:(john OR sarah) example)",
+      "ionos.com digitalguide gmail-search-operators (opened via subagent: table lists { } as 'Multiple search criteria: and')",
+      "emailanalytics.com 25 gmail search operators (snippet: OR or braces)",
+      "it.stonybrook.edu KB 'Searching for Emails from a Sender with Multiple Email Addresses' (title)",
+      "workspaceupdates.googleblog.com 2021 search chips post (opened)"
+    ],
+    "observation": "Results give OR/braces syntax but conflict on whether braces mean AND or OR, one suggests an undocumented from:( ) form, and none gives a per-sender verification step or how to attach shared conditions safely.",
+    "limitation": "One standard US web search; only three pages opened. Competitors are not named in the article."
+  },
+  "information_gain": "Resolves the braces AND/OR conflict found in current results using Google's own operator table; a four-way form decision table (braces, OR, From chip, undocumented from:( )); a per-sender verification step (search each sender alone, then confirm each appears in the combined result) aimed at the silent-drop failure; and a recipe table that keeps shared conditions outside the braces, covering age, unread, sent-to-group, both-directions and in:anywhere, each with a check-before-acting note.",
+  "overlap_check": "Published hub delete-all-emails-from-one-sender-gmail covers one sender's deletion only. Published how-to-bulk-delete-gmail-emails (owner of merged gmail-delete-all-emails-from-multiple-senders) has one paragraph with a braces example; this page is about search/review for a group of senders and links the hub and selection guide for deletion. Unpublished pending draft gmail-advanced-search-cheat-sheet contains the same OR-vs-space precedence point and braces fix; reviewer should decide whether to keep it in both or trim one. Pending gmail-same-sender-different-addresses owns one company's several addresses; this draft mentions that case in one bullet only.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test, no screenshots, no measurements.",
+    "Recipe combinations (e.g. from:me {to:a to:b}, both-directions braces) are built from documented operators but untested.",
+    "How Gmail parses OR mixed with implicit AND is undocumented and untested; the article recommends braces rather than asserting either reading.",
+    "The From chip is cited from a 2021 Google announcement; the current chip UI and the query it produces were not observed.",
+    "Only Computer versions of Gmail Help pages were read; mobile app behaviour is not covered and the article says so.",
+    "Google pages were read via a web-fetch subagent; quotes come from that report.",
+    "Extension paragraph limited to long-standing behaviour (open Gmail tab in desktop Chrome, sender grouping, Trash, no date/category/size limits from the article's searches, counts not storage). Product facts note the store listing is 3.2.1 while the repo is 3.4.0; no 3.4.0-specific claims made."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "ffd426e53777799504cf72c3c938203eaa3185c1d6e4617464a205f13398f3a3",
+  "review_needed": "An independent substantive reviewer should re-open each Google source claim by claim, ideally test the braces/OR recipes and the From chip in a test Gmail account (saving assets if this is to count as live_mailbox evidence), resolve overlap with the pending gmail-advanced-search-cheat-sheet draft, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

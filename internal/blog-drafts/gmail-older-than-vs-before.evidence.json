@@ -1,0 +1,66 @@
+{
+  "slug": "gmail-older-than-vs-before",
+  "state": "draft",
+  "intent_owner": "gmail-older-than-vs-before",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "what is the difference between older_than and before in gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "older_than:/newer_than: 'Search for emails older or newer than a time period. Use d (day), m (month), or y (year)' (examples older_than:1y, newer_than:2d). after:/before:/older:/newer: 'Search for emails received during a certain time period' (examples after:2004/04/16, after:04/16/2004, before:2004/04/18, before:04/18/2004); older:/newer: share that date row. Negative-operator caveat: 'Gmail identifies matching messages first' (-is:starred example).",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Confirms the quick answer's age-versus-date distinction, the units, the date formats, and the older: vs older_than: FAQ. The page does NOT say how older_than: computes its cutoff (time of day, rounding, timezone), whether m is a calendar month or a fixed number of days, or whether before: includes its date. The article states each of these gaps explicitly. The 'space means both must match' FAQ relies on the page's operator-combination guidance, which this fetch did not quote verbatim; the reviewer should re-confirm it."
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
+      "supports": "'All dates used in the search query are interpreted as midnight on that date in the PST timezone.' Example in:sent after:2014/01/01 before:2014/02/01 'retrieves all messages sent by the user in January 2014'. Does not mention older_than/newer_than.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Basis for the before:-excludes-its-date reading and the PST note. The article labels both as Gmail API documentation and does not claim they apply to the web search box. The fetcher noted that the page's epoch example (1388552400) is midnight EST, not PST; the article does not use the epoch example."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Trash recovery 'Up to 30 days after deletion'; computer steps to check Select, click the notification link to select all conversations, then Delete.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Supports the 30-day Trash statement in the mixed-conversation section."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "difference between older_than and before in gmail search",
+    "results_reviewed": [
+      "support.google.com/mail/answer/7190 (Google operator reference)",
+      "mailtrack.email/blog/how-to-search-dates-in-gmail (snippet)",
+      "mailmeteor.com/blog/search-gmail-by-date (title)",
+      "clean.email gmail-search-by-date (title)",
+      "leavemealone.com/blog/gmail-search-operators (snippet)",
+      "blocksender.io/search-by-date-in-gmail and missiveapp.com docs (titles)"
+    ],
+    "observation": "According to the search tool's summary, results say before: is fixed and older_than: is relative and that results shift daily, but none shows the same query run on two dates with the cutoff moved, a task-based decision table, or a way to check where each cutoff falls.",
+    "limitation": "One standard US web search; no competitor page was opened in full. The observation rests on snippets and the search tool's summary. The article does not name or link any competitor."
+  },
+  "information_gain": "A dated drift table showing what older_than:1y, older_than:6m, older_than:90d and before:2025/11/25 match when run on 25 Nov 2026 vs 1 Mar 2027; a task-to-operator decision table (recurring cleanup, one-off cutoff, auditable record, bounded period, age band, day precision); and a four-step edge check (rolling vs fixed search plus a two-day window) that a reader can repeat in their own mailbox. It also states which details Google leaves undocumented: the older_than cutoff, how m is counted, and before: inclusivity.",
+  "overlap_check": "Published gmail-search-operators-to-find-old-emails gives one line ('older_than: for a moving age boundary and before: for a fixed cutoff') with no worked comparison. The hub how-to-delete-emails-older-than-a-year-gmail mentions before: as a fallback only. Unpublished drafts: gmail-search-operator-older-than covers syntax and combining (one paragraph on before:); gmail-older-than-not-working covers mistyped variants and includes a single cross-check step against before: (overlaps lightly with this page's edge check); delete-emails-from-specific-date-range-gmail owns after:/before: range recipes; pending gmail-date-search-wrong-results owns timezone troubleshooting. This draft keeps the timezone note to two sentences, links instead of repeating range recipes, and omits filters. The reviewer should decide whether the cross-check step in gmail-older-than-not-working should link here instead.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test and no original screenshots.",
+    "The 'roughly before' dates in the drift table are calculated from the run date, not observed; Google does not document older_than's exact cutoff, rounding, timezone or how m is counted.",
+    "The reading that before: excludes its date and the PST-midnight interpretation come from the Gmail API guide, not Gmail Help for the web search box; the article says this and gives an edge check rather than asserting it.",
+    "The 'space means both conditions must match' FAQ was not quoted verbatim in this run's source fetch; it needs re-confirmation against answer 7190.",
+    "Only Computer versions of Gmail Help were read; mobile apps not reviewed.",
+    "Google pages were read via a web-fetch subagent; quotes come from that report.",
+    "Extension paragraph limited to long-standing behaviour (open Gmail tab in desktop Chrome, groups by sender, moves to Trash, no date cutoff, counts are not storage). No 3.4.0-specific feature claims."
+  ],
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/how-to-delete-old-emails-gmail.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "667d2e4fb5e6f7c4a26f1e8b4a4f2d96c294cf5ddf69494224ac060830e210be",
+  "review_needed": "An independent substantive reviewer should re-open each Google source claim by claim (especially the AND/space rule and the older:/newer: row), ideally test older_than:1y against before:<one year ago> in a test mailbox (saving assets if it is to count as live_mailbox), resolve the light overlap with gmail-older-than-not-working, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

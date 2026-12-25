@@ -1,0 +1,97 @@
+{
+  "slug": "new-year-inbox-declutter-checklist",
+  "state": "draft",
+  "intent_owner": "new-year-inbox-declutter-checklist",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "new year gmail inbox declutter checklist",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-28",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "after:/before: with date examples (after:2004/04/16, before:2004/04/18); older_than:/newer_than: using d, m or y (older_than:1y); category: values including promotions and social, 'If you use inbox categories'; larger:10M and size:; has:attachment; filename:pdf; is:starred; 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.'",
+      "review_notes": "Fetched 2026-11-28 via web-fetch subagent and read in full. The page says NOTHING about which time zone after:/before: use or whether the boundary date is inclusive; the article states this gap explicitly and tells readers to check mail near December 31 and January 1. The year-range searches (after:2025/12/31 before:2027/01/01) are editorial combinations of documented operators, not run against a mailbox."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/15433283?hl=en",
+      "supports": "Computer: open the email, next to the sender's name click Unsubscribe; pop-up offers Unsubscribe or Go to website. 'After you unsubscribe, it may take a few days for you to stop receiving emails from the mailing list.' Tip: More > Manage subscriptions.",
+      "review_notes": "Fetched 2026-11-28. Page does not state whether unsubscribing deletes existing mail; the FAQ says Google's pages don't say so and tells readers to clear existing mail themselves."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/15621070?hl=en",
+      "supports": "'The ability to manage email subscriptions is gradually rolling out and may not be available to you yet.' On the left, More > Manage subscriptions. 'It can take a few days for the sender to unsubscribe you.' Pop-up may offer Go to website or Block instead.",
+      "review_notes": "Fetched 2026-11-28. Account-type availability (personal vs Workspace) is not stated; the article says only that it is rolling out."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Settings > See all settings > Filters and Blocked Addresses > Edit or Delete.",
+      "review_notes": "Fetched 2026-11-28. Supports step 3 only. The article makes no claim about filters applying to existing mail."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Trash: 'Up to 30 days after deletion' recoverable; 'After 30 days: The message is permanently deleted.' 'Empty Trash now' notification at top of Trash.",
+      "review_notes": "Fetched 2026-11-28. Supports step 7, the extension paragraph's 30-day line and FAQ 3. Spam retention is NOT on this page and the article makes no Spam retention claim."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/1366858?hl=en",
+      "supports": "'At the top, click Delete all spam messages now.' and Delete forever for selected spam.",
+      "review_notes": "Fetched 2026-11-28. Supports the Spam button label in step 7. No retention period stated."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "Storage shared across Drive, Gmail and Google Photos (also WhatsApp backups). When the limit is reached you can't send or receive email; 'Messages sent to you go back to the sender.' 'Allow time (up to 48–72 hours) for your storage to update after deleting multiple files at once.'",
+      "review_notes": "Fetched 2026-11-28. Supports step 1, step 8, the storage paragraph and FAQ 3. The page does not give a single canonical 'check storage' URL; the article avoids naming one."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Over quota: Gmail send/receive can be impacted. 'Your content will be eligible for deletion when you have been over your storage quota for 2 years.' 'We will contact you at least 3 months before content is eligible for deletion.'",
+      "review_notes": "Fetched 2026-11-28. Supports the two-year storage paragraph."
+    },
+    {
+      "url": "https://support.google.com/accounts/answer/12418290?hl=en",
+      "supports": "'An inactive Google Account is an account that has not been used within a 2-year period.' Google 'reserves the right to delete an inactive Google Account and its activity and data'. Applies to personal Google Accounts. Notifications to the account and recovery email.",
+      "review_notes": "Fetched 2026-11-28 (answer 10071976 returned 404 and was not used). Exceptions (purchases, gift card balance, Family Link) omitted from the article for brevity; article says 'may be deleted', matching the policy's wording."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-28",
+    "query": "new year gmail inbox declutter checklist",
+    "results_reviewed": [
+      "Google Keyword blog '5 Gmail tips to start your inbox fresh in 2023' (blog.google)",
+      "AP 'One Tech Tip: Start the new year with a clean inbox' (syndicated on ABC News, Deccan Chronicle, others)",
+      "getinboxzero.com 'Year-End Email Cleanup Checklist (2025)'",
+      "SlashGear '6 Gmail Tricks You Need To Do For The New Year'",
+      "Fox News 'The step I take to clear my inbox every January' (archive everything)",
+      "clean.email and ClickUp declutter guides (vendor content)"
+    ],
+    "observation": "Results are 2022-2025 habit lists (empty Spam/Trash, unsubscribe, older_than searches, filters, archive-all). None reviewed gives an ordered sequence with reasons (unsubscribe before deleting, empty Trash last, wait 48-72h before judging storage), fixed calendar-year search boundaries with the undocumented time-zone caveat, the current Manage subscriptions rollout, or the two-year inactive-account and over-quota policies as a reason for a yearly check.",
+    "limitation": "One standard US web search; results judged from search summaries and snippets, not full reads."
+  },
+  "information_gain": "An ordered eight-step yearly checklist with the reason for each position (unsubscribe before deleting so mail doesn't refill; empty Spam/Trash last because it is permanent; note storage first and recheck after Google's documented 48-72 hour update window). Adds a year-boundary search table using fixed before:/after: dates instead of rolling older_than:1y, with what to check for each (category caveats, undocumented time-zone boundary, -is:starred thread caveat), and ties the yearly cadence to Google's two-year inactive-account and over-quota deletion policies.",
+  "overlap_check": "Published how-to-delete-emails-older-than-a-year-gmail owns the older_than:1y vs fixed-date deletion job; this draft links to it and uses date searches only inside a yearly checklist. Published best-way-to-clean-gmail-2026 (which absorbed deferred gmail-cleanup-checklist-2026) is a goal-first general cleanup guide with no seasonal sequence or year-boundary queries. Published gmail-inbox-zero and how-to-organize-cluttered-gmail-inbox cover ongoing triage and backlog organization. Pending spring-cleaning-gmail-guide (no draft yet) is the closest future overlap: when drafted it should avoid duplicating this ordered checklist and either take a different angle or be reconsidered as a refresh/redirect target. Hub delete-all-emails-from-one-sender-gmail is linked from step 4.",
+  "limitations": [
+    "Documentation and source review only. No live mailbox test and no screenshots.",
+    "The search table was not run against a real mailbox; 'what to check' notes are reasoning from Google's operator documentation.",
+    "Google does not document the time zone or inclusivity of after:/before: date boundaries; the article flags this rather than asserting behavior.",
+    "Manage subscriptions is described by Google as gradually rolling out; account-type availability was not confirmed.",
+    "Search examples hard-code the 2026 year for a January 2027 cleanup; they need updating each year if the article is kept current.",
+    "Extension claims stay within long-standing behavior (desktop Chrome, open Gmail tab, grouping by sender, Trash, counts are not storage sizes, no date/category/size/starred limits on the sender-wide action). The repository manifest is 3.4.0; the article avoids features that may not be in the published Chrome Web Store build.",
+    "The SERP review used one standard search; competitor pages were judged from summaries."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/how-to-unsubscribe-from-emails-gmail.html",
+    "/blog/how-to-organize-cluttered-gmail-inbox.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "fb54356fb2f35b17ce98173f71b0b2b2ba8ae97f44ecd2b55133529810dc1bac",
+  "review_needed": "An independent reviewer should re-open the nine sources, confirm the Manage subscriptions path and rollout wording, decide whether the after:2025/12/31 boundary example plus time-zone caveat is acceptable or should be replaced with a wider review margin, check the extension paragraph against the published store build, confirm the overlap position with pending spring-cleaning-gmail-guide, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

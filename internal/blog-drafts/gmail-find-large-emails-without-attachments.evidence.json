@@ -1,0 +1,76 @@
+{
+  "slug": "gmail-find-large-emails-without-attachments",
+  "state": "draft",
+  "intent_owner": "gmail-find-large-emails-without-attachments",
+  "hub_slug": "gmail-delete-emails-by-size",
+  "target_query": "how to find large gmail emails without attachments",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "size/larger/smaller: 'Find emails by their size' (size:1000000, larger:10M); has: lists Attachments, Inline images, YouTube videos, Drive files, Docs/Sheets/Slides with examples has:attachment, has:youtube, has:drive etc. and no inline-image operator; '-' 'Exclude emails from your search criteria'; tip: 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.'",
+      "review_notes": "Fetched 2026-11-25 by the drafting agent via a fetch subagent; quotes as reported. The page does not say size counts the whole message, only 'by their size'; the draft says Google does not say attachments only and treats it as whole-message. Whether has:attachment matches inline images is undocumented; the draft says so explicitly."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "'For personal Gmail accounts, the limit is 25 MB.' 'If your total attachment size is greater than the limit, Gmail automatically removes the attachment and adds it as a Google Drive link in the email.'",
+      "review_notes": "Fetched 2026-11-25; confirmed. The page does not say the Drive file counts toward Drive storage or that the link adds little to message size; those are stated in the draft as ordinary Drive behaviour without a separate citation."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/29436?hl=en",
+      "supports": "Computer: open the email, 'Next to Reply, click More and then Show original'; 'In a new window, the full header shows.'",
+      "review_notes": "Fetched 2026-11-25; confirmed. The draft's statement that long encoded blocks usually belong to embedded images or file parts is general MIME knowledge, not a Google statement; hedged with 'usually'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Check boxes then click Delete; select-all conversations notification; Trash recoverable up to 30 days then permanently deleted.",
+      "review_notes": "Fetched 2026-11-25; confirmed."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Storage counts 'Gmail messages and attachments, which includes your Spam and Trash folders'; up to 48-72 hours to update after deleting a large number of files.",
+      "review_notes": "Fetched 2026-11-25; confirmed. The 48-72h wording is about files generally; the draft says 'after large deletions'."
+    },
+    {
+      "url": "https://developers.google.com/gmail/api/reference/rest/v1/users.messages",
+      "supports": "sizeEstimate: 'Estimated size in bytes of the message.' Background only: Gmail tracks a per-message size.",
+      "review_notes": "Fetched 2026-11-25. Not cited in the article body; recorded as supporting context only."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "how to find large gmail emails without attachments",
+    "observation": "Standard web search returned ghacks, Stony Brook IT, VCU blog, labnol (three size/attachment pages), a Find Big Mail Chrome Web Store listing, hongkiat, maketecheasier, the 2014 Workspace Updates size-search post, clean.email (two), mailmeteor and addictivetips. Result titles all frame size search as finding big attachments; none of the returned titles addressed large emails without attachments, the -has:attachment complement, or what non-attachment content makes a message large.",
+    "limitation": "One standard US search; titles/snippets only, no full page reads."
+  },
+  "information_gain": "(1) The complementary recipe larger:5M -has:attachment compared against larger:5M and larger:5M has:attachment, with an explicit note that conversation counts overlap and are not bytes. (2) A 'what you see -> likely size source -> action' table for non-attachment size (inline images, quoted threads, newsletter layouts, Drive links that are not the size source, unexplained parts). (3) Show original (support 29436) as the inspection step when the body does not explain the size. (4) Applies Google's negative-operator caveat specifically to -has:attachment and states that has:attachment vs inline images is undocumented. Published hub gmail-delete-emails-by-size and how-to-find-biggest-emails-gmail only use positive has:attachment larger:5M.",
+  "overlap_check": "gmail-delete-emails-by-size (hub) and how-to-find-biggest-emails-gmail (published) own thresholds and deletion workflow; linked, not repeated. Unpublished drafts: gmail-search-operator-has-attachment (positive attachment operator choice; this draft uses has:attachment only as an exclusion), gmail-larger-smaller-size-difference (operator semantics; this draft only cites the 'by their size' wording), gmail-large-email-query-no-results (troubleshooting empty results; this draft has one sentence suggesting a lower threshold). Pending gmail-drive-links-vs-attachments-storage is touched in one table row and one FAQ only.",
+  "limitations": [
+    "Source and documentation review only; no live Gmail mailbox test was run and no screenshots were produced.",
+    "The size-source table is reasoning from Google documentation plus general email (MIME) structure, labelled as guidance in the article, not measured results.",
+    "Whether has:attachment matches inline images, and therefore exactly which emails -has:attachment returns, is undocumented and untested.",
+    "That Drive-link files are stored in Drive and do not enlarge the email is not separately cited to a Drive help page.",
+    "Show original interpretation ('long encoded blocks usually belong to an embedded image or file part') is general knowledge, not a Google statement.",
+    "Inbox Cleaner claims (sender-wide, count-based, no size/attachment filter, desktop Chrome, Trash) checked against scripts/product-facts.json for repository 3.4.0 (unreleased; store 3.2.1).",
+    "Computer variants of Google help only; mobile apps not reviewed."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-read the cited Google pages claim by claim, ideally test larger:5M -has:attachment in a real mailbox (including an email with inline images) to check the undocumented inline-image behaviour, then (if satisfied) promote to scripts/content-records.json with real identity, verified_on and post_sha256.",
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-25; --ready not run because the draft is not in docs/blog."
+}

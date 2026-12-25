@@ -1,0 +1,63 @@
+{
+  "slug": "delete-emails-from-specific-date-range-gmail",
+  "state": "draft",
+  "intent_owner": "delete-emails-from-specific-date-range-gmail",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "how to delete gmail emails from a specific date range",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "after:/before:/older:/newer: 'Search for emails received during a certain time period'; examples after:2004/04/16, after:04/16/2004, before:2004/04/18, before:04/18/2004 (both date forms used in the FAQ). older_than: with d/m/y units. Negative-operator caveat: 'conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first' (example -is:starred).",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent (Computer tab text). Confirmed operator description, both date formats and the negative-operator quote used in the starred-mail section. The page does NOT state whether before:/after: include the typed date or which timezone is used; the article says so explicitly. Mobile tabs were not read, so the article limits its steps to a computer."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer steps: check the Select box to select the current page, click the notification link to select all conversations, click Delete. Date-range example under 'Date ranges': after:2025/3/29 before:2025/4/5. Trash recovery 'Up to 30 days after deletion', then permanently deleted.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Supports steps 1, 4 and 5 and the quick answer's 30-day statement. The page does not state boundary inclusivity. A storage-in-Trash FAQ was removed from the draft because this page does not support it."
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
+      "supports": "'All dates used in the search query are interpreted as midnight on that date in the PST timezone. To specify accurate dates for other timezones pass the value in seconds instead' (example after:1388552400 before:1391230800). Example in:sent after:2014/01/01 before:2014/02/01 described as retrieving all messages sent in January 2014. q 'supports most of the same advanced search syntax as the Gmail web interface'.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Basis for the day/month/quarter/year table (after: date included, before: date is first day excluded) and the PST-midnight edge explanation. This is API documentation; the article states that Gmail Help does not confirm the same handling in the web search box and adds an edge-check step instead of asserting it. Seconds format is labelled API-documented and untested in the search box."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "how to delete gmail emails from a specific date range",
+    "results_reviewed": [
+      "teamdynamix.umich.edu KB 8439 'Bulk Delete Multiple Gmail Messages in a Given Date Range' (title/snippet)",
+      "it.fitnyc.edu 'Gmail Tip: Filter mail older than a certain date' (title/snippet)",
+      "zapier.com how-to-mass-delete-emails-gmail (snippet: after:/before: then select all, Delete)",
+      "proton.me, macpaw.com, clean.email gmail-search-by-date, itpro.co.uk (titles/snippets)"
+    ],
+    "observation": "Search-tool summary shows results give the after:YYYY/MM/DD before:YYYY/MM/DD pattern plus select-all and Delete, without working out which end date to type for a whole day/month/year or explaining edge-day/timezone behaviour.",
+    "limitation": "One standard US web search; no result was opened in full, so the observation about competitors rests on snippets and the search tool's summary. The article does not name or link any competitor."
+  },
+  "information_gain": "A ready-to-copy range table (one day, one month, one quarter, a whole year, one sender in a range, Promotions in a range, everything up to a date) with the end date already set to the first excluded day, grounded in Google's Gmail API example that after:2014/01/01 before:2014/02/01 means January 2014; plus an explicit edge-day check and the API-documented PST-midnight interpretation that explains why mail from boundary days can land on the 'wrong' side.",
+  "overlap_check": "Published how-to-delete-old-emails-gmail has a single bullet 'after:2023/01/01 before:2024/01/01 targets a bounded period' and says to check boundaries; published gmail-search-operators-to-find-old-emails and the hub cover before: as a one-sided cutoff and rolling older_than:. None gives range recipes or the end-date rule. Pending gmail-date-search-wrong-results will own date-search troubleshooting in depth and pending gmail-older-than-vs-before owns the operator comparison; this draft keeps timezone to one short section and links the hub and old-emails guide for age-based cleanup. Unpublished draft gmail-filter-delete-emails-older-than covers one-sided before: cutoffs via filters; this page covers bounded ranges. Reviewer should confirm the timezone section does not pre-empt gmail-date-search-wrong-results.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test and no original screenshots.",
+    "The day/month/year table applies the Gmail API guide's January 2014 example to the Gmail web search box; Gmail Help does not document boundary inclusivity, and the table was not tested in a mailbox. The article says this and adds an edge-check step.",
+    "PST-midnight interpretation is documented for the Gmail API only; whether the web search box uses the same rule or the account timezone is untested.",
+    "The seconds (epoch) format is cited from the API guide and was not tested in the Gmail search box.",
+    "Only the Computer versions of the Gmail Help pages were read; Android and iPhone steps were not reviewed and the article says so.",
+    "Google pages were read via a web-fetch subagent; quotes come from that report.",
+    "Extension paragraph limited to long-standing behaviour (open Gmail tab in desktop Chrome, grouping by sender, Trash, no inherited date/category/starred conditions); no 3.4.0-specific feature claims."
+  ],
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/how-to-delete-old-emails-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "71b87f144bc9cd91e246daaa8e8f6eae4cf538889d2ee9b1e0248400e5b0855a",
+  "review_needed": "An independent substantive reviewer should re-open each Google source claim by claim, ideally confirm in a test Gmail account how after:/before: treat the boundary days and timezone in the web search box (saving assets if it is to count as live_mailbox evidence), decide whether the timezone section overlaps pending gmail-date-search-wrong-results, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

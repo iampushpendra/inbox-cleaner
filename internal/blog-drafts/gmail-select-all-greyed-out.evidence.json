@@ -1,0 +1,80 @@
+{
+  "slug": "gmail-select-all-greyed-out",
+  "state": "draft",
+  "intent_owner": "gmail-select-all-greyed-out",
+  "hub_slug": "how-to-select-all-emails-gmail",
+  "target_query": "why is select all greyed out in gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-22",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer steps: check the box beside messages, then click Delete; the Select box is 'at the top left, above your messages' and selects the current page; notification example 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'; in Trash the actions are Delete forever and Move to; Trash holds deleted mail for up to 30 days.",
+      "review_notes": "Fetched 2026-11-22 by the drafting agent through a web-fetch subagent. Confirmed the select-box location wording, the notification example, the Trash button names and the 30-day statement. The page does not describe a greyed-out or disabled state. The draft's inference (toolbar actions need a checked conversation, and there is no Select box inside an open message) is reasoning from these documented steps and is labelled as such in the article."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/2473038?hl=en",
+      "supports": "Toolbar buttons appear for checked messages (click the checkbox next to one or more messages) or an opened message; Create event needs an opened message, Forward all needs an opened thread, Forward as attachment only from the inbox.",
+      "review_notes": "Fetched 2026-11-22. Confirmed the view-dependent menu items quoted in the table. The page does not mention select-all, mobile or browser troubleshooting."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android: touch and hold a message, then tap Select all; by default Gmail selects up to 50 messages; tap Select all again for 50 more.",
+      "review_notes": "Fetched 2026-11-22. Confirmed the touch-and-hold prerequisite and the 50-message default within the delete flow."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "iPhone and iPad: same touch-and-hold, Select all and up to 50 by default behaviour.",
+      "review_notes": "Fetched 2026-11-22. Matches the Android page. Neither mobile page mentions a desktop-style all-matching-conversations link; the article's statement that the app does not show that link is based on its absence from the documentation, not on testing."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6594?hl=en",
+      "supports": "Shortcuts won't work unless keyboard shortcuts are turned on (Settings > See all settings > Keyboard shortcuts); * then a selects all conversations; not supported by all languages or keyboards.",
+      "review_notes": "Fetched 2026-11-22. The draft avoids claiming shortcuts are off by default because the page does not say so. The page does not say whether *a selects one page or all results, so the article tells readers to check the notification."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7074871?hl=en",
+      "supports": "Gmail won't load troubleshooting: use a supported, updated browser; turn off extensions one by one; try incognito or private browsing; clear cache and cookies.",
+      "review_notes": "Fetched 2026-11-22. This page is about Gmail failing to load, not specifically about unresponsive checkboxes. The article presents these as general browser checks and says the link to this symptom is unconfirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6557?hl=en",
+      "supports": "Supported browsers: Chrome, Firefox, Safari and Edge; works best in newest and last prior versions; cookies and JavaScript must be turned on; an extension may cause a browser-not-supported error.",
+      "review_notes": "Fetched 2026-11-22. Confirmed the browser list, the version wording and the cookies/JavaScript requirement."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Negative-operator caveat: Gmail identifies matching messages first, so -is:starred can return threads containing starred messages.",
+      "review_notes": "Not re-fetched in this run; the caveat is cited consistently across the repository's existing reviewed records (checked 2026-10-17). A reviewer should re-open it."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-22",
+    "query": "why is select all greyed out in gmail; gmail delete archive buttons greyed out checkbox disabled",
+    "observation": "Results were mostly old forum threads (Mozilla support, Apple Discussions, Gmail community threads), 2020 news coverage of a temporarily removed select-all feature (MobileSyrup, TechRadar, Android Headlines), a clean.email how-to and Thunderbird-specific archive answers. None separated the distinct disabled states (nothing checked, inside an open message, view-specific actions, Trash, mobile touch-and-hold, shortcuts setting, browser or extension interference), and none cited Google's documentation for each.",
+    "limitation": "Two standard US web searches. The characterisation rests on the search tool's summary of titles and snippets; result pages were not opened. Not a Google-specific ranking capture."
+  },
+  "information_gain": "A symptom-to-cause table that splits 'select all greyed out' into seven distinct states, each tied to a specific Google Help statement: toolbar inactive with nothing checked, no Select box inside an open message, view-dependent menu items (Create event, Forward all, Forward as attachment), Trash showing Delete forever, the mobile touch-and-hold prerequisite with the 50-message default, the keyboard-shortcut setting for *a, and a labelled-unconfirmed browser/extension branch using Google's loading-troubleshooting steps. It explicitly hands off the 'link missing' symptom to the published gmail-select-all-conversations-not-showing guide.",
+  "overlap_check": "gmail-select-all-conversations-not-showing covers a working checkbox whose follow-up all-conversations link is absent (page fit, loading, mobile). how-to-select-all-emails-gmail is the procedure hub. This draft covers controls that appear disabled or unresponsive, which neither page addresses (no toolbar-state, open-message, Trash, shortcut-setting or browser/extension branches). Some mobile overlap remains and is kept brief with links.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox, browser or extension test was run, so the brief's request to record an exact tested view and browser could not be met; the article says so.",
+    "Google Help does not describe a 'greyed out' state by name. Each cause is inferred from documented control placement and prerequisites.",
+    "The browser/extension branch reuses Google's 'Gmail won't load' steps; their relevance to unresponsive checkboxes is unconfirmed and labelled as such.",
+    "The statement that the phone app lacks the desktop all-matching-conversations link rests on its absence from Google's mobile help pages.",
+    "The extension paragraph is kept to long-standing behaviour (open Gmail tab in desktop Chrome, sender ranking, Trash, no inherited date/category/size/starred filters). Manifest 3.4.0 adds Archive and protection options whose store release was not verified, so they are not mentioned.",
+    "answer/7190 was not re-fetched in this run."
+  ],
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-select-all-conversations-not-showing.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-open each cited Google page claim by claim (especially 2473038 view-dependent items, the mobile 50-message wording and 7190), decide whether the 3.4.0 extension description needs updating against the live store version, ideally check the table rows in a real Gmail tab, then record evidence_checked or publish_ready with their real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

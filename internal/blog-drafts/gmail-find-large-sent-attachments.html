@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-find-large-sent-attachments.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Find Large Attachments in Sent Gmail Emails | Inbox Cleaner</title>
+  <meta name="description" content="Search in:sent has:attachment larger:10M in Gmail, then step down to 5M and 2M. Learn what the 25 MB limit and Drive links hide, and what deleting affects.">
+  <meta property="og:title" content="How to Find Large Attachments in Sent Gmail Emails | Inbox Cleaner">
+  <meta property="og:description" content="Search in:sent has:attachment larger:10M in Gmail, then step down to 5M and 2M. Learn what the 25 MB limit and Drive links hide, and what deleting affects.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-find-large-sent-attachments.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Find Large Attachments in Sent Gmail Emails",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Find Large Attachments in Sent Gmail Emails",
+    "step": [
+      { "@type": "HowToStep", "name": "Search sent mail by size", "text": "In Gmail on a computer, search in:sent has:attachment larger:10M." },
+      { "@type": "HowToStep", "name": "Step the threshold down", "text": "If the list is short, try larger:5M, then larger:2M. Personal accounts cannot attach more than 25 MB per message, so higher thresholds rarely help." },
+      { "@type": "HowToStep", "name": "Narrow by file type if needed", "text": "Add filename:pdf, filename:mov or another file type to focus on one kind of file." },
+      { "@type": "HowToStep", "name": "Check Drive-linked sends separately", "text": "Search in:sent has:drive. Files Gmail converted to Drive links are stored in Drive, not in the email, so size search does not find them." },
+      { "@type": "HowToStep", "name": "Save files before deleting", "text": "Open each result, download any file you still need and confirm the copy opens. Your sent copy may be the only one you have." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does in:sent larger:25M return nothing?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For personal Gmail accounts Google limits attachments to 25 MB, and larger attachments are swapped for a Google Drive link. A sent search above about 25 MB is therefore unlikely to find files you attached yourself. Work and school limits are set by the administrator." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does deleting my sent email remove the attachment from the recipient's inbox?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Treat it as no. Google's deletion help describes moving messages in your own Gmail to Trash and says nothing about recipients' mailboxes. Deleting removes your copy, not theirs." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does deleting a sent email free storage straight away?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google counts Trash toward your storage. The space returns when the message leaves Trash, after 30 days or when you delete it forever." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Gmail sort sent mail by attachment size?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google's search help documents size filters such as larger:, smaller: and size:, not a sort-by-size column. Run several thresholds to see roughly how your largest sent messages rank." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Storage</span>
+    <h1 class="blog-h1">How to Find Large Attachments in Sent Gmail Emails</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To find large attachments in sent Gmail emails, search <code>in:sent has:attachment larger:10M</code> in Gmail on a computer, then step down to <code>larger:5M</code> and <code>larger:2M</code>. Personal accounts can't attach more than 25 MB per message, so higher thresholds rarely find anything. Files Gmail turned into Drive links won't show up by size; find those with <code>in:sent has:drive</code>. Deleting a sent message moves only your copy to Trash, where it still counts toward storage for up to 30 days.
+      </div>
+
+      <p>Sent mail is easy to forget during a storage cleanup, yet it holds every photo, scan and video you ever attached. It is also often the only copy you kept. This guide gives the search, explains why some large sends don't appear, and covers what deleting a sent copy does and doesn't change.</p>
+
+      <h2>Which Gmail search finds large attachments you sent?</h2>
+      <p>Combine a sent-mail condition with a size condition. Google's <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operator reference</a> documents <code>from:me</code>, <code>has:attachment</code>, <code>filename:</code> and size searches such as <code>larger:10M</code>. That page doesn't list <code>in:sent</code>, but Google's <a href="https://developers.google.com/workspace/gmail/api/guides/filtering">Gmail API search guide</a> uses <code>in:sent</code> for "messages sent by the user".</p>
+      <ol class="blog-steps">
+        <li>In Gmail on a computer, search <code>in:sent has:attachment larger:10M</code>.</li>
+        <li>If the list is short, try <code>larger:5M</code>, then <code>larger:2M</code>. Stop when the results stop looking worth the effort.</li>
+        <li>To focus on one kind of file, add a type: <code>in:sent filename:pdf larger:2M</code> or <code>in:sent filename:mov</code>.</li>
+        <li>Separately, search <code>in:sent has:drive</code> to see sends where the file went as a Drive link.</li>
+        <li>Open each result and download anything you still need before deleting. Check that the saved copy opens.</li>
+      </ol>
+
+      <div class="blog-table-scroll" role="region" aria-label="Sent attachment search recipes" tabindex="0">
+        <table class="compare-table">
+          <thead><tr><th scope="col">What you want</th><th scope="col">Search</th><th scope="col">What it can miss or include</th></tr></thead>
+          <tbody>
+            <tr><td>Biggest sent attachments first</td><td><code>in:sent has:attachment larger:10M</code></td><td>Size is the whole message, not each file. Several small files can add up.</td></tr>
+            <tr><td>A wider sweep</td><td><code>in:sent has:attachment larger:2M</code></td><td>Many more results; review in batches.</td></tr>
+            <tr><td>One file type</td><td><code>in:sent filename:pdf larger:2M</code></td><td>Matches by attachment name or type, so a renamed file can be missed.</td></tr>
+            <tr><td>Large sends to one person</td><td><code>in:sent to:name@example.com larger:5M</code></td><td>Also matches messages where that person was one of several recipients.</td></tr>
+            <tr><td>Cross-check with the documented operator</td><td><code>from:me has:attachment larger:5M</code></td><td>Compare its count with the <code>in:sent</code> version; open any extra results to see why they differ.</td></tr>
+            <tr><td>Files sent as Drive links</td><td><code>in:sent has:drive</code></td><td>No size filter helps here: the file lives in Drive, not in the email.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Size searches are filters, not a measure of how much space you will get back. For a size search across all mail, not just sent, see <a href="../blog/how-to-find-biggest-emails-gmail.html">how to find the biggest emails in Gmail</a>.</p>
+
+      <h2>Why don't my biggest sent files show up?</h2>
+      <p>Two Gmail rules shape what a sent size search can find. Google's <a href="https://support.google.com/mail/answer/6584?hl=en">attachment help</a> says: "For personal Gmail accounts, the limit is 25 MB." Above that, "Gmail automatically removes the attachment and adds it as a Google Drive link in the email." Work and school accounts use limits set by their administrator.</p>
+      <ul>
+        <li><strong>The 25 MB ceiling.</strong> On a personal account, a sent search much above <code>larger:25M</code> is unlikely to find files you attached yourself. Start at 10M and work down instead.</li>
+        <li><strong>Drive links.</strong> A video you "attached" may have gone as a Drive link. The email itself stays small, so size search skips it. That file takes up Drive storage, and you manage it in Drive, not in Gmail.</li>
+      </ul>
+      <p>Not sure whether Gmail or Drive is using the space? Check the breakdown first with <a href="../blog/how-to-free-up-gmail-storage.html">the Gmail storage cleanup guide</a>.</p>
+
+      <h2>Will a sent search show received replies too?</h2>
+      <p>It can. With conversation view on, Gmail lists whole conversations. A sent message with a large attachment appears together with the replies you received in the same thread. Google says Gmail "can find an entire conversation" when only part of it matches. Selecting that conversation and clicking Delete can remove more than your sent copy.</p>
+      <p>To see and delete individual messages, turn conversation view off: Settings, See all settings, Conversation View, Conversation view off, Save Changes (<a href="https://support.google.com/mail/answer/5900?hl=en">Google's conversation view help</a>). Or open the conversation and delete only the large sent message from its own menu.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>What happens when I delete a large sent email?</h2>
+      <div class="blog-table-scroll" role="region" aria-label="Effects of deleting a sent email" tabindex="0">
+        <table class="compare-table">
+          <thead><tr><th scope="col">Question</th><th scope="col">What to expect</th></tr></thead>
+          <tbody>
+            <tr><td>Does the recipient lose the file?</td><td>Treat it as no. Google's <a href="https://support.google.com/mail/answer/7401?hl=en">deletion help</a> describes only your own Trash, not recipients' mailboxes.</td></tr>
+            <tr><td>Do I get space back right away?</td><td>No. Google counts "Gmail messages and attachments, which includes your Spam and Trash folders" toward <a href="https://support.google.com/googleone/answer/9312312?hl=en">your storage quota</a>.</td></tr>
+            <tr><td>Can I undo it?</td><td>For up to 30 days, restore it from Trash. After that, or after you delete it forever, Google says you can't recover it.</td></tr>
+            <tr><td>Do I lose the file?</td><td>Yes, unless you saved it elsewhere. Sent attachments are often the only copy of a scan or photo you no longer have.</td></tr>
+            <tr><td>Does a Drive-linked file disappear?</td><td>Deleting the email removes the email. The file sits in Drive and is managed there.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For a whole result set, select the current page, then use the select-all-conversations link if Gmail shows it. <a href="../blog/how-to-select-all-emails-gmail.html">How to select all emails in Gmail</a> explains how that selection works. Once you're sure, <a href="../blog/how-to-permanently-delete-gmail-emails.html">permanently deleting from Trash</a> frees the space sooner, but ends recovery. For large mail in every folder, not only Sent, use <a href="../blog/gmail-delete-emails-by-size.html">the guide to deleting Gmail emails by size</a>.</p>
+
+      <h2>When does a sender cleanup tool fit, and when doesn't it?</h2>
+      <p>For large sent attachments, native Gmail search is the right tool. You need size, file type and sent scope together, and you need to open each message before deleting it.</p>
+      <p>Inbox Cleaner solves a different problem: mail from senders you no longer want. It runs inside an open Gmail tab in desktop Chrome, groups senders by email count and moves the mail from senders you select to Trash. Counts are not storage measurements, and it does not apply size, date or starred-mail limits. If newsletters and notifications are what fill your inbox, see <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>.</p>
+
+      <p class="blog-meta">Source review: Google's Gmail search operators, attachment size limits, conversation view, deletion and recovery help, Google One storage help, and the Gmail API search guide were checked on 25 November 2026. This guide was not tested in a live mailbox. How many results a search returns depends on your account.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Why does in:sent larger:25M return nothing?</p>
+          <p class="faq-a">For personal Gmail accounts Google limits attachments to 25 MB, and larger attachments are swapped for a Google Drive link. A sent search above about 25 MB is therefore unlikely to find files you attached yourself. Work and school limits are set by the administrator.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does deleting my sent email remove the attachment from the recipient's inbox?</p>
+          <p class="faq-a">Treat it as no. Google's deletion help describes moving messages in your own Gmail to Trash and says nothing about recipients' mailboxes. Deleting removes your copy, not theirs.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does deleting a sent email free storage straight away?</p>
+          <p class="faq-a">No. Google counts Trash toward your storage. The space returns when the message leaves Trash, after 30 days or when you delete it forever.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can Gmail sort sent mail by attachment size?</p>
+          <p class="faq-a">Google's search help documents size filters such as <code>larger:</code>, <code>smaller:</code> and <code>size:</code>, not a sort-by-size column. Run several thresholds to see roughly how your largest sent messages rank.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

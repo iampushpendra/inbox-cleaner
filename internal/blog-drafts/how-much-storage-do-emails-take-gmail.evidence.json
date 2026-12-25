@@ -1,0 +1,73 @@
+{
+  "slug": "how-much-storage-do-emails-take-gmail",
+  "state": "draft",
+  "intent_owner": "how-much-storage-do-emails-take-gmail",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "how much storage do emails take up in gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Each account includes up to 15 GB, shared across Gmail, Drive and Photos. Gmail usage is 'Gmail messages and attachments, which includes your Spam and Trash folders'. Storage 'normally takes up to 48–72 hours' to update after a large deletion. Shared files count against the file owner's storage.",
+      "review_notes": "Fetched 2026-11-26. All four statements are quoted or paraphrased as above. The page links to the storage manager but describes no menu path, so the article says only 'open your Google storage breakdown'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "The personal attachment limit is 25 MB. Above it, Gmail 'adds it as a Google Drive link'. 'Attachments count toward your Google storage.'",
+      "review_notes": "Fetched 2026-11-26. All three statements were confirmed. The page doesn't mention encoding overhead. Workspace limits are set by the admin, so the article says '25 MB personal limit'."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/gmail/gmail-receiving-limits-in-google-workspace?hl=en",
+      "supports": "Workspace receiving size limits are 'the limit after encoding, which adds about a 37% increase'.",
+      "review_notes": "Fetched 2026-11-26 by direct curl, after a 301 redirect from support.google.com/a/answer/1366776. The verbatim sentence was confirmed. This is a Workspace admin page about receiving limits, not a statement about how the storage meter measures size. The article says explicitly that Google doesn't document whether the storage meter or size: uses encoded size, and treats file size only as a lower bound."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "size:, larger:, smaller: 'Find emails by their size' (examples size:1000000, larger:10M). in:anywhere includes Spam and Trash. The negative-operator conversation caveat.",
+      "review_notes": "Fetched 2026-11-26. The size row and the in:anywhere operator are present. K/M units are not defined and boundary behaviour isn't documented, and the article states both. The page doesn't explicitly show combining larger: with smaller: or in:anywhere in one query. The article relies on Gmail's general operator combination, which a reviewer should confirm."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted mail moves to Trash, is recoverable for 30 days, and is then permanently deleted.",
+      "review_notes": "Rechecked against the wording previously confirmed for sibling drafts (2026-10-20). Not re-fetched in this run. A reviewer should reconfirm."
+    },
+    {
+      "url": "https://support.google.com/drive/answer/6374270?hl=en",
+      "supports": "Trash and Spam count against storage until permanently cleared. Allow up to 48–72 hours for storage to update.",
+      "review_notes": "Fetched 2026-11-26. Corroborates the Google One page and isn't cited inline. It doesn't address Drive links inside Gmail."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "how much storage do emails take up in gmail",
+    "observation": "A standard web search returned Google's 'Manage your storage' help pages, a Berkeley FAQ, AARP, Fast Company, Android Authority, MacPaw, Streak, clean.email, Digital Trends and Mailbird. The result snippets agreed that attachments dominate, that Spam and Trash count, and that larger:10M finds big mail. None offered a way to estimate one's own mailbox size distribution, and the search summary itself noted that no source gives an average per-email size.",
+    "limitation": "One standard US web search with snippets only. The third-party pages weren't opened individually, and this is not a Google ranking capture."
+  },
+  "information_gain": "This is a five-band size census built from native Gmail search: in:anywhere with smaller:100K, 100K–1M, 1M–5M, 5M–10M and >10M. The reader multiplies each band's count by its bounds to get a minimum and maximum range, and a worked example with clearly illustrative numbers shows how. The example shows that 40,000 small messages are capped at about 4 GB while 150 large ones use at least 0.9 GB. The article also has a what-counts table that separates attachments, Drive-link files, Spam/Trash and archived mail. Finally, it cites Google's documented ~37% encoding overhead, which explains why a message can be bigger than its attached file. The results reviewed say 'attachments dominate' but give readers no way to quantify their own mailbox.",
+  "overlap_check": "how-to-find-biggest-emails-gmail finds large candidates with a descending larger: threshold. gmail-delete-emails-by-size owns the deletion procedure. This draft owns the estimation and what-counts question, links to both, and doesn't repeat a deletion walkthrough. Pending siblings need to stay distinct at review. gmail-15gb-storage-explained (what the quota includes) overlaps with the what-counts table. how-to-check-whats-using-gmail-storage (the per-service breakdown) overlaps with step 1. gmail-counts-vs-storage-by-sender is a per-sender band method. A reviewer should decide whether the what-counts table should be trimmed to defer to gmail-15gb-storage-explained once that guide exists.",
+  "limitations": [
+    "Source and documentation review only. No live Gmail mailbox was searched, the band queries were not run, and there are no screenshots.",
+    "The worked-example counts are invented, and the article labels them that way. They are not measurements.",
+    "Google doesn't define K/M units, boundary handling, or whether size: and the storage meter use encoded size. The bands are presented as approximate.",
+    "The ~37% encoding figure comes from a Workspace receiving-limits page and is used only to explain why message size can exceed file size.",
+    "Results are conversations, and large result counts may be approximate. The article says so but didn't verify how Gmail displays counts.",
+    "The 'archived mail still counts' row relies on archive semantics described in scripts/product-facts.json and gmail-archive-vs-delete. It isn't backed by a direct Google quote.",
+    "The Drive-link FAQ relies on 6584 (oversize files become Drive links) and 9312312 (shared files count against the owner). Neither page explicitly addresses links received in Gmail.",
+    "Inbox Cleaner's behaviour is described from scripts/product-facts.json (count ranking, sender-wide Trash, no storage measurement). The installed package wasn't tested."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should do the following. Re-read the cited Google pages claim by claim, and re-fetch 7401. Confirm, ideally in a real mailbox, that in:anywhere combines with larger:/smaller: bands as shown. Check the worked-example arithmetic and its illustrative labelling. Decide whether the archive and Drive-link claims need direct sourcing. Settle the overlap with the pending gmail-15gb-storage-explained and how-to-check-whats-using-gmail-storage topics. Only then promote to evidence_checked or publish_ready in scripts/content-records.json, with real reviewer identity, verified_on and post_sha256."
+}

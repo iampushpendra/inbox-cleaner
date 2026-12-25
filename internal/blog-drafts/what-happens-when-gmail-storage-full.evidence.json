@@ -1,0 +1,50 @@
+{
+  "slug": "what-happens-when-gmail-storage-full",
+  "state": "draft",
+  "intent_owner": "what-happens-when-gmail-storage-full",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "what happens when your gmail storage is full",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Up to 15 GB shared across Gmail, Drive and Photos; 'What happens when you're over quota' list (can still sign in and access account; most Drive actions restricted other than download, delete and Takeout; can't back up to Photos; Gmail send/receive 'can be impacted'; can't create new Docs/Sheets/Slides/Drawings/Forms/Vids/Pics files and nobody can edit or copy affected files; can't back up new Recorder files); 2 years over quota -> content may be removed across Gmail, Photos, Drive and Android backup; at least 3 months' notice by email or notifications with options to pay, remove files or download; over-quota policy doesn't apply to Sites, Keep, Blogger, YouTube; Inactive Account Manager doesn't override policies; Workspace/education plans may differ; shared-folder files count only against owner, copies count against you; 48-72 hour update; queued backups can refill freed space; upgrade up to 24 hours.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'How your Google storage works - Google One Help'); article text extracted and read in full. Every row of the article's service table and the timeline table was matched to the over-quota list and the '2 years or longer' / 'How much notice' sections. The article's table wording paraphrases Google's ('Restricted or stopped'); Gmail row deliberately quotes 'can be impacted'. 'Access through your account' for Gmail is inferred from 'You can still sign into and access your Google Account'; Google does not separately state Gmail read access while over quota, and the FAQ answer is worded to avoid claiming it."
+    },
+    {
+      "url": "https://support.google.com/drive/answer/6374270?hl=en",
+      "supports": "When the account reaches its limit you won't be able to upload or create files in Drive, send or receive emails in Gmail, or back up to Photos; 'Messages sent to you go back to the sender'; Trash and Spam count until permanently cleared; space updates 'after a short period' and advanced cleanup if still full after 30 minutes; 48-72 hours; has:attachment larger:10M example; 2 years over quota content might be deleted.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Manage your storage in Drive, Gmail & Photos - Google Drive Help'). Confirmed the stricter Gmail phrasing ('can't send or receive emails', 'go back to the sender') that the article contrasts with the policy page's 'can be impacted', and both timing statements (30 minutes / 48-72 hours) that the article presents side by side."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "what happens when your gmail storage is full",
+    "observation": "Standard web search: Google help 6374270 (several hosts/locales) and 9312312 dominate; also clean.email ('What Happens To Emails When Gmail Is Full'), a University of Michigan TeamDynamix KB, an Apple discussions thread, AARP and MacPaw. The result summary covered send/receive loss, bounces, shared quota, emptying Trash and the 2-year deletion rule. It did not surface the full per-service still-works/restricted split, the collaborator edit/copy freeze on Docs you own, the Drive download/delete/Takeout exception, the services excluded from the policy, the 3-month notice options, or the wording conflict between Google's two pages.",
+    "limitation": "One standard US web search summary; third-party result pages were not opened individually. Not a Google ranking capture."
+  },
+  "information_gain": "A side-by-side still-works vs restricted table across every Google service Google names in its over-quota policy (including Drive's download/delete/Takeout exception, Recorder, and the Sites/Keep/Blogger/YouTube exclusions), a 'who notices first' section (senders' bounces, collaborators locked out of editing/copying Docs you own, phone backups and refill from queued backups), a three-step deletion timeline table, and an explicit reconciliation of Google's two differently worded help pages (Gmail 'can be impacted' vs 'can't send or receive'; 30 minutes vs 48-72 hours). Top results state the headline consequences but not this breakdown.",
+  "overlap_check": "Hub gmail-mailbox-full-cant-receive-emails owns the fix procedure; this draft owns consequences and timeline and routes fixing to the hub in the first paragraph. The 'How do I get back under quota' section is short and links out (hub, delete-by-size, upgrade-vs-cleanup). Pending gmail-storage-full-cant-send-emails and gmail-storage-full-missing-emails-after-cleanup overlap the Gmail row and the 'ask senders to resend' line; unpublished draft gmail-15gb-storage-explained also states the 2-year/3-month rule in an FAQ. A reviewer should confirm cluster consolidation before publishing several of these.",
+  "limitations": [
+    "Source and documentation review only. No account was taken over quota; none of the listed effects (bounces, Docs edit freeze, Photos backup stop) were observed live, and no screenshots exist.",
+    "Google's two help pages word the Gmail effect differently ('can be impacted' vs 'can't send or receive'); the article reports both rather than resolving which applies in every case.",
+    "Whether existing Gmail messages remain readable while over quota is inferred from 'You can still sign into and access your Google Account', not a Gmail-specific statement.",
+    "Covers personal Google Accounts; Workspace and education quota behavior is out of scope beyond Google's note that it may differ.",
+    "Policy details (2 years, 3 months, excluded services) reflect the page as fetched on 2026-11-26 and may change."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/gmail-storage-upgrade-vs-cleanup.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-read both Google pages claim by claim against the two tables, decide overlap with the hub and pending cant-send / missing-emails topics and the gmail-15gb-storage-explained draft, and only then promote a record into scripts/content-records.json with real identity, verified_on and post_sha256."
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "spring-cleaning-gmail-guide",
+  "state": "draft",
+  "intent_owner": "spring-cleaning-gmail-guide",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "spring cleaning guide for your gmail inbox",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-30",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "in:snoozed ('Find emails that you snoozed'); in:anywhere ('includes emails in Spam and Trash'); label:; larger:10M; older_than: with d/m/y; 'When you use negative search operators, conversations with excluded criteria may still appear.'",
+      "review_notes": "Fetched 2026-11-30 by web-fetch subagent with verbatim quotes. in:sent, in:drafts and is:draft are NOT listed on this page. The article says so explicitly and tells readers to open Sent if in:sent larger:10M doesn't work. No search was run against a mailbox."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/10957?hl=en",
+      "supports": "Settings > See all settings > 'Forwarding and POP/IMAP' or 'Forwarding' tab; 'click Disable forwarding'; 'click Save Changes'; for unknown forwarding, 'change your password immediately'.",
+      "review_notes": "Fetched 2026-11-30. Supports step 2, the forwarding table row and FAQ 2. Re-enabling forwarding is described as 'You can set forwarding up again' without claiming the verification flow."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/138350?hl=en",
+      "supports": "Accounts and Import tab > 'Grant access to your account' > Delete; 'A delegate is someone who can read, send, and delete emails in your account for you.'; personal @gmail.com accounts can add up to 10 delegates.",
+      "review_notes": "Fetched 2026-11-30. Supports the delegates row and step 2."
+    },
+    {
+      "url": "https://support.google.com/accounts/answer/13533235?hl=en",
+      "supports": "Linked apps page https://myaccount.google.com/linkedapps; 'If you remove access, the app can't access your Google Account.'; 'This may make some features unavailable.'",
+      "review_notes": "Fetched 2026-11-30. Page does not say whether the app deletes data it already holds, or how to restore access; the table and FAQ 3 say this rather than assert."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/8151?hl=en",
+      "supports": "Filters and Blocked Addresses > Unblock selected addresses; 'After you block a sender, all future emails from them go to Spam.'",
+      "review_notes": "Fetched 2026-11-30. Supports step 3 and the filters/blocked row."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en",
+      "supports": "'When you archive a message, it no longer appears in your inbox, but you can still find it under the \"All mail\" label.'; More > All Mail.",
+      "review_notes": "Fetched 2026-11-30. The page does NOT state that archived mail uses storage. The article's 'still uses storage' is inference: archived mail is not deleted, and the storage page says Gmail messages count toward shared storage. Consistent with published gmail-archive-vs-delete. A reviewer should confirm they accept this inference."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/118708?hl=en",
+      "supports": "Hover over label > More > 'Remove label'.",
+      "review_notes": "Fetched 2026-11-30. Whether removing a label affects messages is not stated; the article says so and advises searching label: first."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7622010?hl=en",
+      "supports": "Mail > Snoozed; in:snoozed search tip.",
+      "review_notes": "Fetched 2026-11-30. Supports the Snoozed row."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "15 GB shared among Drive, Gmail and Photos; 'Allow time (up to 48–72 hours) for your storage to update after deleting multiple files at once.'; Trash and Spam 'count against your storage limit' until permanently cleared; when full you can't send or receive.",
+      "review_notes": "Fetched 2026-11-30. Supports steps 1, 5, 6."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Trash recoverable up to 30 days, then permanently deleted; 'When you delete a draft, you can't recover it from Trash.'",
+      "review_notes": "Fetched 2026-11-30. Supports the Drafts row, step 5, FAQ 1 and the extension paragraph's 30-day line."
+    },
+    {
+      "url": "https://support.google.com/accounts/answer/46526?hl=en",
+      "supports": "'Go to Security Checkup' (https://myaccount.google.com/security-checkup); recovery options, passkey, 2-Step Verification; 'review which apps can use your account info and remove the ones you don't need.'",
+      "review_notes": "Fetched 2026-11-30. Article links Security Checkup only as 'walks through related account settings' without listing its exact checks."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-30",
+    "query": "spring cleaning guide for your gmail inbox",
+    "results_reviewed": [
+      "The Muse 'Spring clean your inbox'",
+      "CoolMomTech '7 must-do tips for spring cleaning your email inbox' (2021)",
+      "Android Authority 'Gmail inbox zero system'",
+      "SheKnows 'Spring clean your inbox'",
+      "Lifehacker (JP mirror) 'How to clean your overwhelmed Gmail inbox by hand' (2018)",
+      "clean.email declutter and cleanup guides (vendor)",
+      "Streak 'How to clean up Gmail' (vendor)",
+      "Digital Trends spring-cleaning article (URL only)"
+    ],
+    "observation": "Results are inbox-content habit lists: oldest unread, Promotions, unsubscribe, bulk search, archive by year, empty Trash, vendor bulk tools. None reviewed covered the settings layer (forwarding, delegates, linked apps, blocked addresses) or the non-inbox folders as storage/undo decisions, or noted that deleted drafts bypass Trash.",
+    "limitation": "One standard US web search; results judged from search summaries and snippets, not full reads."
+  },
+  "information_gain": "A corner-by-corner Gmail spring-clean table (Sent, Drafts, Snoozed, All Mail, Spam/Trash, forwarding, delegates, linked apps, filters/blocked, labels) with where to find each in desktop Gmail, what to look for and whether the action can be undone, which sets the order (reversible first, permanent last). It adds the settings and access audit that top results omit, flags that deleted drafts can't be recovered from Trash, and is explicit where Google's pages are silent (in:sent not documented, label removal effect, linked-app data).",
+  "overlap_check": "Pending new-year-inbox-declutter-checklist (draft exists, unpublished) owns the ordered content checklist: unsubscribe first, filters, last year's promotions, large attachments, year-boundary date searches, inactive-account policy. This draft avoids those angles. It shares only the storage-before/after and empty-Trash-last framing, and adds the access/settings audit and non-inbox folders. Reviewers should confirm the two remain distinct, and consider cross-linking once both are published. Published how-to-organize-cluttered-gmail-inbox, how-to-clean-gmail-inbox-in-5-minutes, gmail-inbox-zero and best-way-to-clean-gmail-2026 cover inbox triage and backlog, not settings or hidden folders. Pending gmail-label-cleanup-too-many-labels and gmail-cleanup-snoozed-emails will own those deeper jobs; this draft only touches them in one table row each. Hub delete-all-emails-from-one-sender-gmail is linked from step 4.",
+  "limitations": [
+    "Documentation and source review only. No live mailbox test and no screenshots.",
+    "Searches (in:sent larger:10M, older_than:2y in All Mail, in:snoozed, label:) were not run against a mailbox. in:sent is not listed on Google's operator page.",
+    "'Archived mail still uses storage' is inferred from Google's archive and storage pages; neither states it directly.",
+    "Google's pages do not say what removing a label does to its messages, or whether a linked app deletes data after access is removed; the article flags both rather than asserting.",
+    "Menu names were checked for personal Gmail on a computer; Google Workspace accounts may differ (e.g. delegation availability, Accounts tab naming).",
+    "Extension claims stay within long-standing behavior (desktop Chrome, open Gmail tab, grouping by sender, Trash, counts are not storage, no date/size/category/starred limits on the sender-wide action). The repository manifest is 3.4.0, which is unreleased; the store is on 3.2.1. The article avoids 3.4.0 features such as Archive, before: date and starred/important exclusions.",
+    "The SERP review used one standard search; competitor pages were judged from summaries.",
+    "The article is written in November but targets a seasonal (spring) query; publishing timing is an editorial decision."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/how-to-organize-cluttered-gmail-inbox.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/gmail-filters-delete-emails-automatically.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "96e7db5d2cb621ef0807e6bf3d90a99eb76060df36752d2e57bbc2fea4e9a32e",
+  "review_needed": "An independent reviewer should re-open the eleven sources. Confirm the menu paths and the draft-not-recoverable quote. Decide whether the in:sent caveat and the archived-mail storage inference are acceptable, and check the extension paragraph against the published store build. Confirm the overlap position against new-year-inbox-declutter-checklist, then record evidence_checked or publish_ready, with real identity, verified_on and a freshly computed post_sha256, in scripts/content-records.json during a separate promotion."
+}

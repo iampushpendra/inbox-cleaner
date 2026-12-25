@@ -1,0 +1,77 @@
+{
+  "slug": "gmail-filter-delete-emails-older-than",
+  "state": "draft",
+  "intent_owner": "gmail-filter-delete-emails-older-than",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "gmail filter to delete emails older than a certain date",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-24",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "after:/before:/older:/newer: 'Search for emails received during a certain time period', examples after:2004/04/16, after:04/16/2004, before:2004/04/18, before:04/18/2004. older_than:/newer_than: with d, m, y; examples older_than:1y, newer_than:2d. Negative-operator caveat: 'conversations with excluded criteria may still appear ... because Gmail identifies matching messages first'.",
+      "review_notes": "Fetched 2026-11-24 via web-fetch subagent. Confirmed both date-format examples used in step 1 and the conversation caveat quoted in step 3. The page gives no rule on whether before: includes the typed date and no timezone note; the article says so explicitly and adds a boundary-check step rather than asserting behaviour."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Filters are introduced as a way to manage incoming mail (label, archive, delete, star, forward). Create-filter steps via Show search options > Search > Create filter. Edit/delete under Settings > See all settings > Filters and Blocked Addresses.",
+      "review_notes": "Fetched 2026-11-24 via web-fetch subagent. Supports the incoming-mail framing and the filter-removal path used in the article and FAQ. The page does NOT document an 'Also apply filter to N matching conversations' option; the article states that explicitly."
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/filter_settings",
+      "supports": "Filters act 'based on the attributes or content of the incoming message'; 'Any query using Gmail's advanced search syntax can also be used in a filter'; delete action = add TRASH label; 'Filters only apply to specific messages and not the entire email thread.'",
+      "review_notes": "Fetched 2026-11-24 via web-fetch subagent. Used as the primary source for 'age queries are accepted as filter criteria but evaluated on incoming messages'. The page is silent on applying filters to existing mail."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages recoverable from Trash 'Up to 30 days after deletion', then permanently deleted. Computer: check Select box, click notification link to select all conversations, click Delete. Search-based deletion example after:2025/3/29 before:2025/4/5.",
+      "review_notes": "Fetched 2026-11-24 via web-fetch subagent. Supports steps 4-5, quick answer and storage FAQ."
+    },
+    {
+      "url": "https://support.google.com/a/answer/151128?hl=en",
+      "supports": "Workspace administrators can configure Email and chat auto-deletion by age.",
+      "review_notes": "Not re-fetched in this run; reviewed 2026-11-23 for the sibling draft gmail-auto-delete-emails-after-30-days (admin-only, scheduled). Article uses it only in one table row and one sentence with no numeric claim. Reviewer should re-open."
+    },
+    {
+      "url": "https://www.ablebits.com/office-addins-blog/filter-email-gmail/",
+      "supports": "Third-party (Ablebits, updated 2025-12-03): filter actions include 'Also apply filter to N matching conversations', which runs the new filter on existing matching mail; says filters only run on new incoming messages.",
+      "review_notes": "Fetched 2026-11-24 via web-fetch subagent. Only non-Google source for the checkbox label; the article attributes the label to third-party descriptions and states it was not tested. Not linked from the article."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-24",
+    "query": "gmail filter to delete emails older than a certain date",
+    "results_reviewed": [
+      "https://it.fitnyc.edu/kb/how-to-filter-mail-older-than-a-certain-date-in-gmail/ (opened: recommends search with before:/older_than then select-all delete; last updated 2020-07-24; no filter timing explanation)",
+      "https://www.ablebits.com/office-addins-blog/filter-email-gmail/ (opened: documents the apply-to-existing checkbox; search for dates)",
+      "labnol.org gmail-auto-purge, clean.email auto-delete, macpaw, androidauthority, pcworld, umich TeamDynamix (titles/snippets only)"
+    ],
+    "observation": "Search-tool summaries indicated some results describe putting older_than:Xy in a filter's Has the words box with Delete it, implying automatic age deletion, while others say filters only act on new mail. No result reviewed tabulated the outcome for existing vs future mail per filter setup.",
+    "limitation": "One standard US web search; only two results opened. The claim that some guides recommend an older_than delete filter rests on the search tool's summary, not on an opened page, and the article does not name or link any such guide."
+  },
+  "information_gain": "A setup-by-outcome table that separates what each filter configuration (older_than + Delete, before: + Delete, sender/subject + Delete, one-off before: search, Workspace auto-deletion) does to existing mail versus future arrivals, grounded in the Gmail API guide's statement that any search query is valid filter criteria but filters evaluate incoming messages. Plus a fixed-calendar-date cleanup with an explicit boundary-check step (after:/before: window around the cutoff) because Google does not document before: inclusivity, and an honest treatment of the apply-to-existing filter route (undocumented by Google help, review first, delete the saved rule afterwards).",
+  "overlap_check": "Hub how-to-delete-emails-older-than-a-year-gmail covers rolling older_than:1y cleanup and briefly says age filters are not schedulers. Published gmail-filters-delete-emails-automatically covers incoming-mail delete filters and one line on age filters. Unpublished draft gmail-auto-delete-emails-after-30-days covers recurring 30-day deletion (Apps Script, Workspace) and its evidence suggested deferring this topic; this draft keeps recurring automation out of scope and owns the fixed-date + filter-dialog question instead. Pending gmail-older-than-vs-before will overlap on before: vs older_than; this page links the hub for rolling age and does not compare operators in depth. Reviewer should decide whether the overlap with gmail-filters-delete-emails-automatically is acceptable or whether this should be merged as a refresh there.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test, no filter created, no original screenshots.",
+    "The 'Also apply filter to N matching conversations' label comes from a third-party guide and general Gmail UI knowledge, not Google Help; its behaviour on large sets and on mixed-age threads was not tested.",
+    "before: boundary inclusivity and timezone handling are undocumented by Google and untested; the article tells readers to check the boundary rather than asserting either.",
+    "The table row stating a before: filter is 'not expected to match' new arrivals is reasoning from Google's incoming-message description, not a tested result; wording is hedged accordingly.",
+    "Workspace Admin Help 151128 was not re-fetched in this run.",
+    "Google support pages were read via a web-fetch subagent, and quotes are short paraphrase-adjacent excerpts from that report.",
+    "Extension paragraph limited to long-standing behaviour (open Gmail tab in desktop Chrome, sender grouping by count, Trash, no inherited date/category/starred conditions); no 3.4.0-specific feature claims."
+  ],
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/gmail-filters-delete-emails-automatically.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "9dc15005feb9689d618cd4828b2cbfb0247f45043d6994339a6a86980396d740",
+  "review_needed": "An independent substantive reviewer should re-open each Google source claim by claim, ideally confirm the filter dialog's apply-to-existing label and before: boundary behaviour in a test Gmail account (saving assets if it is to be live_mailbox evidence), decide on the overlap with gmail-filters-delete-emails-automatically, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

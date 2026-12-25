@@ -1,0 +1,66 @@
+{
+  "slug": "gmail-app-storage-full-iphone",
+  "state": "draft",
+  "intent_owner": "gmail-app-storage-full-iphone",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "gmail app storage full on iphone what to do",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.apple.com/en-us/108429",
+      "supports": "Path Settings > General > [device] Storage; 'Offload the app. This frees up storage used by the app, but keeps its documents and data.'; 'Delete the app, which removes the app and its related data.'; 'Cached data and temporary data might not count as usage'; device removes cached files when it needs more space; Mail category = 'Emails and their attachments'.",
+      "review_notes": "Fetched 2026-11-26 via a summarising fetch tool (title 'How to check the storage on your iPhone and iPad - Apple Support', Published Date October 13, 2026). Offload/Delete/cached-data sentences were returned verbatim. 'Offload Unused Apps' appears only in an image caption, so the draft makes no claim about that setting. The page has no Gmail-specific or Mail-clearing instructions; the table's Mail row only routes to Apple Mail and makes no procedural claim."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "'Each Google Account includes up to 15 GB of storage, which is shared across Gmail, Google Drive, and Google Photos'; Gmail messages and attachments including Spam and Trash count; 'normally takes up to 48–72 hours' to update after deleting a large number of files.",
+      "review_notes": "Fetched 2026-11-26 (title 'How your Google storage works - Google One Help'). No iOS-specific variant exists (co=GENIE.Platform%3DiOS returns the same content). The page says over-quota sending/receiving 'can be impacted'; the stronger bounce wording is taken from 6374270, not from this page. It gives no step-by-step for checking usage on iPhone; it links 'how you use your storage' to drive.google.com/settings/storage, which the draft uses."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "At the storage limit 'You can't send or receive emails. Messages sent to you go back to the sender.'; empty Trash and Spam as a short-term fix; allow up to 48–72 hours.",
+      "review_notes": "Fetched 2026-11-26 (title 'Manage your storage in Drive, Gmail & Photos - Gmail Help'). No platform tabs and no iPhone steps; used only for the bounce/limit statement and timing."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "iPhone & iPad tab: touch and hold a message, tap the box next to Select all, 'By default, Gmail selects up to 50 messages to delete', scroll to the top and tap Select all again for 50 more, tap Delete; Empty Trash via Menu > Trash > Empty trash now; Trash recoverable up to 30 days then permanently deleted.",
+      "review_notes": "Fetched 2026-11-26; the page displayed the iPhone & iPad tab. Steps and labels confirmed through the fetch summary with the quoted 50-message sentence verbatim. The draft's 'Search first' advice is editorial, not a Google step. The claim that the iPhone help doesn't describe an all-matching selection was carried from the sibling draft's 2026-10-21 check and reconfirmed by the absence of such a step in today's summary."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "gmail app storage full on iphone what to do",
+    "observation": "Standard web search returned macpaw (check Gmail storage on iPhone), several Apple Community threads about Apple Mail using large storage and storage not changing after deleting email, mailmeteor, 91mobiles, androidauthority, techpp, cyberguy and Google's 6374270. Results generally list generic Google-quota tips or generic iPhone cleanup separately; Apple threads concern Apple Mail, not the Gmail app. Results did not pair each symptom with which storage pool is full, did not state that Offload keeps Gmail's documents and data (per Apple), and did not cite Google's iPhone deletion help.",
+    "limitation": "One standard US web search summary; result pages were not opened individually. Not a Google ranking capture."
+  },
+  "information_gain": "A symptom-to-storage decision table that separates Google account quota from iPhone device storage and from Apple Mail, with where to check, what helps and what does not for each row. It includes the Apple-sourced point that Offload App keeps documents and data, so it won't shrink Gmail's local data, while deleting the app does and leaves the Google quota untouched. This is paired with Google's iPhone-specific delete and Empty trash now steps. The published hub explicitly says the iPhone and iPad apps 'were not reviewed here'.",
+  "overlap_check": "Hub gmail-mailbox-full-cant-receive-emails owns delivery failure and is linked rather than repeated. Unpublished draft how-to-bulk-delete-emails-gmail-iphone owns the 50-at-a-time selection procedure; this draft uses one step of it and doesn't repeat its rounds table. Unpublished drafts gmail-inbox-empty-storage-full, gmail-empty-trash-storage-still-full and gmail-storage-not-updating-after-deleting share the Trash-counts and 48–72 hour points (one FAQ here). The device-storage half (Offload vs Delete, Apple Mail row) is unique in the cluster. Pending topic empty-gmail-trash-on-iphone overlaps step 4 only. The reviewer should confirm the cluster stays coherent.",
+  "limitations": [
+    "Source and documentation review only. No live iPhone or Gmail mailbox test was run, and there are no original screenshots.",
+    "The fetch tool summarised Apple and Google pages; only short quotes were returned verbatim. Exact iOS UI labels such as 'iPhone Storage' and 'Empty trash now' should be confirmed on a device or the live page.",
+    "'Your mail is stored in your Google account, so it isn't deleted with the app' is an inference from Google's storage documentation (Gmail messages count toward account storage). No Google page states this about deleting the iOS app in those words.",
+    "How large the Gmail app's local data can get, and whether reinstalling shrinks it, wasn't measured. The draft says only what Apple documents for Offload and Delete.",
+    "Apple Mail storage behaviour wasn't reviewed. The table routes that case away without procedural claims.",
+    "The 'unsent messages' caution is general prudence, not a documented Gmail behaviour.",
+    "Google's storage manager (googleone/answer/9776477) was seen only as a link; it isn't cited or described."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "structural_check": "content_gate.check_post on the draft path (blog_dir=docs/blog) returned no errors on 2026-11-26; all three JSON-LD blocks parse; all four internal link targets exist in docs/blog. --ready was not run (it targets docs/ and requires a publish_ready record).",
+  "review_needed": [
+    "Substantive source review by an identified reviewer before any state change.",
+    "Confirm iOS labels (iPhone Storage, Offload App, Delete App, Empty trash now) against current iOS and Gmail app versions.",
+    "Decide whether this or the sibling iPhone bulk-delete draft should own the in-app deletion steps."
+  ]
+}

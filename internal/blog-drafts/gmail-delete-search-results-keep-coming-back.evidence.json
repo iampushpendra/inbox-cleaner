@@ -1,0 +1,72 @@
+{
+  "slug": "gmail-delete-search-results-keep-coming-back",
+  "state": "draft",
+  "intent_owner": "gmail-delete-search-results-keep-coming-back",
+  "hub_slug": "how-to-select-all-emails-gmail",
+  "target_query": "why do deleted gmail search results keep coming back",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-23",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "in:anywhere: 'Find emails across Gmail. This includes emails in Spam and Trash.' Negative operators: 'conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first' (-is:starred example).",
+      "review_notes": "Fetched 2026-11-23 through a web-fetch subagent; both quotes confirmed verbatim. The page does NOT document in:trash or in:spam, and does not state whether an ordinary search excludes Trash/Spam. The article therefore frames 'remove in:anywhere and search again' as a check, and never states a default-exclusion rule as Google's."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Select box plus notice link to select all conversations (example 'Select all 2,000 conversations in Inbox'); 'Delete this message' via More next to Reply; Trash: 'Up to 30 days after deletion: You can find the message in Trash' and 'After 30 days: The message is permanently deleted.'",
+      "review_notes": "Fetched 2026-11-23. Trash and Delete this message wording confirmed. The page describes the select-all link in the context of a category/Inbox, not search results specifically, and says 'To delete specific emails, enter a search operator in the search bar.' The article's statement that the notice link extends selection to all matching conversations for a search relies on this plus the published hub; a reviewer should confirm. The page says nothing about deleted mail reappearing."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en",
+      "supports": "'If someone replies to a message you archive, it returns to your inbox.'",
+      "review_notes": "Fetched 2026-11-23; quote confirmed. The page covers archived mail only. Behaviour of a new reply to a conversation whose earlier messages are in Trash is NOT documented here; the article says so explicitly and only recommends opening the conversation and checking the newest message's date. Mute was not fetched and is not mentioned."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "'When people reply to an email, Gmail groups their responses together in conversations'; conversations break off on subject change or after more than 100 emails.",
+      "review_notes": "Fetched 2026-11-23; grouping quote confirmed and used for the new-reply row."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Filters can 'archive, delete, star, or automatically forward your mail'; 'when someone replies to a message you've filtered, the reply will only be filtered if it meets the same search criteria.'",
+      "review_notes": "Fetched 2026-11-23; both quotes confirmed. The page has no 'Also apply filter to matching conversations' text and no general statement that filters apply only to new mail, so the article makes neither claim and links to the existing filters guide for setup."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/78892?hl=en",
+      "supports": "IMAP clients: 'You can find messages you delete from an IMAP folder in your \"All Mail\" label in Gmail.' and 'Don't change your IMAP settings to save deleted messages in the Trash. When you do this, any messages you delete from your email client will get permanently deleted from Gmail in 30 days.'",
+      "review_notes": "Fetched 2026-11-23; both quotes confirmed under the 'Another email client' section. The page does not mention Auto-Expunge or describe reappearance/sync directly, so the article names Apple Mail/Outlook/Thunderbird only as examples of IMAP clients and gives no client-specific setting steps."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-23",
+    "query": "why do deleted gmail emails keep coming back after deleting search results; gmail deleted emails reappear in inbox reply to trashed conversation",
+    "observation": "Results were dominated by Apple Community, Mozilla support and Verizon forum threads about IMAP clients re-syncing mail, a university-hosted mirror of an old Gmail FAQ about replies returning conversations, a 2012 Google Groups thread and a Yahoo Mail help page. No Google Help page addressed the question directly. No result separated page-only selection, Trash-inclusive searches, new matching arrivals, replies rejoining conversations and IMAP label removal into one diagnostic with a check for each.",
+    "limitation": "Two standard US web searches; characterisation rests on titles and the search tool's summary. Result pages were not opened. Not a Google-specific ranking capture. Forum claims were not used as article evidence."
+  },
+  "information_gain": "A 'where did it come back from' diagnostic table that maps six observable symptoms (same-dated results, Trash-label/in:anywhere results, newer results, a returning conversation with a new reply, IMAP-app deletion, wrong account/search) to a cause, a one-minute check and a fix, each tied to a specific Google Help quote. It separates documented behaviour (in:anywhere includes Trash; IMAP deletions land in All Mail; archived conversations return on reply; filters only catch replies meeting the criteria) from an explicitly undocumented case (replies to conversations already in Trash).",
+  "overlap_check": "gmail-bulk-delete-not-working covers selection scope and interrupted actions but not Trash-inclusive searches, new arrivals, reply rejoining or IMAP label removal; the draft links to it for interrupted actions instead of repeating. how-to-select-all-emails-gmail (hub) owns the select-all procedure; linked, not repeated. gmail-filters-delete-emails-automatically owns filter setup; linked. how-to-permanently-delete-gmail-emails owns Delete forever; linked. gmail-archive-vs-delete owns All Mail/storage; linked.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test, IMAP client test or screenshot was produced; the diagnostic table is built from Google Help text and is labelled as such in the article.",
+    "Google does not document whether an ordinary search (without in:anywhere) excludes Trash and Spam; the article presents removing in:anywhere as a check rather than a stated rule.",
+    "Google does not document how a new reply displays when earlier messages of the conversation are in Trash; the article states this gap.",
+    "Answer 7401 describes the select-all notice for Inbox/category views; its applicability to search results is inferred from the same control and the published hub, not quoted from a search-specific example.",
+    "No client-specific IMAP settings (Apple Mail, Outlook, Thunderbird) were verified; the article gives none.",
+    "The extension paragraph is based on scripts/product-facts.json (repository 3.4.0, store 3.2.1). It avoids manifest-3.4.0-only features (starred/important exclusions, before: date, Archive action) and the installed store package was not inspected."
+  ],
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-bulk-delete-not-working.html",
+    "/blog/how-to-permanently-delete-gmail-emails.html",
+    "/blog/gmail-filters-delete-emails-automatically.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-open answers 7190, 7401, 6576, 5900, 6579 and 78892 claim by claim; decide whether the 'remove in:anywhere' check and the inferred search-results select-all wording are adequately supported; ideally reproduce the page-only selection, new-reply and IMAP All Mail cases in a disposable account (allowing a synthetic_fixture or live_mailbox record with saved assets); confirm the extension paragraph against the released store version; then record evidence_checked or publish_ready with real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

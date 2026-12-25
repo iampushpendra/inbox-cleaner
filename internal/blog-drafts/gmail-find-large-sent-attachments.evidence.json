@@ -1,0 +1,84 @@
+{
+  "slug": "gmail-find-large-sent-attachments",
+  "state": "draft",
+  "intent_owner": "gmail-find-large-sent-attachments",
+  "hub_slug": "gmail-delete-emails-by-size",
+  "target_query": "how to find large attachments in sent gmail emails",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "from: row ('Find emails sent from a specific person', example from:me); has:attachment and has:drive/has:document examples; filename: ('Find emails that have attachments with a certain name or file type', examples filename:pdf); size row ('Find emails by their size', examples size:1000000, larger:10M); caveat that Gmail 'can find an entire conversation if it contains at least one unstarred message'.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. in:sent is NOT listed on this page (only in:anywhere, in:archive, in:snoozed), so the article attributes in:sent to the API guide and offers from:me as the documented cross-check. No smaller: example is shown, though smaller: is named in the operator row per prior published guides; reviewer should re-confirm. The conversation caveat is documented for negative operators; the article applies it by analogy to in:sent threads containing received replies, which is an inference and should be checked in a mailbox."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "'For personal Gmail accounts, the limit is 25 MB.' Work/school limits set by the Workspace administrator. 'If your total attachment size is greater than the limit, Gmail automatically removes the attachment and adds it as a Google Drive link in the email.' 'Attachments count toward your Google storage.'",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Page does not discuss encoding overhead, so the article does not claim a precise maximum message size; it says sent searches well above 25M are 'unlikely' to find self-attached files. Forwarded or older messages could exceed this and were not tested."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'When you delete a message in Gmail, it's moved to Trash.' 'Up to 30 days after deletion' recover; 'After 30 days: The message is permanently deleted.' 'You can't recover the message.'",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Page does not mention recipients' copies; article says 'treat it as no' and states that the help only describes your own Trash rather than quoting a Google statement. The per-message 'Delete this message' path was cited in a sibling draft's fetch of this page but not re-quoted here; reviewer should re-confirm."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Choose whether replies are grouped in conversations; Settings > See all settings > Conversation View > Conversation view off > Save Changes.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Does not state whether a toolbar Delete on a conversation affects every message; the article presents this as a risk to avoid, not a quoted fact."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "'Gmail messages and attachments, which includes your Spam and Trash folders' count toward the storage quota; 15 GB shared across Gmail, Drive and Photos.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Used for the 'space is not returned while in Trash' row and FAQ."
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
+      "supports": "Example q=in:sent after:2014/01/01 before:2014/02/01 'retrieves all messages sent by the user in January 2014'; q 'supports most of the same advanced search syntax as the Gmail web interface'.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. API documentation, not Gmail web Help; labelled in the article as the Gmail API guide. Page notes the UI performs alias expansion and the API does not."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "how to find large attachments in sent gmail emails",
+    "results_reviewed": [
+      "it.stonybrook.edu Finding Large Emails in Gmail (title/summary)",
+      "labnol.org Gmail size search and find-big-emails pages (titles/summary)",
+      "alphr.com How To Find Your Largest Gmail Attachments (title/summary)",
+      "ghacks.net filter Gmail by size (title/summary)",
+      "androidauthority.com search gmail attachments (title/summary)",
+      "clean.email sort Gmail by size (title/summary)",
+      "videoconverter.wondershare.com find large emails in gmail (title/summary)"
+    ],
+    "observation": "Per the search tool's summary, top results are generic larger:/has:attachment guides; none spells out an in:sent size recipe, the 25 MB personal ceiling as a reason high sent thresholds return nothing, Drive-link sends escaping size search, or what deleting a sent copy changes.",
+    "limitation": "One standard US web search; no competitor page opened in full; observation rests on titles and the search tool's summary. No competitor named or linked in the article."
+  },
+  "information_gain": "A sent-scoped recipe table (threshold ladder, file type, one recipient, from:me cross-check, has:drive), the explanation that the 25 MB personal attachment limit caps useful sent thresholds and that Drive-linked sends are invisible to size search, the conversation-view caveat for received replies inside sent threads, and a decision table of what deleting a sent copy does (recipient copy, storage timing, recovery, file loss, Drive file).",
+  "overlap_check": "Hub gmail-delete-emails-by-size and how-to-find-biggest-emails-gmail mention in:sent larger:5M as a single table row only. Unpublished drafts gmail-delete-old-sent-mail, gmail-delete-old-attachments-keep-recent and gmail-larger-smaller-size-difference each give in:sent a single table row; gmail-delete-old-sent-mail explicitly defers large sent attachments to this topic. Pending gmail-drive-links-vs-attachments-storage owns the Drive-vs-attachment storage question; this draft limits Drive to one bullet, one recipe row and one table row.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test and no screenshots.",
+    "Whether in:sent plus larger: matches per message or can surface a thread where only a received reply is large was not tested; the article advises conversation view off as a precaution.",
+    "Encoding overhead and the exact maximum size of a sent message are not documented by Google; thresholds are stated as starting points.",
+    "Workspace accounts may have different attachment limits set by an administrator.",
+    "Mobile app behaviour was not reviewed; the steps are for Gmail on a computer.",
+    "SERP review based on one search and result summaries, not full competitor reads."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/how-to-permanently-delete-gmail-emails.html"
+  ],
+  "assets": [],
+  "review_needed": [
+    "Re-confirm the smaller: and to: operators and the per-message delete path on the live Google pages.",
+    "Optionally test in:sent has:attachment larger:10M and in:sent has:drive in a real mailbox to confirm the conversation-view behaviour before publish_ready."
+  ]
+}

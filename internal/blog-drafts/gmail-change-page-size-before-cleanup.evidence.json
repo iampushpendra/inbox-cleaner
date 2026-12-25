@@ -1,0 +1,69 @@
+{
+  "slug": "gmail-change-page-size-before-cleanup",
+  "state": "draft",
+  "intent_owner": "gmail-change-page-size-before-cleanup",
+  "hub_slug": "how-to-select-all-emails-gmail",
+  "target_query": "how to change gmail page size before cleaning up emails",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-23",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-is-slow-for-my-users?hl=en",
+      "supports": "Section 'Reduce the number of messages on a page': 'To load Gmail more quickly, reduce the number of messages Gmail shows on a page.' Steps: Settings > See all settings; scroll to the Maximum page size setting; select the number of messages to show on a page; click Save Changes.",
+      "review_notes": "Fetched 2026-11-23 by the drafting agent through a web-fetch subagent (reached via a 301 redirect from https://support.google.com/a/answer/2485715). Page last updated 2026-11-10. This is the only Google page found that names Maximum page size. It does not list allowed values, does not name the General tab, says 'messages' rather than conversations, and is written for Workspace admins to pass to users. The article therefore tells readers to check their own dropdown and says the setting 'normally' sits on the General tab."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6562?hl=en",
+      "supports": "Settings > See all settings; choose a settings page such as General; 'After you're done with each page, click Save Changes at the bottom.'",
+      "review_notes": "Fetched 2026-11-23. Confirms the general settings path and Save Changes. Does not mention page size and does not say whether the app can change it."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'To select all messages on the current page, at the top left, above your messages, check the Select box.' Notification example 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.' 'To select all conversations, click the link in the notification.' Deleted mail moves to Trash and is permanently deleted after 30 days.",
+      "review_notes": "Fetched 2026-11-23. Quoted wording confirmed verbatim. Basis for the article's claim that page size affects only the first selection stage. That is an inference from the documented two-stage flow and was not tested live."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Conversation view on/off under See all settings with Save Changes; off makes 'each email show up in your inbox separately'; a conversation breaks off when the subject changes or it gets to more than 100 emails.",
+      "review_notes": "Fetched 2026-11-23. Confirmed the 100-email and subject-change wording. The article's statement that each row is one email with conversation view off is a direct reading of 'each email shows up separately'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.' with the -is:starred example.",
+      "review_notes": "Fetched 2026-11-23; caveat quoted verbatim."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android: touch and hold, Select all, up to 50 messages by default. Used for the FAQ statement that the app flow starts with 50 messages.",
+      "review_notes": "Not re-fetched in this run; relied on the 2026-11-22 fetch recorded in the gmail-select-all-greyed-out draft evidence. A reviewer should re-open it (and the iOS variant)."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-23",
+    "query": "Gmail maximum page size setting conversations per page; how to change gmail page size 100 emails per page before deleting",
+    "observation": "Results were third-party how-tos (Business Insider India, Technobezz, Technipages, TechJunkie, GeekChamp, Truehost, MultCloud, clean.email, Chron), a Stony Brook IT KB page and a 2011 Gmail blog post. They give the settings path and list values 10–100, but contradict each other on the default (25 vs 50) and on whether the setting applies to search results. None separate cleanup jobs where page size helps from those where it doesn't. None use page size as a deliberate batch cap. None cite Google's current Maximum page size wording or the conversations-vs-emails effect.",
+    "limitation": "Two standard US web searches. The characterisation rests on the search tool's titles and summaries; result pages were not opened. Not a Google-specific ranking capture."
+  },
+  "information_gain": "A job-to-outcome decision table showing six cleanup situations and whether Maximum page size helps: whole-search deletion (no, use the notice link), hand-picking (yes), deliberate reviewable batches where page size becomes the per-click cap (yes), missing all-conversations link (only when results fit one page), slow loading (lower it, per Google), and the phone app (no). It also covers the conversation-vs-email counting effect, with Google's 100-email thread split and the negative-operator caveat. It cites the only current Google page that names the setting and declines to state unverified values or defaults.",
+  "overlap_check": "how-to-select-all-emails-gmail (hub) covers the two-stage select-all procedure and says page count depends on settings, without explaining the setting. gmail-select-all-conversations-not-showing covers a missing link. how-to-mass-delete-emails-gmail says 'there is no universal fixed desktop page size'. The unpublished gmail-select-all-greyed-out draft covers disabled controls. None documents the Maximum page size setting, its path or when changing it is useful, so this page adds information rather than duplicating them. It links to the hub and the missing-link guide for the procedures they own.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox or settings test was run. The brief asks to 'show the tested setting', and this draft could not meet that. The article says no setting test is claimed.",
+    "Google's only page naming Maximum page size is a Workspace admin troubleshooting article. It does not list the available values, the default or the tab name. The article avoids stating values and hedges the General tab placement.",
+    "Whether page size applies to search results is contested by third-party sources and not documented by Google. The article doesn't claim either way beyond the documented 'current page' selection.",
+    "The phone-app answer rests on Google documenting the setting only in web settings and on the mobile 50-message flow (Android page not re-fetched this run). It was not tested in the app.",
+    "The extension paragraph sticks to long-standing behaviour (open Gmail tab in desktop Chrome, sender ranking by count, Trash, no inherited date/category/size/starred filters). Manifest 3.4.0 Archive and protection options are not mentioned because their store release was not verified."
+  ],
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-select-all-conversations-not-showing.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-open each cited Google page claim by claim, ideally open Gmail settings to confirm the Maximum page size location, tab and values, and check whether the decision-table rows hold in a real mailbox (especially that page size affects search-result pages). They should also decide whether the 3.4.0 extension description needs updating. Then record evidence_checked or publish_ready with their real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

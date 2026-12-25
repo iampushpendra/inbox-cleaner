@@ -1,0 +1,82 @@
+{
+  "slug": "gmail-spam-trash-storage-quota",
+  "state": "draft",
+  "intent_owner": "gmail-spam-trash-storage-quota",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "do spam and trash count toward gmail storage",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-27",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/9312312?hl=en",
+      "supports": "Under 'What counts towards your storage quota': 'Gmail messages and attachments, which includes your Spam and Trash folders.' Also: 'After you delete a large number of files, it normally takes up to 48–72 hours for Google's systems to accurately update the storage space.'",
+      "review_notes": "Fetched 2026-11-27 via a web-fetch subagent (HTTP 200, no last-updated date). Supports the opening quote and the 'every Gmail message counts regardless of folder' premise of the table. Sent/Drafts/Archived/labels rows are inferences from 'Gmail messages and attachments'; the page does not name those folders individually."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "'Empty trash and spam folders: This is the quickest way to recover space.' 'Until you permanently clear items in these folders, they count against your storage limit.' 'Allow time (up to 48–72 hours) for your storage to update after deleting multiple files at once.' Tip: 'Empty Trash now'.",
+      "review_notes": "Fetched 2026-11-27 (HTTP 200); mail/answer/6558 served the same article. Supports the second opening quote, the 'until permanently removed' table cells and step 5. The page is about Drive, Gmail and Photos, so it supports the shared quota sentence."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7015314?hl=en",
+      "supports": "'Emails in your trash or spam are permanently deleted after 30 days or when you manually empty your trash or spam.' Search the 'All Mail' dropdown next to Search and choose 'Mail & Spam & Trash'.",
+      "review_notes": "Fetched 2026-11-27 (HTTP 200). This is the only fetched Google page that states the 30-day automatic removal for Spam. Report spam pages 1366858/6602 do not state a spam retention period. Supports the Spam row's 'after 30 days' cell and the second sizing method."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Trash: 'Up to 30 days after deletion' recoverable; 'After 30 days: The message is permanently deleted.' Controls: 'Delete forever' and 'Empty Trash now' in the notification at the top.",
+      "review_notes": "Fetched 2026-11-27, Computer version (HTTP 200). Supports step 4 and the 'counted from deletion, not arrival' sentence. The page does not discuss Spam."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/1366858?hl=en",
+      "supports": "'At the top, click Delete all spam messages now.' 'You can also select specific emails you want to remove, then click Delete forever.'",
+      "review_notes": "Fetched 2026-11-27, Computer version (HTTP 200); answer 6602 serves the same article. Supports step 3. The page does not say whether 'Delete all spam messages now' goes through Trash. The article treats it as permanent based on the 'Delete forever' wording and 7015314 ('when you manually empty your trash or spam'). The reviewer should confirm this reading."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "in:anywhere: 'Find emails across Gmail. This includes emails in Spam and Trash.' Size operators size:, larger:, smaller: with the example larger:10M. has:attachment is a documented operator.",
+      "review_notes": "Fetched 2026-11-27 (HTTP 200). The operator table has no rows for in:spam or in:trash, so the article uses only in:anywhere. The page does not say whether ordinary searches exclude Spam and Trash, so the article says they 'can leave Spam and Trash out' rather than stating it as fact. Reviewer should consider softening further."
+    }
+  ],
+  "failed_sources": [],
+  "serp_review": {
+    "checked_on": "2026-11-27",
+    "query": "do spam and trash count toward gmail storage",
+    "results_reviewed": [
+      "Google Help 'How your Google storage works' (9312312 on docs/googleone/mail/accounts/drive subdomains)",
+      "Google Help 'See your storage limit' (mail 6558) and 'Manage your storage in Drive, Gmail & Photos' (6374270)",
+      "University of Alberta IST 'Gmail storage guide: reducing Gmail' (PDF)",
+      "Texas A&M 'Gmail - Reducing Storage Used by Your Email' knowledge-base article"
+    ],
+    "observation": "The results answer yes in one sentence, mostly on Google's own pages. Two university guides add the 30-day timing. None of the reviewed results puts every Gmail folder side by side with 'counts', 'auto-removed' and 'what frees the space', explains the 30-day clock for mail just moved to Trash, or gives a documented search for sizing Spam and Trash first.",
+    "limitation": "One standard US web search. The university pages were seen only as search-result summaries and were not opened. No other third-party pages were reviewed."
+  },
+  "information_gain": "A folder-to-quota table (Inbox/labels, Archived, Sent/Drafts, Spam, Trash) with three columns: counts toward storage, automatically removed, what actually frees the space. Plus a documented sizing recipe (in:anywhere larger:10M, or the Mail & Spam & Trash dropdown) to see whether emptying Spam and Trash is worth it before deleting anything. Plus the consequence for sender-based cleanup: Trash-based tools, Inbox Cleaner included, do not lower storage until Trash is emptied or 30 days pass.",
+  "overlap_check": "how-to-delete-spam-emails-gmail (published) covers false-positive review and one storage paragraph. how-to-permanently-delete-gmail-emails and gmail-empty-trash-automatically (published) cover permanent deletion and Trash retention. This draft links to all three and does not repeat their review/recovery workflows. Pending gmail-empty-trash-storage-still-full owns the post-emptying diagnostic; this draft limits that to one FAQ and step 5. Pending gmail-trash-retention-period-explained owns Trash retention detail; this draft states the 30-day rule only as a table column. Unpublished draft gmail-15gb-storage-explained has one Spam/Trash row and one FAQ that defer to this slug.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail account test, no original screenshots, and the sizing searches were not run against a mailbox.",
+    "Google pages were read through web-fetch subagent reports. No page showed a last-updated date.",
+    "The Spam 30-day removal comes from Gmail Help 7015314 only. The Report spam page states no retention period.",
+    "Whether 'Delete all spam messages now' bypasses Trash is not stated by Google. The article's 'permanent' wording is an inference.",
+    "Rows for Sent, Drafts, Archived and labels are inferred from Google's 'Gmail messages and attachments' wording. 'Archiving only removes the Inbox label' is standard Gmail behaviour that was not re-cited in this run.",
+    "Workspace retention policies or Vault holds may change what is removed. These are not covered.",
+    "The extension paragraph is limited to long-standing behaviour: an open Gmail tab in desktop Chrome, grouping by sender, moving to Trash, counts that are not bytes, and no starred/date exclusions. No claims specific to 3.4.0."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-delete-spam-emails-gmail.html",
+    "/blog/how-to-permanently-delete-gmail-emails.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "13c646967f103fcdd656a88033d667a5b9dd207f2d1a314c32529efc4eb5aa55",
+  "review_needed": "An independent reviewer should reopen each Google source and check the article claim by claim. Focus on the Spam 30-day source (7015314), the permanence of 'Delete all spam messages now', the inferred Sent/Drafts/Archived rows and the 'ordinary searches can leave Spam and Trash out' sentence. Then promote to evidence_checked or publish_ready in scripts/content-records.json during a separate promotion, with the real reviewer identity, verified_on and a freshly computed post_sha256."
+}

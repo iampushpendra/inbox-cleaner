@@ -1,0 +1,95 @@
+{
+  "slug": "small-business-gmail-inbox-organization",
+  "state": "draft",
+  "intent_owner": "small-business-gmail-inbox-organization",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how small businesses can keep gmail organized",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-28",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Filter creation: Show search options > enter criteria > Create filter > choose action > Create filter; also More > Filter messages like these. Summary of actions: 'send email to a label, or archive, delete, star, or automatically forward your mail.' 'When you create a filter to forward messages, only new messages will be affected.'",
+      "review_notes": "Fetched 2026-11-28 via web-fetch subagent. The full action-checkbox list (e.g. 'Skip the Inbox (Archive it)') and 'Also apply filter to matching conversations' were NOT found in the fetched text. The 'Skip the Inbox (Archive it)' wording in the article comes from the Google Workspace Learning Center tips page surfaced in search (support.google.com/a/users/answer/9282734), not fetched in full. The article claims only new-mail behavior for filters. Reviewer should confirm the exact checkbox label."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/118708?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "'Labels are different from folders. Only you can access your labels. The people you email don't get them.' 'Nest label under' option. Move an email to another label flow. 'You can create up to 5,000 labels.'",
+      "review_notes": "Fetched 2026-11-28. The page does not explicitly state that one message can carry multiple labels, and does not state what happens to emails when a label is deleted; the article makes neither claim."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/14864208?hl=en",
+      "supports": "'You can only turn on and use message templates from Gmail on your computer.' Settings > See all settings > Advanced > Templates Enable > Save Changes. Compose > More options > Templates > Save draft as template / Insert template.",
+      "review_notes": "Fetched 2026-11-28 (reached via link from answer 22370; the guessed URL 10434152 was a privacy page and was not used). Supports step 4 and the templates table entry."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/138350?hl=en",
+      "supports": "Delegate 'can read, send, and delete emails in your account for you'; 'can't chat with anyone or change your password.' Up to 10 delegates for personal @gmail.com, up to 1,000 for work or school. 'You can't add delegates from the Gmail app.' 'You can't add delegates to an alternate email address or alias because it's not a Google Account.'",
+      "review_notes": "Fetched 2026-11-28; read in full. Supports the delegation row and FAQ 3."
+    },
+    {
+      "url": "https://support.google.com/a/users/answer/10375787?hl=en",
+      "supports": "'Group owners and managers can make any of their groups a Collaborative Inbox.' 'To enable Collaborative Inbox features, you must turn on conversation history.' If Groups isn't available, 'ask your administrator to turn on Groups for Business.'",
+      "review_notes": "Fetched 2026-11-28. The page does not explicitly say whether personal Gmail accounts can use Collaborative Inbox; the article says only that Google's pages describe it for work or school accounts."
+    },
+    {
+      "url": "https://support.google.com/a/users/answer/167430?hl=en",
+      "supports": "Members can take a conversation, assign it to another member, mark it complete, duplicate or no action needed, and search by resolution status or assignee.",
+      "review_notes": "Fetched 2026-11-28. Supports the Collaborative Inbox row. Permission details ('Who can moderate metadata/content') omitted from the article for brevity."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/22370?hl=en",
+      "supports": "Send from another address you own, up to 99 addresses. 'Starting January 2027, Gmail will no longer support the \"Send as\" feature for third-party email addresses, such as @yahoo.com or @outlook.com. This change does not affect Google Workspace aliases or other Gmail addresses you own.'",
+      "review_notes": "Fetched 2026-11-28. Supports the Send-as row, the planning sentence and FAQ 4. This is a time-sensitive claim and the most likely line to go stale; reviewer should recheck the wording at promotion."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Operators from:, deliveredto:, list:, has:attachment, filename:, label:, older_than:. 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.'",
+      "review_notes": "Fetched 2026-11-28; operators confirmed. The search-recipe table's 'can miss or over-catch' column is editorial reasoning, not measured results; recipes were not run against a mailbox."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Trash recovery 'Up to 30 days after deletion'; after 30 days permanently deleted.",
+      "review_notes": "Fetched 2026-11-28. Supports the Trash recovery sentence in the extension section."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-28",
+    "query": "how small businesses can keep gmail organized",
+    "results_reviewed": [
+      "Salesforce 'Small Business Gmail' hub pages (several regional duplicates): labels, filters, Send & Archive, multiple inboxes, plus-aliases, templates; ends by pointing to CRM add-ons",
+      "FitSmallBusiness '17 Best Gmail Tips and Tricks for Business Email'",
+      "Official Gmail Blog '10 tips for using Gmail at work' (2010)",
+      "WiseStamp, DragApp, Cirrus Insight, ClickUp organize/clean-up Gmail posts (vendor content)",
+      "Business News Daily email-habits article; Hiver email management checklist"
+    ],
+    "observation": "Results are generic tip lists, mostly from vendors of CRM, shared-inbox or signature tools. None reviewed maps business mail types to the feature each needs, gives filter search recipes with miss/over-catch notes, compares delegation vs Collaborative Inbox vs Send as using Google's documented limits, or mentions the January 2027 end of Send as for third-party addresses.",
+    "limitation": "One standard US web search; results judged from search summaries and snippets, not full reads."
+  },
+  "information_gain": "A decision table that maps six small-business mail types (customer, orders/payments, vendor bills, team, notifications/newsletters, shared role address) to whether they need a reply or a kept record and which Gmail feature fits. It adds five business filter recipes with what each misses or over-catches, and a shared-address comparison of delegation, Collaborative Inbox and Send as with Google's documented limits, including the alias-can't-have-delegates rule and the January 2027 end of Send as for third-party addresses.",
+  "overlap_check": "Published how-to-organize-cluttered-gmail-inbox covers generic personal organization and backlog cleanup; this draft links to it for backlogs and focuses on business mail types and team/shared-address setup. Pending clean-up-google-workspace-inbox (draft exists) covers one-off Workspace cleanup with Vault and admin-restore retention; this draft does not cover retention or admin restore. Pending delete-emails-shared-mailbox-workspace covers deleting in a shared mailbox; this draft only chooses a sharing setup. Pending gmail-label-organization-system (how to organize gmail labels) is the closest future overlap: this draft keeps label advice to one step and should be linked from that topic rather than duplicated. The hub delete-all-emails-from-one-sender-gmail is linked for sender backlogs.",
+  "limitations": [
+    "Documentation and source review only. No live mailbox, Workspace Groups or delegation test, and no screenshots.",
+    "The filter search recipes were not run against a real business mailbox; the 'what it can miss' notes are reasoning from Google's operator documentation.",
+    "The exact 'Skip the Inbox (Archive it)' checkbox label was not present in the fetched text of the main filter page; it comes from a Google Workspace Learning Center page seen in search results.",
+    "Collaborative Inbox availability for personal Gmail accounts and by Workspace edition was not confirmed.",
+    "The January 2027 Send-as change is time-sensitive and must be rechecked at promotion and after January 2027.",
+    "Extension claims stay within long-standing behavior (desktop Chrome, open Gmail tab, grouping by sender, Trash, counts are not storage sizes, no date/label/size limits in the sender-wide action). The Chrome Web Store build is 3.2.1 while the repository manifest is 3.4.0 (unreleased); the article deliberately avoids 3.4.0-only features such as Archive action, starred/important exclusions and before: dates.",
+    "The SERP review used one standard search; competitor pages were judged from summaries."
+  ],
+  "related_links": [
+    "/blog/how-to-organize-cluttered-gmail-inbox.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-unsubscribe-from-emails-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "7c8a1ea0876eb8f2bec665c717bfcd6b4f01b22ba8c78c33dea11aa4ad283d46",
+  "review_needed": "An independent reviewer should re-open the nine sources, confirm the 'Skip the Inbox (Archive it)' label and the January 2027 Send-as wording, decide whether the Collaborative Inbox account-type wording is adequate, check the extension paragraph against the published 3.2.1 build, confirm no collision with the pending gmail-label-organization-system and clean-up-google-workspace-inbox topics, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "gmail-search-operator-has-attachment",
+  "state": "draft",
+  "intent_owner": "gmail-search-operator-has-attachment",
+  "hub_slug": "gmail-delete-emails-by-size",
+  "target_query": "how to find and delete emails with attachments in gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "has: 'Find emails that include:' Attachments, Inline images, YouTube videos, Drive files, Google Docs, Google Sheets, Google Slides (examples has:attachment, has:youtube, has:drive, has:document, has:spreadsheet, has:presentation); filename: 'Find emails that have attachments with a certain name or file type' (filename:pdf, filename:homework.txt); size/larger/smaller 'Find emails by their size' (larger:10M); from: (from:me, from:amy@example.com); OR and curly braces (from:amy OR from:david, {from:amy from:david}); negative-operator caveat 'Gmail identifies matching messages first'.",
+      "review_notes": "Fetched 2026-11-25 by the drafting agent via a fetch subagent; quotes as reported. in:sent is NOT on this page, so the draft uses from:me (documented) for sent attachments. The draft's {filename:pdf filename:docx} applies the documented brace-OR syntax to filename:, which Google shows only with from:; untested. 'filename:pdf may match a file named pdf-notes.txt' and 'invoice (1).pdf may not match' are inferences from the 'name or file type' wording, hedged with 'may'. No sort-by-size is documented (FAQ). Whether has:attachment includes inline images is undocumented; the draft says so. Applying 'matching messages first' to a positive has:attachment search is reasoning, labelled in the source note."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer delete steps (check the box, click Delete); select-all notification ('All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'); in conversation view, Next to Reply > More > Delete this message; Trash: recover up to 30 days, permanently deleted after 30 days.",
+      "review_notes": "Fetched 2026-11-25; all items confirmed by quote. The page doesn't state outright that list-deleting a conversation trashes every message in it; the draft implies it via the 'check mixed conversations' step. Reviewer should confirm wording is adequately hedged."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/30719?hl=en",
+      "supports": "Download: open a message, at the bottom hover over the attachment, click Download; Add to Drive; 'To remove original attachments when you reply to or forward a message ... click Remove attachment'. No download-all option found.",
+      "review_notes": "Fetched 2026-11-25; confirmed. Draft says Google doesn't document a download-all option, and that Remove attachment applies to replies/forwards only."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "'For personal Gmail accounts, the limit is 25 MB'; Workspace admins set limits; when total attachment size exceeds the limit, 'Gmail automatically removes the attachment and adds it as a Google Drive link in the email.'",
+      "review_notes": "Fetched 2026-11-25; confirmed. The draft's 'deleting the email removes the link, not the Drive file' is ordinary Drive behaviour stated without a separate source; reviewer may want a Drive help citation or to soften."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Storage counts Gmail messages and attachments including Spam and Trash; 48-72 hours to update after large deletions.",
+      "review_notes": "NOT re-fetched in this run; quotes were confirmed on 2026-11-25 by the sibling draft job (gmail-delete-old-attachments-keep-recent evidence). Not linked in this draft's body; the storage statements link to the internal storage guide. Reviewer should re-check."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "how to find and delete emails with attachments in gmail",
+    "observation": "Standard web search returned labnol.org (several large-attachment pages), clean.email (two), makeuseof.com (two), popsci.com, macpaw.com, androidauthority.com, itechguides.com, itpro.co.uk and university IT pages (vcu.edu, tamu.edu, ualberta.ca). They converge on has:attachment larger:10M plus select-all and empty Trash, with some pointing to third-party tools. None of the summarised results mapped which has:/filename: operator matches which kind of 'attachment', or explained that files over 25 MB arrive as Drive links that has:attachment won't find.",
+    "limitation": "One standard US search; result snippets only, not full page reads or a full SERP capture."
+  },
+  "information_gain": "(1) A decision table mapping eight 'attachment' jobs (any file, one type, two types with brace OR, known filename, big emails, one sender, files you sent, Drive links) to the documented operator and to what each can miss or over-include. (2) A sourced explanation of why has:attachment misses some emails with files: Gmail converts over-25 MB sends into Drive links (support 6584), which need has:drive. (3) from:me instead of the undocumented-on-7190 in:sent for sent attachments. The hub gmail-delete-emails-by-size has one has:attachment larger:5M row and no operator-choice or Drive-link treatment.",
+  "overlap_check": "gmail-delete-emails-by-size (published hub) owns size thresholds; linked and not duplicated beyond one table row and an FAQ pointing to thresholds. how-to-find-biggest-emails-gmail and how-to-free-up-gmail-storage (published) mention has:attachment larger:10M only as a storage starting point; linked. Unpublished drafts/pending topics: gmail-delete-old-attachments-keep-recent (age + keep-recent; this draft has no age table), gmail-drive-links-vs-attachments-storage (storage accounting of Drive links; this draft covers only search matching in one section), gmail-delete-attachment-keep-email and gmail-save-attachments-before-delete (each touched in one FAQ/step only). Deferred delete-emails-with-attachments-gmail names this slug as intent owner and is covered by the select-all step.",
+  "limitations": [
+    "Source and documentation review only; no live Gmail mailbox test was run and no screenshots were produced.",
+    "The 'what it can miss or over-include' column is reasoning from Google's operator descriptions, not tested behaviour (filename: partial-match behaviour, brace OR with filename:, inline images vs has:attachment).",
+    "Applying the 'matching messages first' caveat to has:attachment and the whole-thread list delete are inferences, not explicit Google statements.",
+    "'Deleting the email removes the link, not the Drive file' is not cited to a Drive help page.",
+    "Google One storage page was not re-fetched in this run.",
+    "Inbox Cleaner claim (cannot limit cleanup to attachment emails) checked against scripts/product-facts.json for repository 3.4.0 (unreleased; store 3.2.1): optional starred/important/unread exclusions and before: date, no attachment scope.",
+    "Computer variants of Google help only; mobile apps and Google One's large-attachment review screen were not reviewed."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html"
+  ],
+  "assets": [],
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-25; --ready not run because the draft is not in docs/blog.",
+  "review_needed": "An independent substantive reviewer should re-read the cited Google pages claim by claim (especially the inferred 'may miss' column, brace OR with filename:, and the Drive-link deletion statement), consider testing the table in a real mailbox, then (if satisfied) promote to scripts/content-records.json with real identity, verified_on and post_sha256."
+}

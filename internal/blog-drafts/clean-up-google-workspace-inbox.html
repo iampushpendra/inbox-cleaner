@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/clean-up-google-workspace-inbox.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Clean Up a Google Workspace Business Inbox | Inbox Cleaner</title>
+  <meta name="description" content="Clean a Google Workspace inbox with Gmail search, Archive and filters. Check retention first: Vault rules can keep or purge mail, and Trash recovery has limits.">
+  <meta property="og:title" content="How to Clean Up a Google Workspace Business Inbox">
+  <meta property="og:description" content="Clean a Google Workspace inbox with Gmail search, Archive and filters. Check retention first: Vault rules can keep or purge mail, and Trash recovery has limits.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/clean-up-google-workspace-inbox.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Clean Up a Google Workspace Business Inbox",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Clean Up a Google Workspace Business Inbox",
+    "step": [
+      { "@type": "HowToStep", "name": "Check your company's retention rules", "text": "Before deleting work mail, ask your Google Workspace admin or read your company's records policy. If you are unsure whether a message is a business record, archive it instead of deleting it." },
+      { "@type": "HowToStep", "name": "Search for one low-value group", "text": "In Gmail on a computer, run a narrow search such as category:promotions older_than:1y or from: followed by one notification address." },
+      { "@type": "HowToStep", "name": "Review the results", "text": "Open a few conversations and check for invoices, contracts, customer replies or anything a colleague might need. Narrow the search if anything important appears." },
+      { "@type": "HowToStep", "name": "Select every match", "text": "Click the select checkbox, then click the banner link to select all conversations that match the search, not only the current page." },
+      { "@type": "HowToStep", "name": "Archive or delete", "text": "Archive mail you may need later. Delete only mail that is clearly disposable; it goes to Trash." },
+      { "@type": "HowToStep", "name": "Add a filter for new mail", "text": "Reuse the reviewed search to create a Gmail filter so new messages from the same source skip the inbox or get a label." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does deleting work email remove the company's copy?",
+        "acceptedAnswer": { "@type": "Answer", "text": "If your organization uses Google Vault retention rules or holds, Google says that data is kept even if users delete messages or empty their trash, so deleting does not remove the company's copy. Ask your admin what applies to your account." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can my admin recover an email I deleted more than 30 days ago?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sometimes. Google says admins can restore Gmail messages for an additional 25 days after the 30-day Trash period ends, using the Admin console's Restore data tool. Spam, drafts, labels and items still in Trash can't be restored that way, and after the 25 days the messages can't be restored by an admin or by Google." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can't I install a Gmail cleanup extension on my work Chrome?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google lets admins set Chrome extension policies for managed accounts, including blocking installs from the Chrome Web Store. If an install is blocked, use Gmail's built-in search and Archive, or ask your admin to allow the extension." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I archive or delete old work email?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Archive by default. Archived mail leaves the inbox but stays searchable. Delete only mail that is clearly disposable, such as old newsletters and automated notifications, and only where your company's policy allows it." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Clean Up a Google Workspace Business Inbox</h1>
+    <p class="blog-meta">Updated November 2026 · 6 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To clean up a Google Workspace business inbox, check your company's retention rules first. Then use Gmail search on a computer to find one low-value group at a time, such as <code>category:promotions older_than:1y</code>. Archive anything you might need and delete only clearly disposable mail. A work account differs from personal Gmail in three ways: your admin's Vault rules can keep or purge mail whatever you delete, admins can restore deleted mail for only 25 days after the 30-day Trash period, and your admin can block Chrome extensions.
+      </div>
+
+      <p>A Workspace inbox uses the same Gmail interface as a personal account, so the cleanup tools are the same. The difference is who else has a stake in the mail. Invoices, contracts and customer threads can be company records, and your organization may already control how long they are kept. This guide covers cleaning your own work inbox. Admin-side storage settings and shared mailboxes are separate jobs.</p>
+
+      <h2>What changes when the inbox belongs to a business?</h2>
+      <p>The Gmail steps are the same. What differs is what happens after you click Delete. The table below collects what Google's Workspace and Vault help pages say about each situation.</p>
+
+      <table>
+        <thead>
+          <tr><th>Situation in a Workspace account</th><th>What Google documents</th><th>What it means for cleanup</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Your organization uses Vault retention rules or holds</td><td>Retained data "is kept even if users delete messages and files or empty their trash."</td><td>Deleting tidies your view but doesn't erase the company's copy. It is not a way to remove records.</td></tr>
+          <tr><td>A Vault retention rule has an expiry</td><td>Vault can be scheduled to delete data after a set time, removing it from user accounts.</td><td>Mail you archive may still be purged later by policy. Archive is not a permanent backup.</td></tr>
+          <tr><td>You delete a message yourself</td><td>It stays in Trash for up to 30 days, and you can move it back until then.</td><td>Check Trash before the 30 days end if you think you made a mistake.</td></tr>
+          <tr><td>The 30 days in Trash have passed</td><td>Admins have another 25 days to restore Gmail with the Admin console's Restore data tool. Spam, drafts, labels and items still in Trash can't be restored this way.</td><td>Ask your admin quickly. After those 25 days, Google says neither an admin nor Google can restore the messages.</td></tr>
+          <tr><td>Your admin manages Chrome extension policy</td><td>Admins can block Chrome Web Store installs for users signed in to a managed account.</td><td>A cleanup extension may not install. Gmail's built-in tools always work.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How long can a deleted work email still be recovered?</h2>
+      <p>The two recovery windows run back to back, not side by side. Counting from the day you delete a message:</p>
+      <ul>
+        <li><strong>Days 0–30:</strong> the message is in your Trash. You can restore it yourself.</li>
+        <li><strong>Days 30–55:</strong> it has left Trash, but a Workspace admin with the right user-management privilege can restore it with Restore data. Google says a restore can't be stopped once started and can take several days to appear.</li>
+        <li><strong>After day 55:</strong> Google says the message is permanently deleted from the Workspace account. If your organization uses Vault, it might be found and exported from Vault, but Google says it can't be put back into your Gmail directly.</li>
+      </ul>
+      <p>Emptying Trash yourself, or using Delete forever, skips the first window. Google's admin restore page also says data still in the user's Trash isn't restored by that tool. To keep the safety net, let Trash empty on its own schedule. <a href="../blog/how-to-permanently-delete-gmail-emails.html">How to permanently delete Gmail emails</a> covers the difference.</p>
+
+      <h2>How do I clean up a work inbox step by step?</h2>
+      <p>Work on one group of mail at a time and review each group before acting on it. These steps use Gmail on a computer, where selecting every result is available.</p>
+      <ol class="blog-steps">
+        <li><strong>Check your company's retention rules.</strong> Ask your admin, or read your records policy, before deleting anything that could be a business record. If you aren't sure, archive instead.</li>
+        <li><strong>Search for one low-value group.</strong> Start with mail nobody will ask for later: old promotions, automated notifications or a tool you've stopped using.</li>
+        <li><strong>Review the results.</strong> Open a few conversations. If an invoice, contract or customer reply appears, narrow the search.</li>
+        <li><strong>Select every match.</strong> Click the select checkbox, then the banner link that selects all conversations matching the search. Without that link, Gmail acts on the current page only. <a href="../blog/how-to-select-all-emails-gmail.html">How to select all emails in Gmail</a> explains the banner.</li>
+        <li><strong>Archive or delete.</strong> Archive keeps mail searchable without cluttering the inbox. Delete only clearly disposable mail. <a href="../blog/gmail-archive-vs-delete.html">Gmail archive vs delete</a> compares the two outcomes.</li>
+        <li><strong>Add a filter for new mail.</strong> After a search, Google says you can use the results to set up a filter. Choose an action such as skipping the inbox or adding a label for future messages from that source.</li>
+      </ol>
+
+      <h2>Which searches suit a business inbox?</h2>
+      <p>These use operators from Google's <a href="https://support.google.com/mail/answer/7190?hl=en" rel="noopener">Gmail search reference</a>. They are starting points to review, not queries to delete blindly.</p>
+
+      <table>
+        <thead>
+          <tr><th>Search</th><th>What it finds</th><th>What to check before acting</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>category:promotions older_than:1y</code></td><td>Promotions-tab mail older than a year, if you use inbox categories</td><td>Vendor mail with order or renewal details can land in Promotions.</td></tr>
+          <tr><td><code>from:notifications@example.com older_than:6m</code></td><td>Automated alerts from one tool (replace the address)</td><td>Some tools send approvals or audit notices from the same address as routine alerts.</td></tr>
+          <tr><td><code>has:attachment larger:10M older_than:2y</code></td><td>Large, old attachments, which usually take the most space</td><td>Signed contracts and reports are often large. Archive them if unsure.</td></tr>
+          <tr><td><code>older_than:1y -from:me</code></td><td>Old mail you didn't send</td><td>Google says conversations with excluded criteria may still appear, because Gmail matches messages first. A thread can include your own replies.</td></tr>
+        </tbody>
+      </table>
+
+      <p>If one bulk sender is the main problem, <a href="../blog/delete-all-emails-from-one-sender-gmail.html">How to delete all emails from one sender in Gmail</a> covers addresses, mixed conversations and paging limits in detail. For the full list of age operators, see <a href="../blog/gmail-search-operators-to-find-old-emails.html">Gmail search operators to find old emails</a>.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Does a sender cleanup extension fit a work account?</h2>
+      <p>Inbox Cleaner, which publishes this guide, is a Chrome extension. It groups the Gmail mail in an open tab by sender and moves the senders you select to Trash. It fits when a handful of newsletter or notification senders make up most of the clutter. It does not fit when you need exceptions: sender-wide deletion can't keep recent, starred or large messages from that sender. Its counts are numbers of conversations, not bytes of storage.</p>
+      <p>Two Workspace caveats apply. It needs desktop Chrome with Gmail open, and your admin's Chrome policy may block installing it on a managed account. Moving mail to Trash also doesn't override Vault retention. When the mail could be a company record, Gmail's own search and Archive are the better tools.</p>
+
+      <h2>Sources and review</h2>
+      <p>Checked on 28 November 2026 against Google's help pages: <a href="https://support.google.com/mail/answer/7401?hl=en" rel="noopener">Delete messages in Gmail</a> (30-day Trash), <a href="https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email" rel="noopener">Restore a user's permanently deleted email</a> (25-day admin window and exclusions), <a href="https://support.google.com/vault/answer/2990828?hl=en" rel="noopener">How retention works</a> (Vault retention, holds and purges), <a href="https://support.google.com/chrome/a/answer/7532015?hl=en" rel="noopener">Set Chrome app and extension policies</a> (admin blocking), <a href="https://support.google.com/mail/answer/6579?hl=en" rel="noopener">Create rules to filter your emails</a> and <a href="https://support.google.com/mail/answer/7190?hl=en" rel="noopener">Refine searches in Gmail</a>. This is a documentation review. The searches and steps were not run in a live Workspace mailbox for this article, and Admin console menus can vary by edition.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does deleting work email remove the company's copy?</p>
+          <p class="faq-a">If your organization uses Google Vault retention rules or holds, Google says that data is kept even if users delete messages or empty their trash, so deleting does not remove the company's copy. Ask your admin what applies to your account.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can my admin recover an email I deleted more than 30 days ago?</p>
+          <p class="faq-a">Sometimes. Google says admins can restore Gmail messages for an additional 25 days after the 30-day Trash period ends, using the Admin console's Restore data tool. Spam, drafts, labels and items still in Trash can't be restored that way, and after the 25 days the messages can't be restored by an admin or by Google.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Why can't I install a Gmail cleanup extension on my work Chrome?</p>
+          <p class="faq-a">Google lets admins set Chrome extension policies for managed accounts, including blocking installs from the Chrome Web Store. If an install is blocked, use Gmail's built-in search and Archive, or ask your admin to allow the extension.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Should I archive or delete old work email?</p>
+          <p class="faq-a">Archive by default. Archived mail leaves the inbox but stays searchable. Delete only mail that is clearly disposable, such as old newsletters and automated notifications, and only where your company's policy allows it.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

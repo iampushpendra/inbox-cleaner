@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/how-to-find-duplicate-emails-gmail.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Find and Delete Duplicate Emails in Gmail | Inbox Cleaner</title>
+  <meta name="description" content="Gmail has no duplicate finder. Compare Message IDs with Show original and the rfc822msgid: search, then delete only the extra copy.">
+  <meta property="og:title" content="How to Find and Delete Duplicate Emails in Gmail | Inbox Cleaner">
+  <meta property="og:description" content="Gmail has no duplicate finder. Compare Message IDs with Show original and the rfc822msgid: search, then delete only the extra copy.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/how-to-find-duplicate-emails-gmail.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Find and Delete Duplicate Emails in Gmail",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Find and Delete Duplicate Emails in Gmail",
+    "step": [
+      { "@type": "HowToStep", "name": "Turn conversation view off", "text": "In Gmail on a computer, click Settings, See all settings, scroll to Conversation View, select Conversation view off and click Save Changes, so each copy shows as its own row." },
+      { "@type": "HowToStep", "name": "Copy the Message ID", "text": "Open one of the suspected duplicates, click More next to Reply, choose Show original and copy the Message ID value from the new window." },
+      { "@type": "HowToStep", "name": "Search for that ID", "text": "Search rfc822msgid: followed by the ID. Add in:anywhere if you also want to check Spam and Trash." },
+      { "@type": "HowToStep", "name": "Read the result count", "text": "Two or more results mean the messages carry the same Message ID header. One result means the other message is a separate send; compare them by sender, date and content instead." },
+      { "@type": "HowToStep", "name": "Delete the extra copy only", "text": "Tick the checkbox on the extra copy and click Delete, or open it and use More, Delete this message. It goes to Trash, where it can be recovered for up to 30 days." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Gmail have a built-in duplicate email remover?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Gmail Help documents search operators and deletion, but no duplicate detection or removal feature. You find copies with searches such as rfc822msgid: and delete them yourself." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will deleting one duplicate delete the other copy too?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It can if you delete the whole conversation. With conversation view on, use More, Delete this message on the single copy, or turn conversation view off first so each copy is its own row. Check Trash afterwards." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I get the same notification email twice?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually the sender sent it twice, so each copy has its own Message ID and rfc822msgid: returns one result for each. That is a sender or subscription issue rather than a Gmail copy, and you clean it up like any repeated email." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I get a deleted duplicate back?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, for up to 30 days. Deleted Gmail messages move to Trash and can be moved back; after 30 days Google deletes them permanently." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Find and Delete Duplicate Emails in Gmail</h1>
+    <p class="blog-meta">Updated November 2026 · 6 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> Gmail has no built-in duplicate finder, so you confirm copies yourself. On a computer, open the suspected duplicate, choose More, Show original, copy its Message ID and search <code>rfc822msgid:</code> followed by that ID. If two or more messages come back, they are copies of the same email: delete only the extra one, which goes to Trash for 30 days.
+      </div>
+
+      <p>"Duplicate" covers several different problems in Gmail. Some are true copies of one message, for example after mail was imported twice. Others are the same alert sent twice by a sender, or a single conversation that only looks doubled. The fix differs for each, so identify the cause before you select anything.</p>
+
+      <h2>What kind of duplicate are you looking at?</h2>
+
+      <table>
+        <thead>
+          <tr><th>What you see</th><th>Likely cause</th><th>How to check</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Two identical messages, same time and sender, often older mail</td><td>True copy, for example mail imported or fetched from another account more than once</td><td>Show original, then <code>rfc822msgid:</code> search returns 2+ results</td><td>Delete the extra copy only</td></tr>
+          <tr><td>Same subject from the same sender, minutes or days apart</td><td>The sender sent it again (alerts, receipts, newsletters)</td><td><code>rfc822msgid:</code> returns 1 result per message</td><td>Not a Gmail copy; delete the older ones or the whole sender</td></tr>
+          <tr><td>A conversation shows a count like (2) or (3)</td><td>Conversation view grouping replies or forwards</td><td>Open it and read each message; turn conversation view off to see rows separately</td><td>Usually nothing to delete</td></tr>
+          <tr><td>Thousands of messages doubled after a migration</td><td>Import or account fetch ran twice</td><td>Spot-check a few with <code>rfc822msgid:</code></td><td>No native bulk dedupe; see the bulk section below</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How do I check whether two Gmail messages are the same email?</h2>
+
+      <p>Every email carries a Message-ID header set when it was sent. Gmail's search operator <code>rfc822msgid:</code> "finds emails with a specific message-id header" (<a href="https://support.google.com/mail/answer/7190?hl=en">Gmail Help: Refine searches</a>). Two messages that share it are copies of one email; two messages with different IDs are separate sends, even if their text matches.</p>
+
+      <ol class="blog-steps">
+        <li><strong>Turn conversation view off.</strong> On a computer, click Settings, See all settings, scroll to "Conversation View", select Conversation view off and click Save Changes (<a href="https://support.google.com/mail/answer/5900?hl=en">Gmail Help: conversations</a>). Each copy now appears as its own row, which makes the next steps clearer. You can turn it back on afterwards.</li>
+        <li><strong>Copy the Message ID.</strong> Open one suspected duplicate, click More next to Reply and choose Show original. The full header opens in a new window (<a href="https://support.google.com/mail/answer/29436?hl=en">Gmail Help: full headers</a>). Copy the value labelled Message ID.</li>
+        <li><strong>Search for that ID.</strong> Type <code>rfc822msgid:</code> and paste the ID, in the same form as Google's example <code>rfc822msgid:200503292@example.com</code>. Add <code>in:anywhere</code> to include Spam and Trash.</li>
+        <li><strong>Read the result count.</strong> Two or more results: those rows are copies. One result: the other message is a separate send, so compare sender, date and body instead.</li>
+        <li><strong>Delete only the extra copy.</strong> Tick its checkbox and click Delete. If conversation view is on, open the message and use More, Delete this message (<a href="https://support.google.com/mail/answer/7401?hl=en">Gmail Help: delete messages</a>). Open Trash and confirm one copy remains in your mailbox.</li>
+      </ol>
+
+      <p>Why the extra care? Gmail search "identifies matching messages first" and then shows conversations, so a selected row can contain more than the message you meant (<a href="https://support.google.com/mail/answer/7190?hl=en">Gmail Help</a>). Deleting a whole conversation to remove one copy can take the original with it.</p>
+
+      <h2>How do I clean up the same email sent again and again?</h2>
+
+      <p>If <code>rfc822msgid:</code> shows each message is its own send, you are dealing with repeated mail rather than Gmail copies. Search by sender and exact subject, for example <code>from:alerts@example.com subject:"Your weekly summary"</code>, add <code>older_than:30d</code> if you want to keep recent ones, then select and delete. For more than one page of results, use the select-all-conversations link in the notification, as explained in <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail</a>. More date and age recipes are in <a href="../blog/gmail-search-operators-to-find-old-emails.html">Gmail search operators to find old emails</a>.</p>
+
+      <p>If you do not need that sender's mail at all, removing everything from them is simpler than hunting copies. The steps are in <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <p>Where Inbox Cleaner fits: it runs in an open Gmail tab in desktop Chrome, groups mail by sender with conversation counts, and moves the selected senders' mail to Trash. It does not detect duplicates and cannot keep one copy while deleting another. It helps only when the "duplicates" are really a flood of repeated mail from senders you want gone entirely. Counts are conversations, not storage size.</p>
+
+      <h2>What if thousands of emails were duplicated after an import?</h2>
+
+      <p>Gmail offers no bulk duplicate removal, and checking Message IDs one by one does not scale. Google's import help does not describe duplicate handling either (<a href="https://support.google.com/mail/answer/21289?hl=en">Gmail Help: add another email account</a>). Realistic options:</p>
+
+      <ul>
+        <li><strong>Leave them.</strong> Text-only copies rarely matter much for storage. Spot-check a few large ones with <code>has:attachment larger:10M</code> and the Message-ID check.</li>
+        <li><strong>Narrow by date.</strong> If you know when the second import happened, compare a small date range and confirm a sample with <code>rfc822msgid:</code> before deleting anything.</li>
+        <li><strong>Use a third-party deduplication tool.</strong> These need access to your mailbox. Check what permissions they request and whether they delete or only label. We have not reviewed any of them.</li>
+      </ul>
+
+      <p>Before a large cleanup, decide whether some mail should be archived rather than deleted; <a href="../blog/gmail-archive-vs-delete.html">Gmail archive vs delete</a> explains the difference. Deleted mail stays in Trash for up to 30 days before Google removes it permanently (<a href="https://support.google.com/mail/answer/7401?hl=en">Gmail Help</a>). See <a href="../blog/how-to-permanently-delete-gmail-emails.html">how to permanently delete Gmail emails</a> if you want to empty Trash sooner.</p>
+
+      <p class="blog-meta">Source review: Gmail Help pages on search operators, deleting messages, conversation view, full headers and adding another account were checked on 28 November 2026. This guide was not tested in a live mailbox and contains no screenshots.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does Gmail have a built-in duplicate email remover?</p>
+          <p class="faq-a">No. Gmail Help documents search operators and deletion, but no duplicate detection or removal feature. You find copies with searches such as <code>rfc822msgid:</code> and delete them yourself.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Will deleting one duplicate delete the other copy too?</p>
+          <p class="faq-a">It can if you delete the whole conversation. With conversation view on, use More, Delete this message on the single copy, or turn conversation view off first so each copy is its own row. Check Trash afterwards.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Why do I get the same notification email twice?</p>
+          <p class="faq-a">Usually the sender sent it twice, so each copy has its own Message ID and <code>rfc822msgid:</code> returns one result for each. That is a sender or subscription issue rather than a Gmail copy, and you clean it up like any repeated email.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I get a deleted duplicate back?</p>
+          <p class="faq-a">Yes, for up to 30 days. Deleted Gmail messages move to Trash and can be moved back; after 30 days Google deletes them permanently.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-delete-attachment-keep-email.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can You Delete an Attachment in Gmail but Keep the Email? | Inbox Cleaner</title>
+  <meta name="description" content="Gmail can't remove an attachment from a received email. Save the file, or forward a copy to yourself without it, then delete the original.">
+  <meta property="og:title" content="Can You Delete an Attachment in Gmail but Keep the Email?">
+  <meta property="og:description" content="Gmail can't remove an attachment from a received email. Save the file, or forward a copy to yourself without it, then delete the original.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-delete-attachment-keep-email.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Can You Delete an Attachment in Gmail but Keep the Email?",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Can You Delete an Attachment in Gmail but Keep the Email?",
+    "step": [
+      { "@type": "HowToStep", "name": "Save the file if you might need it", "text": "In Gmail on a computer, open the email, hover over the attachment and click Download, or click Add to Drive. Check that the saved copy opens." },
+      { "@type": "HowToStep", "name": "Forward the email", "text": "Click Forward. Gmail includes the original attachments when you forward a message." },
+      { "@type": "HowToStep", "name": "Remove the attachment from the forward", "text": "On the right of each attachment in the forward, click Remove attachment." },
+      { "@type": "HowToStep", "name": "Send it to yourself", "text": "Enter your own address, add a short note such as the original received date, and send." },
+      { "@type": "HowToStep", "name": "Check the copy", "text": "Open the copy in your inbox and confirm the text you wanted to keep is there and the attachment is gone." },
+      { "@type": "HowToStep", "name": "Delete the original", "text": "Open the original, click More next to Reply, then Delete this message. It goes to Trash and still counts toward storage until it is permanently deleted." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Remove attachment in Gmail delete the file from the original email?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google documents Remove attachment for replies and forwards. It takes the file out of the new email you are writing; the original message keeps its attachment." }
+      },
+      {
+        "@type": "Question",
+        "name": "If I delete the email, is a file I added to Drive deleted too?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Add to Drive creates a separate copy in Google Drive. Deleting the email does not remove that Drive copy. Keep in mind that the Drive copy uses storage too, because Gmail, Drive and Photos share the same quota." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will deleting the original free storage right away?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google counts Trash toward Gmail storage, so the original keeps using space until it is permanently deleted after 30 days or when you empty Trash. Google says large deletions can take 48 to 72 hours to show in your storage total." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I do this in the Gmail app on my phone?",
+        "acceptedAnswer": { "@type": "Answer", "text": "This guide follows Google's instructions for Gmail on a computer. The phone apps were not reviewed here, so check the forward screen there before relying on the same steps." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Storage</span>
+    <h1 class="blog-h1">Can You Delete an Attachment in Gmail but Keep the Email?</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> No. Gmail has no documented way to delete an attachment from an email you received while keeping that email. The Remove attachment option Google describes only works in a reply or forward you are writing. To keep only the file, download it or add it to Drive, then delete the email. To keep only the text, forward the email to yourself with the attachment removed, then delete the original.
+      </div>
+
+      <p>Gmail deletes whole messages. The attachment is part of the message, so it stays as long as the message does. You can't edit it out. What you can do is decide which part you actually need, keep that part somewhere else, and delete the original.</p>
+
+      <h2>What does Gmail's Remove attachment button actually do?</h2>
+      <p>Google's <a href="https://support.google.com/mail/answer/30719?hl=en">attachments help for Gmail on a computer</a> says: "To remove original attachments when you reply to or forward a message, on the right of the attachment, click Remove attachment." It applies only to the new email you are writing. The received email keeps its file. The same page notes that forwarding includes attachments and replying doesn't include them automatically.</p>
+      <p>The Gmail API shows the same limit. Its <a href="https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify">messages.modify method</a> "modifies the labels and the Classification Label values" of a message, and the <a href="https://developers.google.com/gmail/api/reference/rest/v1/users.messages">messages reference</a> lists no method for editing a message's content. New messages can be added with insert or import. In other words, Google publishes no way to edit the content of a message that is already in your mailbox.</p>
+
+      <h2>Which option fits what you want to keep?</h2>
+      <p>Choose based on the part you need. Each row ends with the original being deleted or kept, because no option changes it.</p>
+      <div class="blog-table-scroll" role="region" aria-label="Options for an email with an attachment" tabindex="0">
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col">You want to keep</th><th scope="col">Do this</th><th scope="col">What you give up</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The file only</td><td>Download it or click Add to Drive, check the copy opens, then delete the email.</td><td>The email text. A Drive copy still uses your shared Google storage.</td></tr>
+            <tr><td>The text only</td><td>Forward the email to yourself, click Remove attachment, send, then delete the original.</td><td>The original message. The copy is a new email from you, dated today, in a new conversation.</td></tr>
+            <tr><td>Both, as they are</td><td>Keep the email.</td><td>Nothing. The storage use stays.</td></tr>
+            <tr><td>The rest of a conversation</td><td>Open the message that has the file and use Delete this message only on that one.</td><td>The whole of that one message, text included. Other messages in the thread stay.</td></tr>
+            <tr><td>Neither</td><td>Delete the email.</td><td>Everything. It can be restored from Trash for 30 days.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The text-only row is a workaround, not a Gmail feature. Gmail usually adds the original details as text at the top of a forward, but the message itself is sent by you and dated today. If those originals matter for records or disputes, keep the email instead.</p>
+
+      <h2>How do I keep an email's text without the attachment?</h2>
+      <ol class="blog-steps">
+        <li>In Gmail on a computer, open the email. If you might need the file later, hover over the attachment and click Download, or click Add to Drive. Check that the saved copy opens.</li>
+        <li>Click Forward. Gmail includes the original attachments when you forward.</li>
+        <li>On the right of each attachment in the forward, click Remove attachment.</li>
+        <li>Enter your own address. Add a short note, such as the date you received the original, and send.</li>
+        <li>Open the copy in your inbox and confirm the text is there and the attachment is gone.</li>
+        <li>Open the original, click More next to Reply, then Delete this message. It goes to Trash.</li>
+      </ol>
+      <p>Google documents the per-message delete in its <a href="https://support.google.com/mail/answer/7401?hl=en">Gmail deletion guide</a>; it needs conversation view turned on. Messages in Trash can be restored for up to 30 days, then Gmail deletes them permanently.</p>
+
+      <h2>Is it worth doing for this email?</h2>
+      <p>Check the size first. Search <code>larger:10M</code> or <code>has:attachment larger:5M</code> to find messages that are big enough to matter; the search syntax is in Google's <a href="https://support.google.com/mail/answer/7190?hl=en">search operator reference</a>. A small PDF on an important email is rarely worth the workaround. See <a href="../blog/how-to-find-biggest-emails-gmail.html">how to find the biggest emails in Gmail</a> to locate the large ones, and <a href="../blog/gmail-delete-emails-by-size.html">how to delete Gmail emails by size</a> when you are ready to clear them.</p>
+      <p>The original still counts against your storage while it is in Trash. Google's <a href="https://support.google.com/googleone/answer/9312312?hl=en">storage help</a> counts "Gmail messages and attachments, which includes your Spam and Trash folders," and says large deletions can take 48 to 72 hours to show. To free the space sooner, follow <a href="../blog/how-to-permanently-delete-gmail-emails.html">how to permanently delete Gmail emails</a>, which ends ordinary recovery.</p>
+
+      <h2>What should I check before using an attachment-removal add-on?</h2>
+      <p>Some third-party add-ons and desktop mail programs offer to strip attachments from Gmail messages. Because Google documents no way to edit a stored message, expect such a tool to create a new copy without the file and remove the original. Before giving one access to your account, check:</p>
+      <ul>
+        <li>Whether the copy keeps the original sender, date, labels and conversation, or shows up as new mail.</li>
+        <li>Where the original goes. If it goes to Trash, the storage isn't freed until Trash is emptied.</li>
+        <li>What account access it asks for, and whether it can read your message content.</li>
+        <li>That the change really happened in Gmail. Open Gmail in a browser afterwards, because some desktop programs only change their local copy.</li>
+      </ul>
+      <p>These checks come from how Google's API works, not from testing any particular product.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Can Inbox Cleaner remove attachments?</h2>
+      <p>No. Inbox Cleaner works on whole senders, not single attachments. It runs in an open Gmail tab in desktop Chrome, groups your mail by sender and moves the senders you select to Trash. It can't keep an email and drop its file, and its email counts don't measure storage. It fits when the space is taken by many emails from a few senders, such as newsletters or notifications. See <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a> for the manual method, and <a href="../blog/how-to-free-up-gmail-storage.html">how to free up Gmail storage</a> for the broader picture.</p>
+
+      <p>Source review: 25 November 2026. The Remove attachment wording, forwarding behaviour, Download and Add to Drive, Delete this message, the 30-day Trash period, storage counting and the Gmail API's messages methods were checked against the linked Google pages for Gmail on a computer. The decision table and add-on checklist are reasoning from those pages. No live mailbox test was run and no screenshots are claimed. <a href="/blog/">All guides</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does Remove attachment in Gmail delete the file from the original email?</p>
+          <p class="faq-a">No. Google documents Remove attachment for replies and forwards. It takes the file out of the new email you are writing; the original message keeps its attachment.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">If I delete the email, is a file I added to Drive deleted too?</p>
+          <p class="faq-a">Add to Drive creates a separate copy in Google Drive. Deleting the email does not remove that Drive copy. Keep in mind that the Drive copy uses storage too, because Gmail, Drive and Photos share the same quota.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Will deleting the original free storage right away?</p>
+          <p class="faq-a">No. Google counts Trash toward Gmail storage, so the original keeps using space until it is permanently deleted after 30 days or when you empty Trash. Google says large deletions can take 48 to 72 hours to show in your storage total.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I do this in the Gmail app on my phone?</p>
+          <p class="faq-a">This guide follows Google's instructions for Gmail on a computer. The phone apps were not reviewed here, so check the forward screen there before relying on the same steps.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "slug": "clean-up-google-workspace-inbox",
+  "state": "draft",
+  "intent_owner": "clean-up-google-workspace-inbox",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to clean up a google workspace business inbox",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-28",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'Up to 30 days after deletion:' you can recover the message from Trash; 'After 30 days: The message is permanently deleted.' Supports the days 0-30 timeline row and the Trash table row.",
+      "review_notes": "Fetched 2026-11-28 via web-fetch subagent; no redirect; article body read in full (truncation marker fell after the body). The page says nothing about work/school accounts; Workspace-specific claims come from the admin restore page instead."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email",
+      "supports": "'When the 30-day period after deleting ends, admins have an additional 25 days to restore messages.' 'This 25-day period starts 30 days after a message was deleted.' Restore data tool in Admin console, requires User management privilege. Cannot restore: data deleted more than 25 days ago, spam, drafts, labels, 'Data from the user's trash.' After the period, messages 'can't be restored by an admin or by Google.' Vault: 'you might be able to retrieve deleted messages beyond the additional 25-day period' but 'You can't directly restore the data to the user's Gmail account.' Restore can't be stopped once started and can take several days (paraphrase).",
+      "review_notes": "Fetched 2026-11-28 via web-fetch subagent, HTTP 200, full page read, 'Last updated 2026-11-10 UTC'. Supports the days 30-55 and after-55 timeline, the admin-window table row and FAQ 2. 'Day 55' is our arithmetic (30 + 25), not Google's wording. The old URL support.google.com/a/answer/6052340 now redirects to a Drive recovery page and was not used."
+    },
+    {
+      "url": "https://support.google.com/vault/answer/2990828?hl=en",
+      "supports": "'The data is kept even if users delete messages and files or empty their trash.' 'Holds take precedence over retention rules.' 'You can schedule Vault to delete data after a duration of time'; when the period expires the data is removed from user accounts and purged. Warning: 'An improperly set up retention rule might allow Google services to immediately and irreversibly purge data.'",
+      "review_notes": "Fetched 2026-11-28; 301 to knowledge.workspace.google.com/vault/retention/how-retention-works ('Last updated 2026-11-10 UTC'); read in full. Supports the two Vault table rows and FAQ 1. The article makes no claim about which editions include Vault."
+    },
+    {
+      "url": "https://support.google.com/chrome/a/answer/7532015?hl=en",
+      "supports": "'Applies to Windows users who sign in to a managed account on Chrome browser.' ExtensionSettings installation modes include 'blocked—Users can't install apps or extensions from the Chrome Web Store.'",
+      "review_notes": "Fetched 2026-11-28; no redirect; main steps read. This is the Windows-specific page; the Mac/Linux equivalents were not fetched. The article states only that admins can block Chrome Web Store installs for managed accounts, without naming the platform or policy mechanism. Reviewer may want to confirm the generic Admin console (cloud policy) page for Mac users."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Filter creation steps via Show search options > Create filter > choose action. Cited for the filter step.",
+      "review_notes": "Fetched 2026-11-28; steps read in full. The page did NOT confirm whether filter actions can be applied to existing matching conversations, so the article only describes filters acting on future messages."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Operators from:, older_than: (d/m/y), larger:, has:attachment, category: (if you use inbox categories), - exclusion. Verbatim caveat: 'When you use negative search operators, conversations with excluded criteria may still appear' because 'Gmail identifies matching messages first.' 'After you search, you can use the results to set up a filter for these messages.'",
+      "review_notes": "Fetched 2026-11-28; no redirect; operator table read in full. Supports the search table and step 6. The search recipes were not run in a live mailbox; the 'what to check' column is editorial guidance, not a measured result."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-28",
+    "query": "how to clean up a google workspace business inbox",
+    "results_reviewed": [
+      "Google Workspace Marketplace listing for a 'Clean Inbox' filter add-on (several localized duplicates)",
+      "VCU 'Clean up your Google Mail' university IT page (redirected to a different host; not read in full, search snippet only)",
+      "Toast.net KB 'Clean up a Large G Suite Mailbox' (2021): search in:inbox before:, label, archive",
+      "MultCloud 'How to Delete Google Workspace Emails' tutorial (snippet only)",
+      "Binghamton and NC State university IT cleanup pages (snippets only)",
+      "GAT Labs admin cleanup blog post (snippet only)"
+    ],
+    "observation": "The results are generic Gmail cleanup tips, university IT pages and add-on listings. The pages read in full don't mention that Vault retention keeps or purges mail regardless of user deletion, the back-to-back 30-day Trash + 25-day admin restore windows with their exclusions, or that admins can block cleanup extensions. No official Google page surfaced for this exact query.",
+    "limitation": "One standard US web search; most third-party results were judged from snippets only."
+  },
+  "information_gain": "A Workspace-specific decision table that maps five work-account situations (Vault retention/hold, Vault expiry purge, user Trash, post-Trash admin window, admin extension policy) to what Google documents and what each means for cleanup, plus a day-0/30/55 recovery timeline combining the Gmail Trash and admin Restore data windows with Google's documented exclusions (spam, drafts, labels, data still in Trash). It adds business-inbox search recipes with a 'what to check before acting' column, including Google's negative-operator caveat.",
+  "overlap_check": "The hub delete-all-emails-from-one-sender-gmail covers sender-specific deletion; this draft links to it for that job and does not repeat its address and paging details. gmail-archive-vs-delete is linked for the archive/delete comparison. The pending draft gmail-storage-admin-console-workspace is admin-side storage and pending delete-emails-shared-mailbox-workspace is shared mailboxes; this draft says both are separate jobs and covers neither. Pending small-business-gmail-inbox-organization (ongoing organization) is distinct from this one-off cleanup with retention caveats, but a reviewer should confirm the two don't collide when that topic is drafted.",
+  "limitations": [
+    "Documentation and source review only. No live Workspace mailbox, Admin console or Vault test, and no screenshots.",
+    "The search recipes and their 'what to check' notes were not run against a real mailbox; expected matches are inferred from Google's operator documentation.",
+    "The Chrome extension policy source is the Windows-specific admin page; Mac/Linux and Admin console cloud-policy pages were not fetched.",
+    "The Gmail filter page did not confirm applying filters to existing mail, so the article claims filter behavior only for new mail.",
+    "Edition coverage is not checked; Vault availability and Admin console menus vary by Workspace edition.",
+    "Extension claims are limited to long-standing behavior (desktop Chrome, open Gmail tab, grouping by sender, Trash, counts are not bytes, no date/starred/size exceptions in the sender-wide action). The Chrome Web Store build is 3.2.1 while the repository manifest is 3.4.0 (unreleased); the article deliberately avoids 3.4.0-only features such as starred/important exclusions and before: dates.",
+    "The SERP review used one standard search; most competitor pages were assessed from snippets."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/how-to-permanently-delete-gmail-emails.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "73f59d1dcc8a5c79d0a9ac72cd050676f67b7c2f6630d549815d14264ffe62c4",
+  "review_needed": "An independent reviewer should re-open the six sources, confirm the 25-day admin window wording and exclusions, decide whether the Windows-only Chrome policy page is enough or substitute the cross-platform Admin console page, check the extension paragraph against the published 3.2.1 build, confirm no overlap with the three other pending Workspace/small-business topics, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

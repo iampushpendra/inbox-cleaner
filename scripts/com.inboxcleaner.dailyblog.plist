@@ -7,7 +7,7 @@
 	<key>ProgramArguments</key>
 	<array>
 		<string>/bin/bash</string>
-		<string>/Users/pushpendrasingh/projects/inbox-cleaner/scripts/daily_publish.sh</string>
+		<string>/Users/pushpendrasingh/.local/share/inbox-cleaner-publisher/scripts/daily_publish.sh</string>
 	</array>
 	<key>StartCalendarInterval</key>
 	<array>
@@ -17,11 +17,23 @@
 			<key>Minute</key>
 			<integer>0</integer>
 		</dict>
+		<dict>
+			<key>Hour</key>
+			<integer>14</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+		<dict>
+			<key>Hour</key>
+			<integer>20</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
 	</array>
 	<key>StandardOutPath</key>
-	<string>/Users/pushpendrasingh/projects/inbox-cleaner/scripts/daily_publish.launchd.log</string>
+	<string>/Users/pushpendrasingh/.local/share/inbox-cleaner-growth/publish.log</string>
 	<key>StandardErrorPath</key>
-	<string>/Users/pushpendrasingh/projects/inbox-cleaner/scripts/daily_publish.launchd.log</string>
+	<string>/Users/pushpendrasingh/.local/share/inbox-cleaner-growth/publish.log</string>
 	<key>RunAtLoad</key>
 	<false/>
 	<key>EnvironmentVariables</key>

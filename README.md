@@ -82,18 +82,22 @@ Group by sender → ranked list (chrome.storage.local, per account)
 
 ## Blog publishing
 
-The local LaunchAgent runs editorial jobs at **9 AM, 1 PM, 5 PM, and 9 PM IST**. A run publishes a reviewed ready topic, or prepares an unreviewed draft outside the deployed site; four runs do not guarantee four publications. It runs on this Mac while the user is logged in; sleeping or offline time can delay runs. Vercel deploys pushes to `main`.
+The local LaunchAgent runs `scripts/daily_publish.sh` at **9 AM, 2 PM and 8 PM IST**. The day's target is **5 new posts and 1 reworked page**; later runs only finish what an earlier one could not (usage limit, network, sleep). It is a target, not a guarantee: a draft that fails review is deferred, never forced through. Vercel deploys pushes to `main`.
 
-- Queue: `scripts/blog-topics.json`; selection prefers the next pending topic with valid reviewed readiness. Otherwise it drafts an unprepared topic; existing drafts wait for a separate substantive readiness review.
+- **Writer:** Claude Code (`claude -p`, Sonnet, signed-in account). One session drafts, a separate session reviews. They get file and web tools only; `scripts/daily_publish.py` alone approves, runs the gates, commits and pushes.
+- **Feedback loop:** `scripts/growth_loop.py` pulls 28 days of Search Console data each run. New topics are ranked by matching query demand and by which kinds of published posts earned impressions. Pages with impressions but few clicks are reworked, at most once per 28 days each, and before/after figures feed later rewrites. New topics are added weekly from queries no topic covers.
+- **Look inside:** `python3 scripts/growth_loop.py rank` shows what is next and why; `report` shows the trend and the effect of past changes.
+- **Dedicated clone:** runs happen in `~/.local/share/inbox-cleaner-publisher`, so edits in a working checkout cannot block publishing. It is hard-reset to `origin/main` on every run: never edit there.
+- **Private state:** search data, the change ledger and `publish.log` live in `~/.local/share/inbox-cleaner-growth`, outside this public repo.
+- Queue: `scripts/blog-topics.json`; existing drafts still go through a full review before publication.
 - Discovery: `node scripts/build_site.mjs` regenerates the sitemap from actual article files, the complete blog index, homepage guide links, and five related links per article. Vercel runs it on every deployment; `publish_blog.py` runs it on every publish. No hand-maintained article list and no runtime server are needed.
 - Conversion: install CTAs point directly to the verified Chrome Web Store listing in `scripts/site-config.json`; the browser app remains a secondary option.
-- The publisher requires a clean tracked working tree so it cannot stage unrelated user edits while updating generated links.
 - Sitemap dates come from article metadata; repeated builds do not pretend content was updated. A sitemap aids discovery but cannot guarantee Google crawling or indexing.
-- Logs: `scripts/daily_publish.log`; failures trigger a macOS notification.
+- Failures trigger a macOS notification.
 - Git uses HTTPS with the signed-in GitHub CLI credential helper. Claude CLI must also remain signed in.
 - Network stalls are bounded, and success requires the selected post to exist on `origin/main`.
 - The analytics-led backlog includes 64 new briefs. Deferred overlaps are skipped; queue counts change as articles publish. `scripts/content-records.json` stores evidence, reviewer identity, scope, limitations and the exact reviewed authored-post fingerprint.
-- [Editorial strategy and ChatGPT discovery plan](internal/superpowers/plans/2026-10-17-blog-editorial-strategy.md) explains evidence, ordering, intent owners and the review loop. `scripts/blog-refreshes.json` separately tracks 12 existing-guide refreshes; the new-post job does not execute them.
+- [Editorial strategy and ChatGPT discovery plan](internal/superpowers/plans/2026-10-17-blog-editorial-strategy.md) explains evidence, ordering, intent owners and the review loop. `scripts/blog-refreshes.json` is the historical October refresh list; `growth_loop.py` now picks refreshes.
 - Every future draft must read its complete topic brief and verify current sources and a distinct contribution. Readiness is a separate review; drafting cannot grant itself publication approval. The deployment build also rejects unreviewed new articles.
 - [Growth scorecard](reports/organic-growth-scorecard.md) is reproducible with `python3 scripts/growth_scorecard.py`. Website clicks, store installs and activation remain separate; missing inputs remain unknown.
 - [Delivery ledger](internal/superpowers/plans/2026-10-17-seo-delivery-progress.md) records implementation, checks and unresolved external evidence.

@@ -1,0 +1,84 @@
+{
+  "slug": "gmail-storage-admin-console-workspace",
+  "state": "draft",
+  "intent_owner": "gmail-storage-admin-console-workspace",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "how to manage gmail storage from the google workspace admin console",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/a/answer/12002975?hl=en",
+      "supports": "Set storage limits for your users. 'Requires having the Storage administrator privilege.' 'In the Storage settings section, click Manage.' Limits apply to an OU or configuration group; 'Group settings override organizational units.' User over limit: 'Users' ability to send and receive email in Gmail is impacted' (Education exempt); users can still sign in. 'For Gmail and Google Photos, it can take up to 24 hours for the storage limit to apply.' Business Starter: limits greater than 30 GB won't take effect until the organization is on pooled storage.",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent; 301-redirects to knowledge.workspace.google.com/admin/storage/set-storage-limits-for-your-users ('Last updated 2026-11-10 UTC'). The page was truncated for the subagent, so quotes are summary-derived, not a verbatim full read. Supports the 6 HowTo steps, the user-over-limit table row and the 30 GB Business Starter caveat. The 'read any warning about users already above the limit' step comes from a search-result summary of this page, not from the subagent quote; reviewer should confirm."
+    },
+    {
+      "url": "https://support.google.com/a/answer/12002268?hl=en",
+      "supports": "Review storage use across your organization. Storage administrator privilege required; 'Google Workspace storage is shared between Google Drive, Gmail, and Google Photos'; 'To see how much storage Google Drive, Google Photos, and Gmail each use, point to the services'; 'Users using the most storage' section and ranked 'View all users'; 'For privacy, an admin can never see a user's files through the Admin console.'",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent (redirect to knowledge.workspace.google.com; 'Last updated 2026-11-10 UTC'); summary-derived quotes. Click path conflict: the subagent summary said Menu > Apps > Storage while the search snippet of the same page set said Menu > Storage. The article uses 'Menu > Storage'; reviewer must confirm the current path."
+    },
+    {
+      "url": "https://support.google.com/a/answer/9214707?hl=en",
+      "supports": "Storage FAQ for admins. Gmail counts 'Messages and attachments, including items in your Spam and Trash folders.' Organization over limit: restrictions begin 'once the organization exceeds its limit by 25% or for 14 days, whichever comes first'; 'Users can't add new files or images to Google Drive'; 'Email is not blocked when the organization is over its limit.'",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent ('Last updated 2026-11-10 UTC'); summary-derived quotes. Supports the organization-over-limit table row and the Spam/Trash FAQ. The article keeps the org-level and user-level outcomes in separate rows because the pages describe different situations."
+    },
+    {
+      "url": "https://support.google.com/a/answer/12284220?hl=en",
+      "supports": "Buy more storage: 'Only super admins can buy storage for their organization.' 'You can't buy storage for an individual account.'",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent ('Last updated 2026-11-10 UTC'); summary-derived quotes. The 'use an OU or group with a higher limit instead' advice is the subagent's paraphrase and is consistent with 12002975's group-override model."
+    },
+    {
+      "url": "https://support.google.com/vault/answer/2990828?hl=en",
+      "supports": "Custom Gmail rules 'Set by organizational unit, date ranges, and specific search terms'; 'You can schedule Vault to delete data after a duration of time'; purged messages 'remain available to Vault administrators for approximately 30 more days'; 'After 30 days, you can no longer retrieve these messages'; warning 'An improperly set up retention rule might allow Google services to immediately and irreversibly purge data. Use caution when you create or change retention rules.'",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent; read verbatim in full (redirect to knowledge.workspace.google.com/vault/retention/how-retention-works, 'Last updated 2026-11-10 UTC'). Edition requirements for Vault are not stated on this page, and the article makes no edition claim about Vault."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted Gmail messages stay in Trash for up to 30 days, then are permanently deleted.",
+      "review_notes": "Not re-fetched in this run; relies on the 2026-11-25 fetch recorded in internal/blog-drafts/delete-emails-from-specific-date-range-gmail.evidence.json. Reviewer should re-open it."
+    }
+  ],
+  "failed_sources": [
+    { "url": "https://support.google.com/a/answer/7586474?hl=en", "note": "Intended security investigation tool / 'Take action on Gmail messages' page; 301 to the generic Admin Help landing on 2026-11-26. Not used. The article therefore makes no claim about admin deletion through the investigation tool." }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "how to manage gmail storage from the google workspace admin console",
+    "results_reviewed": [
+      "Google Workspace Admin Help: Set storage limits for your users (12002975)",
+      "Google Workspace Admin Help: Review storage use across your organization (12002268)",
+      "Google Workspace Admin Help: storage FAQ for admins (9214707)",
+      "Google Workspace Updates blog: updated storage management in the Admin console (April 2022)",
+      "Related Admin Help: buy storage (12284220), pooled storage (13580242), shared-drive limits (14853986)"
+    ],
+    "observation": "Results are Google's own help pages and a 2022 product update post, each covering one piece (view, limit, buy, FAQ). None puts the Gmail-specific consequences side by side. The user-level limit (Gmail send/receive impacted) and the org-level overage (email not blocked) live on different pages and are easy to conflate; the search tool's own summary flagged them as conflicting.",
+    "limitation": "One standard US web search plus a domain-restricted search; no third-party admin blogs were reviewed."
+  },
+  "information_gain": "A single admin-facing page that (1) separates the two Gmail outcomes Google documents on different pages (per-user limit exceeded impacts send/receive, org pool exceeded does not block email) in one table, (2) gives a decision table mapping what the Storage page shows to the right admin action (user cleanup, group with higher limit, super-admin purchase, Vault retention), and (3) states plainly what the console cannot do (see or delete individual messages), with Google's verbatim Vault irreversibility warning, and routes users to existing size-based cleanup guides.",
+  "overlap_check": "Hub gmail-mailbox-full-cant-receive-emails is consumer/action-oriented and mentions Workspace only as 'contact your administrator'. how-to-free-up-gmail-storage and gmail-storage-upgrade-vs-cleanup are user-side. Pending clean-up-google-workspace-inbox (user-side inbox cleanup) and delete-emails-shared-mailbox-workspace (shared mailboxes) are distinct; this draft covers user cleanup in one routing paragraph only. Reviewer should confirm it does not pre-empt clean-up-google-workspace-inbox.",
+  "limitations": [
+    "Documentation and source review only. No live Admin console test, no Workspace edition tested, and no screenshots.",
+    "Admin Help pages 12002975, 12002268, 9214707 and 12284220 were truncated for the web-fetch subagent; their quotes are summary-derived. Only the Vault page was read verbatim in full.",
+    "The Storage page click path (Menu > Storage vs Menu > Apps > Storage) is unconfirmed between sources.",
+    "Edition coverage is not exhaustive; Essentials editions don't include Gmail, and Education behaviour differs. The article tells readers menus vary by edition.",
+    "The security investigation tool's admin delete option was not verified and is deliberately not mentioned.",
+    "Gmail Help 7401 was not re-fetched in this run.",
+    "The extension paragraph is limited to long-standing behaviour (open Gmail tab in desktop Chrome, grouping by sender, Trash, counts are not bytes, no date/size/starred exceptions). The statement that it works only where the organization allows Chrome extensions is a general caution, not a sourced or tested claim about Workspace policy."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/gmail-storage-upgrade-vs-cleanup.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "6890fb9e799aa6c8e19b00ad33e8db0a9b644cf7d7882bb8e7741429d9af0e8f",
+  "review_needed": "An independent reviewer should re-open the four Admin Help pages verbatim (they were summary-derived here), confirm the Storage page click path and the 'warning before saving' step, re-fetch Gmail Help 7401, confirm no overlap with pending clean-up-google-workspace-inbox, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "gmail-select-all-conversations-desktop-site-mobile",
+  "state": "draft",
+  "intent_owner": "gmail-select-all-conversations-desktop-site-mobile",
+  "hub_slug": "how-to-select-all-emails-gmail",
+  "target_query": "can i use gmail desktop site on my phone to select all conversations",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-22",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer: 'To select all messages on the current page, at the top left, above your messages, check the Select box'; notification example 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.' and 'click the link in the notification'; Trash recovery up to 30 days, then permanent deletion.",
+      "review_notes": "Fetched 2026-11-22 through a web-fetch subagent; quotes above returned verbatim. The page body is computer-only ('On your computer, go to Gmail') and says nothing about phones, mobile browsers or desktop mode. That silence is the basis for the article saying the all-conversations link is documented only for computers."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android app: 'At the top left, tap the box next to \"Select all.\"'; 'By default, Gmail selects up to 50 messages to delete'; scroll to the top and tap again for 50 more.",
+      "review_notes": "Fetched 2026-11-22. Confirmed the wording and the 50-message default. No mention of selecting all matching conversations or of using a browser."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "iPhone and iPad app: same Select all wording and up-to-50 default as Android.",
+      "review_notes": "Fetched 2026-11-22. Identical to the Android variant on these points."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/15049?hl=en",
+      "supports": "'If your browser is supported, Gmail automatically opens to the most recent version'; its only phone advice is 'Use the Gmail app for Android, iPhone, or iPad.'",
+      "review_notes": "Fetched 2026-11-22. Silent on mobile browsers, desktop or mobile views and view switching. Used only to show that Google directs phone users to the app, not to claim any phone-browser behaviour."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6557?hl=en",
+      "supports": "Supported browsers (Chrome, Firefox, Safari, Edge; newest and last prior versions); visit steps say 'On your computer, go to gmail.com'.",
+      "review_notes": "Fetched 2026-11-22. Body does not mention phones, tablets or mobile browsers. Cited only in the visible source note; supports the statement that Google's browser help is written for computers."
+    },
+    {
+      "url": "https://support.google.com/chrome/answer/13514529?hl=en",
+      "supports": "Chrome for Android: per-site 'tap More and then Desktop site'; global Settings > Site settings > Desktop site with Default view, Mobile site or Desktop site; default view depends on screen size and RAM (desktop by default on 8 GB+ devices).",
+      "review_notes": "Fetched 2026-11-22. Confirmed per-site and global steps. The page does not say how any particular site, including Gmail, responds to the request; the article states this."
+    },
+    {
+      "url": "https://support.apple.com/guide/iphone/customize-your-safari-settings-iphb3100d149/ios",
+      "supports": "Safari on iPhone offers Request Desktop Website from the page menu.",
+      "review_notes": "Fetched 2026-11-22, but the page is very long and the desktop-website section came back as a model summary, not verbatim text. The article therefore paraphrases ('open the page menu in the address bar and choose Request Desktop Website') without quoting. A reviewer should re-open the page and confirm the current menu wording."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Gmail matches messages but displays conversations; negative operators can return threads containing excluded messages.",
+      "review_notes": "Not re-fetched in this run; caveat is cited consistently across the repository's reviewed records. A reviewer should re-open it."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-22",
+    "query": "gmail desktop site on phone select all conversations; Gmail mobile browser desktop version support.google.com; site:support.google.com/mail mobile browser desktop view",
+    "observation": "Results were third-party how-tos (clean.email, Streak, Mailmeteor, Incogni, Alphr), Google Community threads and 2023 news about the Android Select all button. One third-party guide presents desktop-site mode plus All Mail as a working route to the all-conversations prompt without citing Google. Older Mozilla and Vivaldi forum threads describe Gmail still serving a limited mobile layout, or behaviour depending on user-agent, with desktop mode on. No official Google page about Gmail in a phone browser's desktop mode was found.",
+    "limitation": "Three standard US web searches; characterisation rests on the search tool's summaries of titles and snippets. Third-party pages were not opened. Not a Google-specific ranking capture."
+  },
+  "information_gain": "Separates the four ways of reaching Gmail (app, phone browser default, phone browser with desktop site requested, computer) in one table tied to what Google, Chrome and Apple each document, states plainly that Google documents the all-conversations link only for computers and is silent on desktop mode on phones, and gives a five-step on-phone test with concrete pass/fail signals (Select box at top left above messages; the documented notification wording) plus a clear computer handoff. Top results either assert desktop mode works without sourcing or give app-only answers.",
+  "overlap_check": "how-to-select-all-emails-gmail (hub) says app and desktop controls differ and to use a computer; it does not address phone-browser desktop mode. gmail-select-all-conversations-not-showing covers a missing link on a working desktop layout and is linked for that branch. The unpublished gmail-select-all-greyed-out draft covers disabled controls. This draft owns the desktop-site-on-phone question named in the brief's intent_owner.",
+  "brief_compliance": "The answer_angle asks to test browser desktop mode separately from native apps and state observed limits. No phone or live mailbox test was possible in this run, so no limits are presented as observed; the article states that the outcome is untested and gives readers a test instead. required_review's 'test procedural claims before publication' remains open.",
+  "limitations": [
+    "Documentation and source review only. No phone, browser desktop mode or live Gmail mailbox was tested; the article says so in its opening and source note.",
+    "Whether Gmail serves the full computer interface (and the all-conversations link) to a phone browser in desktop mode is unknown; Google does not document it and forum reports conflict.",
+    "Apple Safari steps are paraphrased from a summarised fetch, not verbatim page text.",
+    "The phone-layout description in step 3 (phone-style list, floating compose button) is a general description, not a documented Google statement.",
+    "The extension paragraph is kept to long-standing behaviour (desktop Chrome, open Gmail tab, sender ranking by count, Trash, no inherited date/category/size/starred filters). Manifest 3.4.0 features whose store release was not verified are not mentioned.",
+    "answer/7190 was not re-fetched in this run."
+  ],
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-select-all-conversations-not-showing.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "review_needed": "Ideally run the five-step test on a real Android phone (Chrome desktop site) and iPhone (Safari Request Desktop Website) and record the actual result. If the result is confirmed, revise the quick answer from 'maybe' to the observed behaviour and record verification_kind accordingly, with saved screenshots as assets. Re-open the Apple and 7190 pages. Then record evidence_checked or publish_ready with real reviewer identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-apps-script-delete-old-emails.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Use Gmail Apps Script to Delete Old Emails | Inbox Cleaner</title>
+  <meta name="description" content="A dry-run-first Google Apps Script that moves old Gmail email to Trash, keeps threads with recent replies or stars, and resumes large backlogs across runs.">
+  <meta property="og:title" content="How to Use Gmail Apps Script to Delete Old Emails | Inbox Cleaner">
+  <meta property="og:description" content="A dry-run-first Google Apps Script that moves old Gmail email to Trash, keeps threads with recent replies or stars, and resumes large backlogs across runs.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-apps-script-delete-old-emails.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Use Gmail Apps Script to Delete Old Emails",
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "author": {
+    "@type": "Organization",
+    "name": "Inbox Cleaner"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Inbox Cleaner",
+    "url": "https://inbox-cleaner.vercel.app"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Use Gmail Apps Script to Delete Old Emails",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Test the search in Gmail",
+      "text": "Paste the QUERY value into Gmail search on a computer and check that the results are mail you are willing to trash. Narrow it with a label, sender or category."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Create a script project",
+      "text": "Go to script.google.com while signed in to the Gmail account you want to clean, create a new project and replace the starter code with the script."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choose thread or message mode",
+      "text": "Leave MODE as 'thread' to trash whole conversations only when every message is old and none is starred, or set 'message' to trash only the old, unstarred messages inside each conversation."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Run a dry run and authorize",
+      "text": "Select deleteOldEmails and click Run. Approve the authorization request; because this is your own unverified project you may see an unverified-app warning. Read the execution log to see what would be trashed."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Turn DRY_RUN off and run again",
+      "text": "When the log looks right, set DRY_RUN = false, save and run. Open Gmail Trash to check what moved."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Add a time-driven trigger for a large backlog or recurring cleanup",
+      "text": "Click Triggers, then Add Trigger, choose deleteOldEmails and a time-driven event source. Each run continues where the previous one stopped."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the script permanently delete my email?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It only calls moveToTrash on threads or messages, so everything it removes goes to Gmail Trash. Google says messages can be recovered from Trash for up to 30 days after deletion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my script stop after a few minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apps Script stops any single execution after 6 minutes, for both personal and Workspace accounts. The script stops itself after about 4.5 minutes, saves its position, and a time-driven trigger lets the next run continue."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did the script skip conversations that match my search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In thread mode it skips any conversation whose latest message is newer than the cutoff or that contains a starred message, because moving the thread would trash those messages too. Use message mode if you want the old messages in those threads removed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put the age rule in a Gmail filter instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as a timer. Gmail filters act on mail as it arrives, and a new message is never older than a year at that moment. A script or a periodic manual search is needed for existing mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stop the script or remove its access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Delete the trigger from the project's Triggers page to stop scheduled runs. To revoke access, go to the Security section of your Google Account, open your third-party connections and remove the script's access."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a href="/blog/">All guides</a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Use Gmail Apps Script to Delete Old Emails</h1>
+    <p class="blog-meta">Updated November 2026 · 7 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To delete old Gmail emails with Apps Script, create a project at script.google.com, paste a script that runs <code>GmailApp.search()</code> with a query such as <code>category:promotions older_than:1y</code>, and have it call <code>moveToTrash()</code> on what it finds. Run it as a dry run first, then let a time-driven trigger continue large backlogs, because one run stops after 6 minutes. The script below moves mail to Trash (recoverable for up to 30 days) and skips conversations with a recent reply or a starred message.
+      </div>
+
+      <p>Most copy-and-paste Gmail cleanup scripts trash every conversation their search returns. That is riskier than it looks. Gmail search matches individual messages but returns whole conversations, and trashing a thread trashes every message in it, including last week&#8217;s reply. The script on this page checks each conversation before it moves anything, logs what it would do before doing it, and picks up where it stopped on the next run.</p>
+
+      <h2>When is Apps Script the right tool?</h2>
+      <p>For a one-off cleanup you can usually skip the script. Search for <code>older_than:1y</code> in Gmail on a computer, select the page, then use the notification link to select every matching conversation, and delete. <a href="../blog/how-to-delete-emails-older-than-a-year-gmail.html">How to delete Gmail emails older than a year</a> walks through that method, and <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail beyond one page</a> covers the selection step. Use a script when you need something native Gmail can&#8217;t do:</p>
+      <table>
+        <thead>
+          <tr><th>You need to</th><th>Native Gmail search</th><th>This script</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Trash old conversations once</td><td>Yes, with select all</td><td>Yes</td></tr>
+          <tr><td>Keep a conversation if anyone replied recently</td><td>No; age criteria match messages, not the whole thread</td><td>Yes, thread mode</td></tr>
+          <tr><td>Keep a conversation that has a starred message</td><td>Not reliably; Google says <code>-is:starred</code> can still return a thread containing starred mail</td><td>Yes, thread mode</td></tr>
+          <tr><td>Trash only the old messages inside a long thread</td><td>No</td><td>Yes, message mode</td></tr>
+          <tr><td>Repeat the cleanup on a schedule</td><td>No; filters only act on incoming mail</td><td>Yes, with a trigger</td></tr>
+        </tbody>
+      </table>
+      <p>The age operator itself comes from Gmail: Google documents <code>older_than:</code> and <code>newer_than:</code> with <code>d</code>, <code>m</code> or <code>y</code> units, and warns that with negative operators &#8220;Gmail can find an entire conversation if it contains at least one unstarred message, even if other emails in that same conversation are starred&#8221; (<a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operators</a>). For more query ideas, see <a href="../blog/gmail-search-operators-to-find-old-emails.html">Gmail search operators for reviewing old emails</a>.</p>
+
+      <h2>What does the script look like?</h2>
+      <pre><code>// Settings: test QUERY in Gmail search before turning DRY_RUN off.
+const QUERY = &#x27;category:promotions older_than:1y&#x27;;
+const DAYS = 365;          // keep in step with the age in QUERY
+const MODE = &#x27;thread&#x27;;     // &#x27;thread&#x27; or &#x27;message&#x27;
+const DRY_RUN = true;      // true = only log what would be trashed
+const PAGE = 100;
+const TIME_BUDGET_MS = 4.5 * 60 * 1000; // stop well before the 6-minute limit
+
+function deleteOldEmails() {
+  const startedAt = Date.now();
+  const cutoff = new Date(startedAt - DAYS * 24 * 60 * 60 * 1000);
+  const store = PropertiesService.getUserProperties();
+  const key = &#x27;offset:&#x27; + MODE + &#x27;:&#x27; + QUERY;
+  let offset = DRY_RUN ? 0 : Number(store.getProperty(key) || 0);
+  let trashed = 0, kept = 0, finished = false;
+
+  while (Date.now() - startedAt &lt; TIME_BUDGET_MS) {
+    const threads = GmailApp.search(QUERY, offset, PAGE);
+    if (threads.length === 0) { finished = true; break; }
+    let stillListed = 0;
+
+    for (const thread of threads) {
+      if (MODE === &#x27;message&#x27;) {
+        // Trash only the old, unstarred messages; keep the rest of the thread.
+        let oldKept = false;
+        for (const msg of thread.getMessages()) {
+          if (msg.isInTrash()) continue;
+          if (msg.getDate() &lt; cutoff &amp;&amp; !msg.isStarred()) {
+            trashed++;
+            if (DRY_RUN) console.log(&#x27;Would trash message: &#x27; + msg.getSubject());
+            else msg.moveToTrash();
+          } else {
+            kept++;
+            if (msg.getDate() &lt; cutoff) oldKept = true; // e.g. an old starred message
+          }
+        }
+        // Only a thread that still has an old message stays in the results.
+        if (DRY_RUN || oldKept) stillListed++;
+      } else if (thread.getLastMessageDate() &gt; cutoff || thread.hasStarredMessages()) {
+        kept++;          // recent reply or starred message: keep the whole thread
+        stillListed++;
+      } else {
+        trashed++;
+        if (DRY_RUN) { console.log(&#x27;Would trash thread: &#x27; + thread.getFirstMessageSubject()); stillListed++; }
+        else thread.moveToTrash(); // trashed threads leave the results
+      }
+    }
+    offset += stillListed;
+  }
+
+  if (!DRY_RUN) store.setProperty(key, finished ? &#x27;0&#x27; : String(offset));
+  console.log((DRY_RUN ? &#x27;Would trash &#x27; : &#x27;Trashed &#x27;) + trashed + &#x27; &#x27; + MODE +
+              &#x27;(s); kept &#x27; + kept + (finished ? &#x27;; reached the end.&#x27; : &#x27;; will continue next run.&#x27;));
+}</code></pre>
+      <p>Every method it calls is documented by Google: <a href="https://developers.google.com/apps-script/reference/gmail/gmail-app">GmailApp.search(query, start, max)</a>, the <a href="https://developers.google.com/apps-script/reference/gmail/gmail-thread">GmailThread</a> methods <code>getLastMessageDate()</code>, <code>hasStarredMessages()</code> and <code>moveToTrash()</code>, the <a href="https://developers.google.com/apps-script/reference/gmail/gmail-message">GmailMessage</a> methods <code>getDate()</code>, <code>isStarred()</code>, <code>isInTrash()</code> and <code>moveToTrash()</code>, and the <a href="https://developers.google.com/apps-script/guides/properties">Properties service</a> used to remember its position. Google&#8217;s reference warns that unpaged thread calls &#8220;will fail when the size of all threads is too large&#8221;, which is why the script reads 100 threads at a time.</p>
+
+      <h2>Should I use thread mode or message mode?</h2>
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>What it trashes</th><th>What it keeps</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>'thread'</code> (default)</td><td>Whole conversations whose latest message is older than <code>DAYS</code> and that contain no starred message</td><td>Any conversation with a recent reply or a star, untouched</td><td>Newsletters, promotions and notifications, where threads are short</td></tr>
+          <tr><td><code>'message'</code></td><td>Each message older than <code>DAYS</code> that is not starred</td><td>Recent and starred messages, even inside the same conversation</td><td>Long-running threads where you want the history trimmed but the conversation kept</td></tr>
+        </tbody>
+      </table>
+      <p>Keep <code>DAYS</code> in step with the age in <code>QUERY</code>. The search finds candidates; the date check in the script decides what actually moves. Gmail&#8217;s <code>1y</code> and the script&#8217;s 365 days can differ by a day around leap years, and the script&#8217;s check is the one that applies.</p>
+
+      <h2>How do I set it up and run it safely?</h2>
+      <ol class="blog-steps">
+        <li><strong>Test the search in Gmail.</strong> Paste the <code>QUERY</code> value into Gmail search on a computer and check that the results are mail you are willing to trash. Narrow it with a label, sender or category.</li>
+        <li><strong>Create a script project.</strong> Go to script.google.com while signed in to the Gmail account you want to clean, create a new project and replace the starter code with the script.</li>
+        <li><strong>Choose thread or message mode.</strong> Leave <code>MODE</code> as &#x27;thread&#x27; to trash whole conversations only when every message is old and none is starred, or set &#x27;message&#x27; to trash only the old, unstarred messages inside each conversation.</li>
+        <li><strong>Run a dry run and authorize.</strong> Select <code>deleteOldEmails</code> and click Run. Approve the authorization request; because this is your own unverified project you may see an unverified-app warning. Read the execution log to see what would be trashed.</li>
+        <li><strong>Turn DRY_RUN off and run again.</strong> When the log looks right, set <code>DRY_RUN = false</code>, save and run. Open Gmail Trash to check what moved.</li>
+        <li><strong>Add a time-driven trigger for a large backlog or recurring cleanup.</strong> Click Triggers, then Add Trigger, choose <code>deleteOldEmails</code> and a time-driven event source. Each run continues where the previous one stopped.</li>
+      </ol>
+      <p>Google&#8217;s <a href="https://developers.google.com/apps-script/guides/triggers/installable">installable triggers guide</a> explains the Triggers page and notes that installable triggers &#8220;always run under the account of the person who created them&#8221;. If a triggered run fails, no error appears on screen; Apps Script emails you a failure summary instead. The <a href="https://developers.google.com/apps-script/guides/services/authorization">authorization guide</a> says scripts using sensitive scopes may show a warning that the app is unverified by Google. The Gmail service needs the full <code>https://mail.google.com/</code> scope, so only run code you have read, in an account you control.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>How does the script handle a large backlog?</h2>
+      <p>Google lists a 6-minute limit per execution for both personal and Workspace accounts, 90 minutes of total trigger runtime per day on personal accounts (6 hours on Workspace), and 20,000 Gmail read/write operations per day on personal accounts (50,000 on Workspace) (<a href="https://developers.google.com/apps-script/guides/services/quotas">Apps Script quotas</a>). Google says these limits can change without notice. The script works within them like this:</p>
+      <ul>
+        <li><strong>It stops itself after about 4.5 minutes</strong> and saves its position in your user properties, keyed by mode and query. The next run continues from there. When a run reaches the end of the results, the position resets to the start.</li>
+        <li><strong>It moves the offset only past threads that stay in the results.</strong> A trashed thread drops out of the search, so the next page is read from the same offset. In message mode a thread is assumed to stay listed only if it still holds an old message, such as an old starred one.</li>
+        <li><strong>Every run rechecks each thread before acting.</strong> If the position goes stale (for example, because new mail aged into the query), the worst case is that some threads wait for a later run. A stale position cannot make the script trash something that fails the date and star checks.</li>
+        <li><strong>A dry run never saves its position</strong>, so the first real run starts from the beginning.</li>
+      </ul>
+      <p>Message mode calls <code>getMessages()</code> on every thread, so it uses more of the daily read/write quota than thread mode. If a backlog is huge, clear the obvious bulk by hand first and leave the script for the edge cases.</p>
+
+      <h2>What can the script not do?</h2>
+      <ul>
+        <li><strong>It does not free storage straight away.</strong> Mail in Trash still counts until Gmail deletes it, which Google says happens after 30 days (<a href="https://support.google.com/mail/answer/7401?hl=en">Delete or recover deleted Gmail messages</a>). <a href="../blog/gmail-empty-trash-automatically.html">How Gmail Trash is emptied automatically</a> explains the timer.</li>
+        <li><strong>It is not a retention policy.</strong> On a work or school account, organization-wide auto-deletion is an administrator setting, not something a personal script replaces.</li>
+        <li><strong>It cannot see why mail matters.</strong> Stars and recent replies are the only protections built in. Receipts, tax records or account notices still need to be excluded from <code>QUERY</code>, for example with <code>-label:Receipts</code>.</li>
+      </ul>
+
+      <h2>Where does a sender-based cleaner fit?</h2>
+      <p>If the old mail you want gone comes mostly from a handful of senders, age may be the wrong filter. Inbox Cleaner is the Chrome extension this site publishes. It runs in an open Gmail tab in desktop Chrome, ranks senders by email count and moves the senders you select to Trash. It doesn&#8217;t apply age, category or starred-mail rules, so use the script when the date or starred status matters. For the manual route, see <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does the script permanently delete my email?</p>
+          <p class="faq-a">No. It only calls moveToTrash on threads or messages, so everything it removes goes to Gmail Trash. Google says messages can be recovered from Trash for up to 30 days after deletion.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Why does my script stop after a few minutes?</p>
+          <p class="faq-a">Apps Script stops any single execution after 6 minutes, for both personal and Workspace accounts. The script stops itself after about 4.5 minutes, saves its position, and a time-driven trigger lets the next run continue.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Why did the script skip conversations that match my search?</p>
+          <p class="faq-a">In thread mode it skips any conversation whose latest message is newer than the cutoff or that contains a starred message, because moving the thread would trash those messages too. Use message mode if you want the old messages in those threads removed.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I put the age rule in a Gmail filter instead?</p>
+          <p class="faq-a">Not as a timer. Gmail filters act on mail as it arrives, and a new message is never older than a year at that moment. A script or a periodic manual search is needed for existing mail.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">How do I stop the script or remove its access?</p>
+          <p class="faq-a">Delete the trigger from the project&#x27;s Triggers page to stop scheduled runs. To revoke access, go to the Security section of your Google Account, open your third-party connections and remove the script&#x27;s access.</p>
+        </div>
+      </div>
+
+      <p>Source review: 23 November 2026. The Gmail search and deletion statements were checked against Gmail Help. Every Apps Script method, quota, trigger and authorization statement was checked against Google&#8217;s Apps Script reference and guides linked above. The script was syntax-checked with Node.js and run against a mocked Gmail service: nine fake conversations covering recent replies, starred messages, mixed threads and a run split across several time budgets. In thread and message mode it trashed exactly the expected items. It has not been run against a live Gmail account, and no screenshots are claimed. <a href="/blog/">All guides</a>.</p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

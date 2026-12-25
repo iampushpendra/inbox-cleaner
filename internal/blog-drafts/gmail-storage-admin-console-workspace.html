@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-storage-admin-console-workspace.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Manage Gmail Storage in the Google Workspace Admin Console | Inbox Cleaner</title>
+  <meta name="description" content="Admins see Gmail storage under Storage in the Admin console, set limits by OU or group, and buy pooled storage. What the console can't do: clean a user's mail.">
+  <meta property="og:title" content="How to Manage Gmail Storage in the Google Workspace Admin Console">
+  <meta property="og:description" content="Admins see Gmail storage under Storage in the Admin console, set limits by OU or group, and buy pooled storage. What the console can't do: clean a user's mail.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-storage-admin-console-workspace.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Manage Gmail Storage in the Google Workspace Admin Console",
+    "datePublished": "2026-11-26",
+    "dateModified": "2026-11-26",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Manage Gmail Storage in the Google Workspace Admin Console",
+    "step": [
+      { "@type": "HowToStep", "name": "Open the Storage page", "text": "Sign in to the Google Admin console with an account that has the Storage administrator privilege, then go to Menu and open Storage." },
+      { "@type": "HowToStep", "name": "Read the service breakdown", "text": "Point to the services to see how much Gmail, Google Drive and Google Photos each use, then review the users using the most storage." },
+      { "@type": "HowToStep", "name": "Open storage settings", "text": "In the Storage settings section, click Manage." },
+      { "@type": "HowToStep", "name": "Choose who the limit applies to", "text": "Select an organizational unit or a configuration group. Group settings override organizational unit settings." },
+      { "@type": "HowToStep", "name": "Set and save the limit", "text": "Turn on the per-user limit, enter the amount and save. Read any warning about users already over the new limit before saving." },
+      { "@type": "HowToStep", "name": "Allow time to apply", "text": "For Gmail and Google Photos, Google says the limit can take up to 24 hours to apply." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can a Workspace admin see which emails are using a user's storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not from the Storage page. Google says an admin can never see a user's files through the Admin console; the Storage page shows totals by service and by user, not individual messages." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I buy extra storage for just one user?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google says you can't buy storage for an individual account, and only super admins can buy storage for the organization. To give one person more room, put them in an organizational unit or configuration group with a higher limit." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Gmail stop working when the whole organization runs out of pooled storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google's admin storage FAQ says email is not blocked when the organization is over its limit, while Drive uploads are restricted. A single user who exceeds their own per-user limit is different: Google says their ability to send and receive Gmail is impacted, except in Education editions." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do Spam and Trash count toward a Workspace user's storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google's admin storage FAQ counts Gmail messages and attachments, including items in Spam and Trash, so deleted mail keeps counting until it is permanently removed." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Manage Gmail Storage in the Google Workspace Admin Console</h1>
+    <p class="blog-meta">Updated November 2026 · 6 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> In the Google Workspace Admin console, Gmail storage is managed on the Storage page (Menu &gt; Storage, Storage administrator privilege required): you can see how much Gmail, Drive and Photos use, find the users using the most storage, set per-user limits by organizational unit or configuration group, and, as a super admin, buy more pooled storage. The console does not show or delete a user's individual emails, so the actual Gmail cleanup still happens in each user's own mailbox.
+      </div>
+
+      <p>This guide is for Workspace administrators. If you are a user whose work mailbox is full, your admin controls your limit; the cleanup steps in <a href="../blog/how-to-free-up-gmail-storage.html">how to free up Gmail storage</a> still apply to your own mail. For a personal Gmail account that has stopped receiving mail, start with <a href="../blog/gmail-mailbox-full-cant-receive-emails.html">what to do when a full Gmail mailbox can't receive emails</a>. All guides: <a href="/blog/">browse the Inbox Cleaner blog</a>.</p>
+
+      <h2>Where do I see Gmail storage in the Admin console?</h2>
+      <p>Google's <a href="https://support.google.com/a/answer/12002268?hl=en">storage review guide</a> describes the Storage page in the Admin console. You need the Storage administrator privilege. Google says Workspace storage is shared between Google Drive, Gmail and Google Photos, and that to see how much each uses you "point to the services." The same page lists the users using the most storage, with a full list ranked by storage and per-user details when you click a name.</p>
+      <p>Two limits on what you'll see:</p>
+      <ul>
+        <li>Google states that "an admin can never see a user's files through the Admin console." You get totals, not a list of messages.</li>
+        <li>Gmail usage includes messages and attachments in Spam and Trash, according to Google's <a href="https://support.google.com/a/answer/9214707?hl=en">storage FAQ for admins</a>. Deleted mail keeps counting until it is permanently removed.</li>
+      </ul>
+
+      <h2>How do I set a Gmail storage limit for a team?</h2>
+      <p>Per-user limits are set in Storage settings and applied to an organizational unit (OU) or a configuration group. These steps follow Google's <a href="https://support.google.com/a/answer/12002975?hl=en">Set storage limits for your users</a> page:</p>
+      <ol class="blog-steps">
+        <li>Sign in to the Admin console with the Storage administrator privilege and open Menu &gt; Storage.</li>
+        <li>Point to the services to see how much Gmail, Drive and Photos each use, then review the users using the most storage.</li>
+        <li>In the Storage settings section, click Manage.</li>
+        <li>Choose the organizational unit or configuration group the limit should apply to. Google says group settings override organizational units.</li>
+        <li>Turn on the per-user limit, enter the amount and save. Read any warning about users already above the new limit before you confirm.</li>
+        <li>Wait. Google says that for Gmail and Google Photos "it can take up to 24 hours for the storage limit to apply."</li>
+      </ol>
+      <p>To give a few people more space without changing their whole department, Google's model is a configuration group with a higher limit, because the group setting wins over the OU setting.</p>
+
+      <h2>What happens to Gmail when someone hits the limit?</h2>
+      <p>Google describes two different situations, and they are easy to mix up:</p>
+      <div class="blog-table-scroll" role="region" aria-label="Workspace storage limit outcomes" tabindex="0">
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col">Situation</th><th scope="col">What Google says happens to Gmail</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>One user exceeds the per-user limit you set</td><td>The user's ability to send and receive Gmail is impacted. Education editions are exempt from this restriction. The user can still sign in.</td><td><a href="https://support.google.com/a/answer/12002975?hl=en">Set storage limits</a></td></tr>
+            <tr><td>The organization exceeds its pooled storage</td><td>"Email is not blocked when the organization is over its limit." Restrictions such as no new Drive files begin once the organization is 25% over or has been over for 14 days, whichever comes first.</td><td><a href="https://support.google.com/a/answer/9214707?hl=en">Storage FAQ for admins</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So a user-level cap is the setting most likely to stop a person's mail. Check it first when a user reports bounces.</p>
+
+      <h2>Which admin action fits the problem?</h2>
+      <div class="blog-table-scroll" role="region" aria-label="Admin storage decision table" tabindex="0">
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col">What you find</th><th scope="col">Admin action</th><th scope="col">Watch out for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A few users hold most of the Gmail usage</td><td>Ask them to clean up their own mailboxes, starting with large messages and Trash.</td><td>You can't see or pick their messages from the Storage page.</td></tr>
+            <tr><td>One person legitimately needs more space</td><td>Move them into a configuration group with a higher limit.</td><td>Storage can't be bought for an individual account.</td></tr>
+            <tr><td>The whole pool is running out</td><td>A super admin can <a href="https://support.google.com/a/answer/12284220?hl=en">buy more Workspace storage</a>, or lower limits for groups that don't need them.</td><td>Only super admins can buy storage. Business Starter limits above 30 GB don't take effect until the organization is on pooled storage.</td></tr>
+            <tr><td>Policy says old mail must be removed for everyone</td><td>Consider Google Vault retention rules, with legal and records owners involved.</td><td>Vault purges are effectively permanent; see the next section.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Can an admin delete old Gmail to free storage?</h2>
+      <p>Not from the Storage page. The tool Google documents for removing mail by policy is Vault retention. Its <a href="https://support.google.com/vault/answer/2990828?hl=en">retention guide</a> says custom Gmail rules can be set "by organizational unit, date ranges, and specific search terms", and that you "can schedule Vault to delete data after a duration of time." Purged messages remain available to Vault administrators for about 30 more days. After that, "you can no longer retrieve these messages."</p>
+      <p>Google's own warning: "An improperly set up retention rule might allow Google services to immediately and irreversibly purge data. Use caution when you create or change retention rules." A retention rule is a records policy. It isn't a way to clear one full mailbox. For a single user over the limit, raising their limit or having them clean up is usually the safer step.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>How should users clean up once the admin has flagged them?</h2>
+      <p>Each user works in their own Gmail. For space, size matters more than message count: <a href="../blog/how-to-find-biggest-emails-gmail.html">finding the biggest emails in Gmail</a> and <a href="../blog/gmail-delete-emails-by-size.html">deleting emails by size</a> target the largest items first. Deleted mail goes to Trash and keeps counting until Trash is emptied or the 30-day period ends, per Google's <a href="https://support.google.com/mail/answer/7401?hl=en">delete and recover guide</a>. For a user who is deciding whether to ask for a higher limit, <a href="../blog/gmail-storage-upgrade-vs-cleanup.html">upgrading versus cleaning up</a> walks through that trade-off.</p>
+      <p>If one user's mailbox is crowded with newsletters or notifications, sender-wide cleanup is another option. Inbox Cleaner runs inside that user's open Gmail tab in desktop Chrome, groups mail by sender and moves selected senders' mail to Trash. It is not an admin tool: it acts only on the mailbox open in that tab, and only where your organization allows Chrome extensions. Its counts are email counts, not bytes, and sender-wide deletion doesn't keep date, size or starred-mail exceptions. Use Gmail search when those matter. The manual route is covered in <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender in Gmail</a>.</p>
+
+      <p>Source review: sources checked on 26 November 2026: Google Workspace Admin Help on setting storage limits, reviewing storage use, the admin storage FAQ and buying storage; Google Vault Help on retention; Gmail Help on deleting and recovering messages. Admin console menus can differ by edition and change over time. This article was checked against documentation only, not tested in a live Admin console.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Can a Workspace admin see which emails are using a user's storage?</p>
+          <p class="faq-a">Not from the Storage page. Google says an admin can never see a user's files through the Admin console; the Storage page shows totals by service and by user, not individual messages.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I buy extra storage for just one user?</p>
+          <p class="faq-a">No. Google says you can't buy storage for an individual account, and only super admins can buy storage for the organization. To give one person more room, put them in an organizational unit or configuration group with a higher limit.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does Gmail stop working when the whole organization runs out of pooled storage?</p>
+          <p class="faq-a">Google's admin storage FAQ says email is not blocked when the organization is over its limit, while Drive uploads are restricted. A single user who exceeds their own per-user limit is different: Google says their ability to send and receive Gmail is impacted, except in Education editions.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Do Spam and Trash count toward a Workspace user's storage?</p>
+          <p class="faq-a">Yes. Google's admin storage FAQ counts Gmail messages and attachments, including items in Spam and Trash, so deleted mail keeps counting until it is permanently removed.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "slug": "gmail-save-attachments-before-delete",
+  "state": "draft",
+  "intent_owner": "gmail-save-attachments-before-delete",
+  "hub_slug": "gmail-delete-emails-by-size",
+  "target_query": "how to save gmail attachments before deleting the email",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/30719?hl=en",
+      "supports": "Computer steps 'At the bottom of the message, hover over the attachment' then 'Click Download'; 'Click Add to Drive'; 'You can't add certain attachments to Google Drive.'; confidential mode: 'you won't be able to copy or download the message text and attachments'; troubleshooting 'If attachments won't upload or download, try these steps in order.' Remove attachment applies when replying to or forwarding.",
+      "review_notes": "Fetched 2026-11-25 by the drafting agent through a fetch subagent; quotes are as the subagent reported them. No download-all option and no download-whole-message (.eml) or print instructions were found on this page. The article says only that no download-all option is documented there. The 'Remove attachment only on reply/forward' wording was confirmed on this page in the 2026-11-25 sibling draft fetch (gmail-delete-old-attachments-keep-recent evidence), not re-quoted in this run. The reviewer should re-confirm it."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "'For personal Gmail accounts, the limit is 25 MB.' Workspace admins set limits. Over the limit, 'Gmail automatically removes the attachment and adds it as a Google Drive link in the email.'",
+      "review_notes": "Fetched 2026-11-25. All three quotes confirmed. The article's table row says files over 25 MB become links. Strictly that is the sender's limit, and the article says 'personal accounts'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "has:attachment and has:drive listed as separate has: content kinds; larger: and from: operators; Gmail identifies matching messages first (conversation caveat).",
+      "review_notes": "Not re-fetched in this run. Contents relied on from the 2026-11-25 fetch recorded in the gmail-delete-old-attachments-keep-recent evidence. The reviewer must re-check it. 'Files can sit on another message in the conversation' is reasoning from conversation view, not a Google quote."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'Up to 30 days after deletion: You can find the message in Trash.' 'After 30 days: The message is permanently deleted.'",
+      "review_notes": "Fetched 2026-11-25. Confirmed."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Storage counts 'Gmail messages and attachments, which includes your Spam and Trash folders' and 'Files in Google Drive'; 'Files in shared folders only consume the cloud storage quota of the original file owner, never the recipient'; Shared with me files 'count against the file owner's storage'; 'up to 48–72 hours' to update.",
+      "review_notes": "Fetched 2026-11-25. All confirmed. The article's 'Add to Drive moves the file's space from Gmail to Drive, so your total barely changes' is reasoning from the shared quota. It assumes the Drive copy is stored in the user's own Drive. Google doesn't spell this out."
+    },
+    {
+      "url": "https://support.google.com/drive/answer/2375102?hl=en",
+      "supports": "'Anyone you shared your file with can continue to access it until the file is permanently deleted.' / 'anyone you shared the file with loses access when you permanently delete it.' Non-owners 'will only be able to remove it from your Drive.' Trash deleted forever after 30 days.",
+      "review_notes": "Fetched 2026-11-25. Confirmed. The article applies this to a Drive link received by email: the owner can still delete the file. That deleting the email doesn't affect the linked file is inference (the email holds only a link). It is consistent with the page but not stated on it."
+    },
+    {
+      "url": "https://support.google.com/drive/answer/2494893?hl=en",
+      "supports": "Owner can 'Remove access'; 'Prevent downloading or copying' by unchecking the option for Editors, Commenters and Viewers under 'People who can download, copy, print, and access'.",
+      "review_notes": "Fetched 2026-11-25. Confirmed. Supports the 'owner can turn off downloading and copying for viewers' claim."
+    },
+    {
+      "url": "https://support.google.com/accounts/answer/3024190?hl=en",
+      "supports": "Takeout download of Google data; 'we do not currently support exporting data for certain time frames'; labels 'preserved in a special X-Gmail-Labels header'; 'Your archive expires in about 7 days.'",
+      "review_notes": "Fetched 2026-11-25. Confirmed. The page did not mention MBOX or explicitly say attachments are included, and the article claims neither. Choosing specific Mail labels was not found on the page, so the article doesn't claim it."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/2480713?hl=en",
+      "supports": "Send Google Drive attachments (canonical answer/2487407): Drive link vs Attachment choice; forwarded messages give new people the same permissions.",
+      "review_notes": "Fetched 2026-11-25. Background only. Not linked in the article."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "how to save gmail attachments before deleting the email",
+    "observation": "A standard web search mostly returned Google Workspace Marketplace add-on listings (Save Emails and Attachments, Save Gmail Attachments), a clean.email blog post on deleting attachments, a GitHub attachment extractor, Mozilla support threads on Thunderbird 'Detach' and a dev.to post. None gave Google's native per-attachment Download/Add to Drive steps with a verification step. None separated real attachments from Drive links (a file the reader does not own and may lose when the owner deletes it). None noted that Add to Drive doesn't reduce total Google storage because Gmail and Drive share one quota.",
+    "limitation": "One standard search, US results only. Not a full SERP capture. Marketplace add-ons were not reviewed."
+  },
+  "information_gain": "(1) A decision table separating a real attachment, a Drive link or chip received from someone else (including Gmail's automatic 25 MB+ conversion) and a link to your own Drive file. For each it states where the file lives, whose storage it uses, what deleting the email does and how to keep it, each sourced (6584, 9312312, 2375102, 2494893). (2) A save-then-verify checklist (open the copy, check completeness, rename) plus a separate has:drive pass. (3) The storage consequence: Add to Drive vs download when the goal is freeing storage, from the shared quota. (4) An honest bulk section: no documented download-all, and Takeout's limits (no time frames, 7-day expiry). Existing published coverage is a single line ('Open results and save attachments you still need') in gmail-delete-emails-by-size.",
+  "overlap_check": "gmail-delete-emails-by-size (hub, published) gives a one-line 'save attachments' step; linked as the storage-first path. how-to-free-up-gmail-storage, how-to-select-all-emails-gmail and delete-all-emails-from-one-sender-gmail are linked. The unpublished drafts gmail-delete-old-attachments-keep-recent (mentions saving in one sentence and a Remove-attachment FAQ) and the pending topics gmail-delete-attachment-keep-email and gmail-drive-links-vs-attachments-storage are adjacent. This draft's Drive-link table overlaps the latter. Keep this page about saving before deletion and let that topic own storage accounting in depth, or merge. Reviewer should decide.",
+  "limitations": [
+    "Source and documentation review only. No live Gmail mailbox test was run and no screenshots were produced.",
+    "Computer variants of Google help only. Android and iPhone steps were not reviewed, and the article says it covers the computer version.",
+    "That deleting an email leaves a linked Drive file untouched, and that Add to Drive stores the copy in the user's own Drive quota, are reasoning consistent with Google's pages, not quoted statements.",
+    "answer/7190 operators and the 30719 Remove-attachment scope were relied on from a same-day sibling fetch rather than re-fetched in this run.",
+    "Third-party Marketplace add-ons are mentioned generically and were not reviewed. The article says so.",
+    "The Inbox Cleaner claim (no attachment scope; moves selected senders' mail to Trash) was checked against scripts/product-facts.json for repository 3.4.0 (unreleased; the store is on 3.2.1)."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-25. --ready was not run because the draft is not in docs/blog.",
+  "review_needed": "An independent reviewer should re-read the cited Google pages claim by claim. Priorities: 30719 Remove attachment scope, 7190 has:drive, the 'deleting email doesn't affect linked file' and 'Add to Drive barely changes total storage' inferences, and the overlap with the pending gmail-drive-links-vs-attachments-storage topic. If satisfied, promote to scripts/content-records.json with real identity, verified_on and post_sha256."
+}

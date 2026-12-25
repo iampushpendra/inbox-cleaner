@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-search-multiple-senders-at-once.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Search Gmail for Multiple Senders at Once | Inbox Cleaner</title>
+  <meta name="description" content="Search Gmail for several senders in one query with OR or curly braces, add conditions safely, and check that every sender actually appears in the results.">
+  <meta property="og:title" content="How to Search Gmail for Multiple Senders at Once | Inbox Cleaner">
+  <meta property="og:description" content="Search Gmail for several senders in one query with OR or curly braces, add conditions safely, and check that every sender actually appears in the results.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-search-multiple-senders-at-once.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Search Gmail for Multiple Senders at Once",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Search Gmail for Multiple Senders at Once",
+    "step": [
+      { "@type": "HowToStep", "name": "Collect the exact addresses", "text": "Open one message from each sender and copy the full email address shown in the sender details." },
+      { "@type": "HowToStep", "name": "Search each sender alone", "text": "On a computer, search from:address for each sender on its own and note a few recent subjects from each." },
+      { "@type": "HowToStep", "name": "Run the combined search", "text": "Put every from: term inside one pair of curly braces, for example {from:amy@example.com from:david@example.com}, and press Enter." },
+      { "@type": "HowToStep", "name": "Check every sender appears", "text": "Scan the results for the subjects you noted. If a sender is missing, check that address for a typo before adding any other conditions." },
+      { "@type": "HowToStep", "name": "Add shared conditions outside the braces", "text": "Add conditions such as older_than:1y after the closing brace so they apply to every sender, then review the results again before acting on them." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do curly braces mean AND or OR in Gmail search?",
+        "acceptedAnswer": { "@type": "Answer", "text": "OR. Google's search operator list puts OR and { } in the same row, described as finding emails that match one or more of your search criteria, with {from:amy from:david} as its example. Some third-party guides describe braces as AND; Google's own reference does not." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does from:(amy david) search for either sender?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Do not rely on it. Google documents parentheses only for grouping terms, with subject:(dinner movie) as the example, and does not document from:( ) as an either-or search. Use braces or OR, which Google does document, and check the results." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a limit to how many senders I can put in one Gmail search?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google's help page does not state a limit. Long lists are harder to check, so search in groups of a few senders and confirm each sender appears before combining more." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn a multi-sender search into a filter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google documents creating a filter from search criteria on a computer: open Show search options, enter the criteria, click Search to check the results, then Create filter. Google does not document how OR or braces behave in the filter's From field, so check the criteria shown before saving." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Search Gmail for Multiple Senders at Once</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To search Gmail for multiple senders at once, put each sender in a <code>from:</code> term inside curly braces, such as <code>{from:amy@example.com from:david@example.com}</code>, or join them with a capital <code>OR</code>. Google documents both forms as "match one or more". Braces are not AND. Put shared conditions such as <code>older_than:1y</code> outside the braces, then check that every sender actually shows up in the results before you act on them.
+      </div>
+
+      <p>This guide covers typing the search in Gmail on a computer. It is about finding mail from a group of senders, for reading, labelling or cleanup. If you already know you want to remove one sender's entire history, start with <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>.</p>
+
+      <h2>Which search form finds mail from any of several senders?</h2>
+      <p>Google's <a href="https://support.google.com/mail/answer/7190?hl=en">Refine searches in Gmail</a> reference lists <code>OR</code> and <code>{ }</code> in the same row. It describes them as finding emails that match one or more of your search criteria, and gives <code>from:amy OR from:david</code> and <code>{from:amy from:david}</code> as examples. Third-party guides disagree here. At least one describes curly braces as AND. Google's own table says braces mean either sender.</p>
+
+      <table>
+        <thead>
+          <tr><th>Form</th><th>Example</th><th>Status</th><th>Use it when</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Curly braces</td><td><code>{from:amy@example.com from:david@example.com}</code></td><td>Documented by Google as OR</td><td>Default choice, especially when you add other conditions</td></tr>
+          <tr><td>OR</td><td><code>from:amy@example.com OR from:david@example.com</code></td><td>Documented by Google</td><td>Two or three senders and nothing else in the search</td></tr>
+          <tr><td>From search chip</td><td>Click <strong>From</strong> under the search box and pick several senders</td><td>Announced by Google for Gmail on the web in 2021</td><td>You don't remember exact addresses and want Gmail's suggestions</td></tr>
+          <tr><td>Parentheses after from:</td><td><code>from:(amy david)</code></td><td>Not documented as OR</td><td>Avoid. Google's only parentheses example, <code>subject:(dinner movie)</code>, groups terms rather than offering alternatives</td></tr>
+        </tbody>
+      </table>
+
+      <p>The From chip comes from a <a href="https://workspaceupdates.googleblog.com/2021/09/perform-refined-email-searches-with-new.html">Google Workspace Updates post from September 2021</a>. It says clicking the chip lets you type a name, choose suggested senders or search for emails from multiple senders, for Workspace and personal accounts. The post doesn't show what query the chip builds, so read the search box after using it.</p>
+
+      <h2>How do I build and check a multi-sender search?</h2>
+      <ol class="blog-steps">
+        <li><strong>Collect the exact addresses.</strong> Open one message from each sender and copy the full address from the sender details. A short name such as <code>from:amy</code> can match more people than you intended.</li>
+        <li><strong>Search each sender alone.</strong> Run <code>from:address</code> for each one and note two or three recent subjects. This gives you something to check against.</li>
+        <li><strong>Run the combined search.</strong> Put every <code>from:</code> term inside one pair of braces and press Enter.</li>
+        <li><strong>Check every sender appears.</strong> Look for the subjects you noted. If one sender is missing, the usual cause is a typo or a different sending address. Fix that before adding anything else.</li>
+        <li><strong>Add shared conditions outside the braces.</strong> For example, add <code>older_than:1y</code> after the closing brace, then review the results again.</li>
+      </ol>
+      <p>Step 4 is the useful check. A combined search that quietly drops one sender looks normal because you still get plenty of results. You only spot the problem by looking for that sender.</p>
+
+      <h2>How do I add a date or other condition without breaking the search?</h2>
+      <p>Google's reference doesn't say how <code>OR</code> and a plain space combine in one search. Take <code>from:amy@example.com OR from:david@example.com older_than:1y</code>. It could mean "Amy, or David's old mail" or "old mail from either". Braces settle it. In <code>{from:amy@example.com from:david@example.com} older_than:1y</code> the age condition sits outside the group, so it applies to both senders. We haven't tested how Gmail reads the unbraced version, and you don't need to if you use braces.</p>
+
+      <table>
+        <thead>
+          <tr><th>What you want</th><th>Search</th><th>Check before acting</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mail from any of three senders</td><td><code>{from:a@example.com from:b@example.com from:c@example.com}</code></td><td>Each sender appears (step 4)</td></tr>
+          <tr><td>Their mail older than a year</td><td><code>{from:a@example.com from:b@example.com} older_than:1y</code></td><td>Old conversations can contain recent replies</td></tr>
+          <tr><td>Their unread mail only</td><td><code>{from:a@example.com from:b@example.com} is:unread</code></td><td>Unread mail can still include bills or account notices</td></tr>
+          <tr><td>Your sent mail to any of them</td><td><code>from:me {to:a@example.com to:b@example.com}</code></td><td>Shows what you sent, not what they sent</td></tr>
+          <tr><td>Both directions with them</td><td><code>{from:a@example.com to:a@example.com from:b@example.com to:b@example.com}</code></td><td>Includes your own messages, so be careful before deleting</td></tr>
+          <tr><td>Including Spam and Trash</td><td><code>in:anywhere {from:a@example.com from:b@example.com}</code></td><td>Google says <code>in:anywhere</code> includes Spam and Trash</td></tr>
+        </tbody>
+      </table>
+      <p>Every operator in these rows (<code>from:</code>, <code>to:</code>, <code>older_than:</code>, <code>is:unread</code>, <code>in:anywhere</code>, braces) is on Google's reference page. We built these combinations from it but didn't run them in a live mailbox. For more on age conditions, see <a href="../blog/gmail-search-operators-to-find-old-emails.html">Gmail search operators for finding old emails</a>.</p>
+
+      <h2>What can a multi-sender search miss or over-include?</h2>
+      <ul>
+        <li><strong>Mixed conversations.</strong> Gmail matches messages and then shows their conversations. A thread can appear because one message matched, while it also contains messages that didn't. Google gives this caveat for negative operators: excluded criteria may still appear in results, because Gmail identifies matching messages first.</li>
+        <li><strong>Different sending addresses.</strong> One company can send receipts and newsletters from separate addresses. Your search finds only the addresses you typed.</li>
+        <li><strong>Short names.</strong> <code>from:amy</code> follows Google's own example, but it can match anyone with that name. Use full addresses when the result matters.</li>
+        <li><strong>Phone app.</strong> The pages checked here cover Gmail on a computer. They don't say whether these operators work the same way in the Gmail app.</li>
+      </ul>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>What do I do with the results?</h2>
+      <p>To reduce clutter without losing anything, archiving keeps the mail searchable. See <a href="../blog/gmail-archive-vs-delete.html">Gmail archive vs delete</a> for the trade-off. To delete, Google's <a href="https://support.google.com/mail/answer/7401?hl=en">Gmail deletion help</a> says to check the Select box above the messages, which selects the current page. Click the link in the notification to select all matching conversations, then click Delete. If that link doesn't appear, <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail</a> explains the page and all-results selection. Deleted mail goes to Trash, and Google says you can recover it for up to 30 days. After that it is permanently deleted.</p>
+      <p>To handle these senders' future mail as well, Google's <a href="https://support.google.com/mail/answer/6579?hl=en">filter help</a> describes creating a filter on a computer. Click Show search options, enter your criteria, click Search to check the results, then click Create filter. Google doesn't document how braces or OR behave in the filter's From field, so read the criteria Gmail shows before saving.</p>
+      <p>When you'd rather choose senders from a list than type addresses, Inbox Cleaner runs in an open Gmail tab in desktop Chrome. It groups your mail by sender and moves the senders you select to Trash. That action covers each selected sender's mail as a whole. For date, category or size limits, the native Gmail searches above give you more control. Its counts are conversation counts, not storage size.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Do curly braces mean AND or OR in Gmail search?</p>
+          <p class="faq-a">OR. Google's search operator list puts <code>OR</code> and <code>{ }</code> in the same row, described as finding emails that match one or more of your search criteria, with <code>{from:amy from:david}</code> as its example. Some third-party guides describe braces as AND; Google's own reference does not.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does from:(amy david) search for either sender?</p>
+          <p class="faq-a">Do not rely on it. Google documents parentheses only for grouping terms, with <code>subject:(dinner movie)</code> as the example, and does not document <code>from:( )</code> as an either-or search. Use braces or OR, which Google does document, and check the results.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Is there a limit to how many senders I can put in one Gmail search?</p>
+          <p class="faq-a">Google's help page does not state a limit. Long lists are harder to check, so search in groups of a few senders and confirm each sender appears before combining more.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I turn a multi-sender search into a filter?</p>
+          <p class="faq-a">Google documents creating a filter from search criteria on a computer: open Show search options, enter the criteria, click Search to check the results, then Create filter. Google does not document how OR or braces behave in the filter's From field, so check the criteria shown before saving.</p>
+        </div>
+      </div>
+
+      <p>Sources checked on November 27, 2026: Google's <a href="https://support.google.com/mail/answer/7190?hl=en">Refine searches in Gmail</a>, <a href="https://support.google.com/mail/answer/7401?hl=en">Delete messages in Gmail</a> and <a href="https://support.google.com/mail/answer/6579?hl=en">Create rules to filter your emails</a> (computer versions), plus the <a href="https://workspaceupdates.googleblog.com/2021/09/perform-refined-email-searches-with-new.html">September 2021 Workspace Updates post</a> on search chips. This is a documentation review. No live mailbox test, screenshots or speed measurements were made.</p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

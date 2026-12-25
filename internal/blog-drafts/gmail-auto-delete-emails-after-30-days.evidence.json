@@ -1,0 +1,93 @@
+{
+  "slug": "gmail-auto-delete-emails-after-30-days",
+  "state": "draft",
+  "intent_owner": "gmail-auto-delete-emails-after-30-days",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "how to auto delete gmail emails after 30 days",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-23",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "older_than:/newer_than: 'Search for emails older or newer than a time period. Use d (day), m (month), or y (year).' Negative-operator caveat: 'conversations with excluded criteria may still appear ... if you search for -is:starred, Gmail can find an entire conversation if it contains at least one unstarred' message.",
+      "review_notes": "Fetched 2026-11-23 with curl (WebFetch proxy blocked support.google.com). Confirmed the d/m/y units and the -is:starred caveat verbatim."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages move to Trash; 'Up to 30 days after deletion' they can be found and recovered. Computer selection: Select box selects current page; notification link selects all conversations; then click Delete.",
+      "review_notes": "Fetched 2026-11-23 with curl. Confirmed 30-day Trash wording and the select-page / select-all notification steps used in the manual procedure."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "'you can manage your incoming mail using Gmail's filters to send email to a label, or archive, delete, star, or automatically forward'; Create filter steps; edit/delete under Settings > See all settings > Filters and Blocked Addresses. No time-based or retention setting for personal Gmail is described.",
+      "review_notes": "Fetched 2026-11-23 with curl. Supports the 'filters manage incoming mail' claim. The article's sentence that Gmail may offer to apply a new filter to existing matching conversations is NOT stated in the fetched text of this page; it reflects the Gmail filter UI and is echoed in the published gmail-filters-delete-emails-automatically page. Reviewer should confirm or remove."
+    },
+    {
+      "url": "https://support.google.com/a/answer/151128?hl=en",
+      "supports": "Workspace 'Email and chat auto-deletion': admin with Gmail Settings administrator privilege; path Menu > Apps > Google Workspace > Gmail > Compliance; 'The minimum is 30'; choose Move to Trash (30 more days) or Delete permanently; exempt labels; applied on a scheduled basis so removal may not be immediate; if one message in a conversation is retained all are retained; Google recommends Vault for compliance and says to use either the setting or Vault, not both.",
+      "review_notes": "Fetched 2026-11-23 with curl. Each Workspace claim in the article checked against this text. Also found as the top result for the target query."
+    },
+    {
+      "url": "https://support.google.com/vault/answer/2990828?hl=en",
+      "supports": "Vault retention rules can schedule deletion; when the retention period expires data is removed from user accounts and purged; custom Gmail rules by org unit, date range and search terms.",
+      "review_notes": "Fetched 2026-11-23 with curl. Article only links to Vault as Google's recommended compliance alternative; no edition/pricing claims made."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/reference/gmail/gmail-app",
+      "supports": "GmailApp.search(query, start, max) returns GmailThread[]; warning that unbounded thread calls 'will fail when the size of all threads is too large', advising paged forms. Scope https://mail.google.com/.",
+      "review_notes": "Fetched 2026-11-23 via web-fetch subagent and curl. No documented max for 'max' or for moveThreadsToTrash, so the script pages in 100s and trashes per-thread; no numeric API limit is claimed in the article."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/reference/gmail/gmail-thread",
+      "supports": "getLastMessageDate() 'Gets the date of this thread's most recent message'; hasStarredMessages() 'Returns whether the thread has any starred messages'; moveToTrash() 'Moves this thread to the trash'; getFirstMessageSubject().",
+      "review_notes": "Fetched 2026-11-23 with curl. Confirmed every method the script calls exists with the described behaviour."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/guides/triggers/installable",
+      "supports": "Editor: click Triggers, Add Trigger, configure type, Save; time-driven triggers can run from every minute to monthly; 'Installable triggers always run under the account of the person who created them'; failures produce an email, not an on-screen error.",
+      "review_notes": "Fetched 2026-11-23 via web-fetch subagent. The page does not name a 'Day timer' option, so the article says 'a time-driven event source with a daily interval'."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/guides/services/quotas",
+      "supports": "Consumer accounts: script runtime 6 min/execution; triggers total runtime 90 min/day; Email read/write (excluding send) 20,000/day.",
+      "review_notes": "Fetched 2026-11-23 via web-fetch subagent; figures quoted verbatim by the subagent. Reviewer should re-open, as quotas change."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/guides/services/authorization",
+      "supports": "Authorization dialog appears when permission is missing; users of apps using sensitive scopes 'may see a warning screen saying the app is unverified by Google'.",
+      "review_notes": "Fetched 2026-11-23 via web-fetch subagent. Article says the user 'may see' an unverified-app warning, matching the hedged wording; exact screen text not claimed."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-23",
+    "query": "how to auto delete gmail emails after 30 days",
+    "observation": "Results were dominated by Google Workspace Admin Help 'Manage email storage with auto delete settings' (many localized/authuser duplicates), plus clean.email and notion.com articles on whether Gmail deletes old emails. Top official result answers only the admin case; the third-party pages explain that personal Gmail does not auto-delete old mail but (per snippets) do not provide a scheduled self-serve option with thread-safety checks.",
+    "limitation": "One standard US web search; characterisation rests on titles and the search tool's summary. Third-party pages were not opened."
+  },
+  "information_gain": "Separates the four meanings of '30-day auto-delete' in a decision table (Trash auto-empty, personal age-based cleanup, Workspace admin auto-deletion with its documented 30-day minimum, incoming-mail filter), explains why an older_than:30d filter cannot act as a timer, and provides a dry-run-first Apps Script with a daily trigger that adds two safeguards plain search lacks: it skips threads whose latest message is newer than the cutoff and threads containing starred messages, collecting before trashing so paging is not disturbed. Each Apps Script method and quota is tied to Google's reference.",
+  "overlap_check": "gmail-filters-delete-emails-automatically covers incoming-mail filters and notes age filters are not timers, but offers no scheduled alternative. gmail-empty-trash-automatically covers only the Trash 30-day window. how-to-delete-emails-older-than-a-year-gmail (hub) covers manual older_than:1y review. This draft links to all three and keeps those parts brief; its distinct contribution is the scheduled script and Workspace admin path. Note: pending topic gmail-filter-delete-emails-older-than will overlap heavily with this page's filter section; consider deferring it to this intent owner.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox, Apps Script deployment, trigger run or Workspace Admin console test was performed.",
+    "The Apps Script was checked with `node --check` and executed against a mocked GmailApp (4 fake threads: recent reply, starred, two old) which selected only the two old threads. This is a synthetic logic check, not live verification, and no asset was saved; the article labels it as such.",
+    "Each run examines at most 500 matching threads; if more than 500 newest matches are skipped (recent replies/starred), older eligible threads would not be reached. Not stated in detail in the article beyond the 500-thread limit.",
+    "The 'Gmail may offer to apply a filter to existing conversations' sentence is not in the fetched text of answer/6579.",
+    "support.google.com pages were fetched with curl and parsed as text; WebFetch was blocked for that host.",
+    "Quota figures and the unverified-app warning come from a web-fetch subagent's quotes, not re-read directly in this run.",
+    "The extension paragraph is limited to long-standing behaviour (open Gmail tab in desktop Chrome, sender ranking by count, Trash, no inherited date/category/starred filters). Manifest 3.4.0 features not verified in the live store are not mentioned."
+  ],
+  "related_links": [
+    "/blog/gmail-empty-trash-automatically.html",
+    "/blog/gmail-filters-delete-emails-automatically.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "57f248b33be1131468fc81236c2491df174e784cf3736440405b0e0530fd3135",
+  "review_needed": "An independent substantive reviewer should re-open each cited page claim by claim (especially answer/6579 for the apply-to-existing wording, the quotas page and 151128), ideally run the script in dry-run mode in a test Gmail account, decide whether that warrants live_mailbox evidence with saved assets, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/how-to-check-whats-using-gmail-storage.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Check What Is Using Your Gmail Storage | Inbox Cleaner</title>
+  <meta name="description" content="Check the Google storage breakdown first, then search Gmail by location and size: Trash, Spam, archived mail, Sent and large attachments.">
+  <meta property="og:title" content="How to Check What Is Using Your Gmail Storage | Inbox Cleaner">
+  <meta property="og:description" content="Check the Google storage breakdown first, then search Gmail by location and size: Trash, Spam, archived mail, Sent and large attachments.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/how-to-check-whats-using-gmail-storage.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Check What Is Using Your Gmail Storage",
+    "datePublished": "2026-11-26",
+    "dateModified": "2026-11-26",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Check What Is Using Your Gmail Storage",
+    "step": [
+      { "@type": "HowToStep", "name": "Confirm the account and service", "text": "Signed in to the affected Google account, open the Google storage page and check whether Gmail, Drive or Photos uses most of the shared storage." },
+      { "@type": "HowToStep", "name": "Find large mail anywhere in Gmail", "text": "In Gmail on a computer, search in:anywhere larger:10M. This includes Spam and Trash." },
+      { "@type": "HowToStep", "name": "Check archived mail", "text": "Search in:archive larger:10M to find large messages that are no longer in your Inbox." },
+      { "@type": "HowToStep", "name": "Check large attachments", "text": "Search has:attachment larger:10M, then lower the threshold to 5M or 1M if few results appear." },
+      { "@type": "HowToStep", "name": "Check Trash, Spam and Sent", "text": "Open Trash and Spam from the left menu, and review Sent mail for large attachments you sent yourself." },
+      { "@type": "HowToStep", "name": "Recheck later", "text": "After a large cleanup, allow up to 48–72 hours before rechecking the storage total." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can Gmail show how much storage each folder or sender uses?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The Google help pages reviewed for this guide do not describe a per-folder or per-sender size report. Use size searches to find large messages in each location instead." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does mail in Trash and Spam count toward my storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google says Gmail storage includes your Spam and Trash folders until those items are permanently cleared." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does archiving free up storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Archived mail is still stored in your account. Search in:archive to see what is there." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is deleting from Google's storage manager the same as deleting in Gmail?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Google's storage manager steps end with Permanently delete, while ordinary Gmail deletion moves mail to Trash for up to 30 days. Read the confirmation before you click." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Check What Is Using Your Gmail Storage</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To check what is using your Gmail storage, first open the Google storage page for the affected account and confirm that Gmail, not Drive or Photos, is the large share. Then, in Gmail on a computer, search by location and size: <code>in:anywhere larger:10M</code>, <code>in:archive larger:10M</code> and <code>has:attachment larger:10M</code>, and check Trash, Spam and Sent. Gmail does not give you a per-folder or per-sender size report, so these searches only point you to likely candidates. They are not a byte total.
+      </div>
+
+      <p>Gmail, Google Drive and Google Photos share one storage quota. Personal accounts get up to 15 GB. The quota counts every place a message can sit, so an empty Inbox doesn't mean you have free space. This guide separates two questions. Which Google service is using the space? And where inside Gmail is it? If storage is already full and mail is bouncing, start with <a href="../blog/gmail-mailbox-full-cant-receive-emails.html">what to check when your Gmail mailbox is full and can't receive emails</a>.</p>
+
+      <h2>How do I check what is using my Gmail storage?</h2>
+      <ol class="blog-steps">
+        <li><strong>Confirm the account and service.</strong> Make sure you're signed in to the affected account, then open the Google storage page (<code>one.google.com/storage</code>, or <code>drive.google.com/settings/storage</code>, which <a href="https://support.google.com/googleone/answer/9312312?hl=en">Google's storage help</a> links to). Check whether Gmail, Drive or Photos uses most of the space. If Drive or Photos dominates, cleaning up Gmail won't solve the problem.</li>
+        <li><strong>Find large mail anywhere in Gmail.</strong> In Gmail on a computer, search <code>in:anywhere larger:10M</code>. Google's <a href="https://support.google.com/mail/answer/7190?hl=en">search operator reference</a> says <code>in:anywhere</code> includes Spam and Trash.</li>
+        <li><strong>Check archived mail.</strong> Search <code>in:archive larger:10M</code>. Archived mail has left your Inbox, but it still uses storage.</li>
+        <li><strong>Check large attachments.</strong> Search <code>has:attachment larger:10M</code>. This is the starting search in <a href="https://support.google.com/mail/answer/6558?hl=en">Google's storage management help</a>. If few results appear, lower the threshold to <code>5M</code> or <code>1M</code>.</li>
+        <li><strong>Check Trash, Spam and Sent.</strong> Open Trash and Spam from the left menu. Google says they count against your limit until you clear them. Then check Sent, because files you attached and sent are stored there too.</li>
+        <li><strong>Recheck later.</strong> After a large cleanup, Google says the total can take up to 48–72 hours to update. Wait before deciding that the cleanup didn't work.</li>
+      </ol>
+
+      <h2>Where inside Gmail can storage hide?</h2>
+      <p>Each location needs its own check. This table shows how to look in each one and what the check can miss.</p>
+      <table>
+        <thead>
+          <tr><th>Location</th><th>How to check</th><th>What it can miss</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Whole account</td><td>Google storage page, by service</td><td>Shows the Gmail total only, not which messages make it up</td></tr>
+          <tr><td>All Gmail, including Spam and Trash</td><td><code>in:anywhere larger:10M</code></td><td>Many medium-sized messages under the threshold</td></tr>
+          <tr><td>Archived mail</td><td><code>in:archive larger:10M</code></td><td>Mail that has a label but isn't archived</td></tr>
+          <tr><td>Attachments</td><td><code>has:attachment larger:10M</code></td><td>Large messages without a file attachment, such as heavy inline images</td></tr>
+          <tr><td>Trash and Spam</td><td>Open each folder; optionally <code>in:trash larger:5M</code> or <code>in:spam larger:5M</code></td><td>Nothing, but these operators aren't listed on Google's operator page, so check the results</td></tr>
+          <tr><td>Sent</td><td>Open Sent; optionally <code>in:sent has:attachment larger:5M</code></td><td>The same caveat about undocumented operators applies</td></tr>
+        </tbody>
+      </table>
+      <p>Two limits apply to every row. Gmail returns conversations, so a match can bring in other messages from the same thread. And a count of results doesn't tell you how many bytes they use. For a closer look at the size searches, see <a href="../blog/how-to-find-biggest-emails-gmail.html">how to find the biggest emails in Gmail</a>.</p>
+
+      <h2>What should I do with what I find?</h2>
+      <p>Save any file you need and check that the saved copy opens before you delete the email. Ordinary deletion in Gmail moves mail to Trash, where you can recover it for up to 30 days, according to <a href="https://support.google.com/mail/answer/7401?hl=en">Google's deletion help</a>. Trash still counts toward storage until it is emptied, so you only get the space back after it is permanently removed. Google One's storage manager is different. Its <a href="https://support.google.com/googleone/answer/9776477?hl=en">clean-up steps</a> end with <strong>Permanently delete</strong>. For a full cleanup plan, read <a href="../blog/how-to-free-up-gmail-storage.html">how to free up Gmail storage</a>. To remove matching results in bulk, see <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail</a>.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Can a sender list tell me what is using storage?</h2>
+      <p>No. Inbox Cleaner, which publishes this guide, ranks senders by how many emails they've sent, not by how much space their mail uses. A sender with thousands of small notifications can use less space than one sender with a few large attachments. The extension is useful after you've decided to clear a whole sender's mail, as in <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender</a>. It runs in an open Gmail tab in desktop Chrome and moves the selected senders' mail to Trash. To find out what is using your storage, use the size searches above.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Can Gmail show how much storage each folder or sender uses?</p>
+          <p class="faq-a">The Google help pages reviewed for this guide do not describe a per-folder or per-sender size report. Use size searches to find large messages in each location instead.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does mail in Trash and Spam count toward my storage?</p>
+          <p class="faq-a">Yes. Google says Gmail storage includes your Spam and Trash folders until those items are permanently cleared.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does archiving free up storage?</p>
+          <p class="faq-a">No. Archived mail is still stored in your account. Search <code>in:archive</code> to see what is there.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Is deleting from Google's storage manager the same as deleting in Gmail?</p>
+          <p class="faq-a">Not necessarily. Google's storage manager steps end with Permanently delete, while ordinary Gmail deletion moves mail to Trash for up to 30 days. Read the confirmation before you click.</p>
+        </div>
+      </div>
+
+      <p>Source review: we checked these Google help pages on 26 November 2026: search operators (7190), how Google storage works (9312312), managing storage (6558), the storage manager (9776477) and deletion and recovery (7401). This is a documentation review only. We didn't test a live mailbox or take original screenshots. <code>in:trash</code>, <code>in:spam</code> and <code>in:sent</code> aren't listed on Google's operator page. <a href="/blog/">All guides</a>.</p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

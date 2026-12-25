@@ -1,0 +1,70 @@
+{
+  "slug": "gmail-large-email-query-no-results",
+  "state": "draft",
+  "intent_owner": "gmail-large-email-query-no-results",
+  "hub_slug": "gmail-delete-emails-by-size",
+  "target_query": "why does larger search return no results in gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "size:/larger:/smaller: row 'Find emails by their size' with examples size:1000000 and larger:10M; number rule (space or dash separates numbers, dot is decimal); negative-operator caveat 'Gmail identifies matching messages first'; in:anywhere includes Spam and Trash; has: covers Drive files (has:drive).",
+      "review_notes": "Fetched 2026-11-25 via curl text extraction of the article body. Each quoted phrase and example was confirmed verbatim. The page does not document MB or other unit spellings, or how spaced forms like 'larger: 10M' are parsed. The draft labels the spaced-form failure as 'likely', inferred from the documented number-separator rule. Applying the conversation caveat to size searches is the draft's reasoning and is worded as an analogy."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6593?hl=en",
+      "supports": "Spam and Trash 'aren't included in a standard search' by default; searches 'that return no results show related results instead'; offline search covers only emails synced to the device; search chips and the advanced-search Size field exist.",
+      "review_notes": "Fetched 2026-11-25 via curl text extraction. All three statements are confirmed verbatim. The draft's reading that a page of related results can hide a zero-match size search is an interpretation of the related-results statement. The page doesn't say how related results are labelled."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "Personal Gmail attachment limit is 25 MB; Workspace admins set sending and receiving limits; over the limit Gmail 'automatically removes the attachment and adds it as a Google Drive link in the email'.",
+      "review_notes": "Fetched 2026-11-25. Confirmed verbatim. The page does not state a receiving limit for personal accounts, so the draft makes no receive-limit claim. It says only that mail sent from personal Gmail rarely exceeds the size and that other providers may differ."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6558?hl=en",
+      "supports": "Storage is shared across Drive, Gmail and Photos (and WhatsApp backups); Trash and Spam count until cleared; storage updates can take 48-72 hours.",
+      "review_notes": "Fetched 2026-11-25. The draft cites only the shared-storage statement."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages move to Trash and are recoverable for 30 days, then permanently deleted.",
+      "review_notes": "Fetched 2026-11-25. Confirmed."
+    },
+    {
+      "url": "https://gmail.googleblog.com/2012/11/search-for-emails-by-size-and-more-in.html",
+      "supports": "Google's 2012 launch post gives size:5m or larger:5m (lowercase m) as examples for finding emails larger than 5MB.",
+      "review_notes": "Fetched 2026-11-25. This is an archival announcement, cited only to show that Google itself used a lowercase m. Note that it describes size:5m as 'larger than 5MB', which may bear on the sibling draft gmail-larger-smaller-size-difference, where size: semantics are marked undocumented."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "gmail larger: search returns no results",
+    "observation": "A standard web search returned these results. Google's 7190 and 6593 pages. The 2012 Gmail blog post and a 2014 Workspace update (fetched; it notes that the Size option was added to advanced search). A google-apps-manager group thread about the Gmail API ('larger:10mb' returning nothing, and the API skipping Trash unless includeSpamTrash is set). A general 'Gmail search not working' guide (online-tech-tips) and older blog complaints. None gave a size-specific troubleshooting order, or connected empty results to the 25 MB to Drive-link conversion or to Gmail's related-results behavior.",
+    "limitation": "A single standard US web search, not a full Google SERP capture. The forum thread concerns the API, not the web UI, and is not used as evidence. Third-party pages were seen only through search summaries."
+  },
+  "information_gain": "A size-specific troubleshooting order (documented form, then a low baseline, then in:anywhere, then terms added back one at a time, then the storage breakdown). A symptom-to-cause table. Two non-obvious explanations backed by Google's documentation: the 25 MB limit and Drive-link conversion mean high thresholds are often legitimately empty, and Gmail's 'related results' for zero-match searches can make an empty size search look non-empty. The hub (gmail-delete-emails-by-size) and how-to-find-biggest-emails-gmail give recipes but do not troubleshoot empty results.",
+  "overlap_check": "The hub owns the deletion procedure. how-to-find-biggest-emails-gmail owns the threshold-lowering discovery recipe, which is linked rather than repeated. The pending sibling gmail-larger-smaller-size-difference covers operator semantics and threshold testing; this draft doesn't explain the operator differences and links to neither unpublished draft. gmail-find-large-emails-without-attachments is not touched.",
+  "limitations": [
+    "Source and documentation review only. No live Gmail mailbox test was run, and no screenshots are claimed.",
+    "The behavior of undocumented forms (larger:10MB, 'larger: 10M', 'larger:10 M') was not tested. The draft calls them undocumented and the spaced forms 'likely' to fail, an inference from the number-separator rule.",
+    "Whether Gmail labels related results visibly as related was not checked.",
+    "Mobile-app behavior was not reviewed. The FAQ says so explicitly.",
+    "The 2012 blog post is archival and is cited only for the lowercase-m example."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent reviewer should re-read 7190, 6593 and 6584 claim by claim and decide whether the 'likely' wording for spaced forms and the related-results interpretation are acceptable. Ideally they should run larger:10M versus larger:10MB versus 'larger: 10M' in a real mailbox and record assets. Then they record evidence_checked or publish_ready, with their real identity, verified_on and post_sha256, in scripts/content-records.json during a separate promotion."
+}

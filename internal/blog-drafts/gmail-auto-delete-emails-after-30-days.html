@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-auto-delete-emails-after-30-days.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Auto-Delete Gmail Emails After 30 Days | Inbox Cleaner</title>
+  <meta name="description" content="Personal Gmail has no setting to delete mail 30 days after it arrives. Compare the real options: a manual search, an Apps Script timer and Workspace admin rules.">
+  <meta property="og:title" content="How to Auto-Delete Gmail Emails After 30 Days | Inbox Cleaner">
+  <meta property="og:description" content="Personal Gmail has no setting to delete mail 30 days after it arrives. Compare the real options: a manual search, an Apps Script timer and Workspace admin rules.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-auto-delete-emails-after-30-days.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Auto-Delete Gmail Emails After 30 Days",
+    "datePublished": "2026-11-23",
+    "dateModified": "2026-11-23",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Auto-Delete Gmail Emails After 30 Days",
+    "step": [
+      { "@type": "HowToStep", "name": "Test the search in Gmail", "text": "Search Gmail for the exact query the script will use, such as category:promotions older_than:30d -is:starred -is:important, and confirm the results are mail you are willing to trash." },
+      { "@type": "HowToStep", "name": "Create a script project", "text": "Go to script.google.com while signed in to the Gmail account, create a new project and replace the starter code with the script, keeping DRY_RUN set to true." },
+      { "@type": "HowToStep", "name": "Run it once as a dry run", "text": "Select trashOldMail and click Run. Review the authorization prompt, then read the execution log to see which threads would be trashed." },
+      { "@type": "HowToStep", "name": "Switch DRY_RUN off", "text": "When the logged subjects look right, change DRY_RUN to false, save and run it once more. Check Gmail Trash to confirm what moved." },
+      { "@type": "HowToStep", "name": "Add a daily time-driven trigger", "text": "Open Triggers in the left sidebar, click Add Trigger, choose the trashOldMail function, select a time-driven event source with a daily interval, and save." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can a Gmail filter with older_than:30d delete mail when it turns 30 days old?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google describes filters as a way to manage incoming mail. A new message is not 30 days old when it arrives, so an age condition in a filter does not schedule a later deletion." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Gmail delete Trash automatically after 30 days?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google says deleted messages stay in Trash for up to 30 days. That timer starts when a message is moved to Trash, not when it arrived, and it does not touch your inbox or archive." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will the script permanently delete my email?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The script shown here calls moveToTrash, so trashed threads follow Gmail's normal Trash recovery window. Nothing in it calls a permanent-delete method." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop the automatic deletion?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Open the script project, go to Triggers and delete the time-driven trigger. Installable triggers run under the account of the person who created them, so only that account's trigger list needs changing." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a href="/blog/">All guides</a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Auto-Delete Gmail Emails After 30 Days</h1>
+    <p class="blog-meta">Updated November 2026 · 6 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> Personal Gmail has no setting that deletes mail 30 days after it arrives. Filters only act on incoming mail, and the only built-in 30-day timer empties Trash. For a recurring cleanup, either run the search <code>older_than:30d</code> yourself and move the reviewed results to Trash, or schedule a short Google Apps Script that does the same job daily. Google Workspace accounts are different: an administrator can turn on Gmail auto-deletion with a minimum of 30 days.
+      </div>
+
+      <p>“Auto-delete after 30 days” can mean three different things in Gmail, and only one of them is built in for a personal account. Pick the row that matches your goal.</p>
+
+      <h2>Which kind of 30-day deletion do you actually want?</h2>
+
+      <table>
+        <thead>
+          <tr><th>What you want</th><th>Built in?</th><th>Use this</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Deleted mail to disappear for good after 30 days</td><td>Yes, for everyone</td><td>Nothing to set up. Google says deleted mail stays in Trash for up to 30 days. See <a href="../blog/gmail-empty-trash-automatically.html">how Gmail empties Trash automatically</a>.</td></tr>
+          <tr><td>Mail in your inbox or archive to go to Trash once it is 30 days old (personal @gmail.com)</td><td>No</td><td>A manual <code>older_than:30d</code> cleanup, or the Apps Script timer below.</td></tr>
+          <tr><td>Mail older than 30 days removed across a work or school organization</td><td>Yes, admin only</td><td>The Workspace <strong>Email and chat auto-deletion</strong> setting, or Google Vault retention rules.</td></tr>
+          <tr><td>Certain new messages never to stay in the inbox</td><td>Yes</td><td>A filter with <strong>Delete it</strong>. It acts when the message arrives, not 30 days later. See <a href="../blog/gmail-filters-delete-emails-automatically.html">Gmail filters that delete incoming email</a>.</td></tr>
+        </tbody>
+      </table>
+
+      <p>Sources: <a href="https://support.google.com/mail/answer/7401?hl=en">Delete or recover deleted Gmail messages</a>, <a href="https://support.google.com/mail/answer/6579?hl=en">Create rules to filter your emails</a> and <a href="https://support.google.com/a/answer/151128?hl=en">Manage email storage with auto delete settings</a> (Workspace).</p>
+
+      <h2>Why doesn’t a Gmail filter with older_than:30d work?</h2>
+
+      <p>Google describes filters as a way to “manage your incoming mail”. A message is brand new when it arrives, so it never matches <code>older_than:30d</code> at that moment, and the filter does not come back to it a month later. When you create a filter, Gmail may offer to apply it to matching conversations that are already in your mailbox. That is a one-time action on today’s matches, not a schedule.</p>
+
+      <p>The age operator itself works fine in search. Google documents <code>older_than:</code> and <code>newer_than:</code> with <code>d</code> (day), <code>m</code> (month) or <code>y</code> (year) (<a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operators</a>). It just needs something to run it repeatedly.</p>
+
+      <h2>How do I clear mail older than 30 days by hand?</h2>
+
+      <ol class="blog-steps">
+        <li><strong>Search with a narrow scope.</strong> On a computer, search for something like <code>category:promotions older_than:30d</code> rather than <code>older_than:30d</code> on its own, which matches almost your whole mailbox.</li>
+        <li><strong>Review the results.</strong> Open any conversation that looks like a receipt, booking or account notice. Gmail matches messages but shows whole conversations. Google warns, for example, that <code>-is:starred</code> can still return a thread that contains starred messages.</li>
+        <li><strong>Select and move to Trash.</strong> Tick the Select box to select the current page. Click the notification link to select every matching conversation, then click Delete. The <a href="../blog/how-to-select-all-emails-gmail.html">guide to selecting all emails in Gmail</a> explains both steps.</li>
+      </ol>
+
+      <p>Put a monthly reminder in your calendar and this covers most needs without granting any script access. The same review applies to longer cutoffs. <a href="../blog/how-to-delete-emails-older-than-a-year-gmail.html">Deleting Gmail mail older than a year</a> covers <code>older_than:1y</code> and fixed-date searches.</p>
+
+      <h2>How do I make Gmail delete 30-day-old email automatically?</h2>
+
+      <p>Google Apps Script can run a search on a timer and move the results to Trash. It is Google’s own scripting service, the script runs under your account, and the code below is short enough to read before you run it. It adds two checks that a plain search cannot do. It skips any thread whose latest message is newer than 30 days, so a recent reply keeps the whole conversation. It also skips any thread that contains a starred message.</p>
+
+<pre><code>// Settings: change these before turning DRY_RUN off.
+const QUERY = 'category:promotions older_than:30d -is:starred -is:important';
+const DAYS = 30;
+const DRY_RUN = true;   // true = only log what would be trashed
+const PAGE = 100;
+const MAX_SCAN = 500;   // threads examined per run
+
+function trashOldMail() {
+  const cutoff = new Date(Date.now() - DAYS * 24 * 60 * 60 * 1000);
+  const eligible = [];
+  let skipped = 0;
+
+  // Collect first, act afterwards, so paging is not disturbed.
+  for (let start = 0; start &lt; MAX_SCAN; start += PAGE) {
+    const threads = GmailApp.search(QUERY, start, PAGE);
+    if (threads.length === 0) break;
+    for (const thread of threads) {
+      // Skip threads with a reply newer than the cutoff, or any starred message.
+      if (thread.getLastMessageDate() &gt; cutoff || thread.hasStarredMessages()) {
+        skipped++;
+      } else {
+        eligible.push(thread);
+      }
+    }
+  }
+
+  for (const thread of eligible) {
+    if (DRY_RUN) {
+      console.log('Would trash: ' + thread.getFirstMessageSubject());
+    } else {
+      thread.moveToTrash();
+    }
+  }
+  console.log((DRY_RUN ? 'Would trash ' : 'Trashed ') + eligible.length +
+              ' threads; skipped ' + skipped + '.');
+}</code></pre>
+
+      <p>We checked the syntax with Node.js and ran the logic against mock threads (a recent reply, a starred thread and two old threads; only the two old threads were selected). We have not run it against a live Gmail account. Start with <code>DRY_RUN = true</code>.</p>
+
+      <ol class="blog-steps">
+        <li><strong>Test the search in Gmail.</strong> Paste the <code>QUERY</code> value into Gmail search and confirm that the results are mail you are willing to trash. Change it to a label, sender or category that fits your goal.</li>
+        <li><strong>Create a script project.</strong> Go to <a href="https://script.google.com/">script.google.com</a> while signed in to the right Gmail account. Create a new project and replace the starter code with the script.</li>
+        <li><strong>Run it once as a dry run.</strong> Select <code>trashOldMail</code> and click Run. Google asks you to authorize access to your mail. Because this is your own unverified project, you may see a warning that Google hasn’t verified the app. Read the log to see which subjects would be trashed.</li>
+        <li><strong>Switch DRY_RUN off.</strong> When the log looks right, set <code>DRY_RUN = false</code>, save and run again. Open Gmail Trash to check what moved.</li>
+        <li><strong>Add a daily time-driven trigger.</strong> In the left sidebar, click Triggers, then Add Trigger. Choose <code>trashOldMail</code>, pick a time-driven event source with a daily interval, and save.</li>
+      </ol>
+
+      <p>Google’s documentation describes the parts this relies on: <a href="https://developers.google.com/apps-script/reference/gmail/gmail-app">GmailApp.search</a>, <a href="https://developers.google.com/apps-script/reference/gmail/gmail-thread">getLastMessageDate, hasStarredMessages and moveToTrash</a>, and <a href="https://developers.google.com/apps-script/guides/triggers/installable">installable time-driven triggers</a>. Google notes that triggers run under the account that created them, and that if a run fails, Apps Script emails you rather than showing an error on screen.</p>
+
+      <h2>What are the limits of the script approach?</h2>
+
+      <ul>
+        <li><strong>It works on whole threads.</strong> <code>moveToTrash</code> moves the entire conversation. The last-message check is what stops a thread with a recent reply from being trashed.</li>
+        <li><strong>Each run examines up to 500 threads.</strong> A large backlog clears over several days. Clear the backlog by hand first if you want it gone now.</li>
+        <li><strong>Quotas apply.</strong> For personal accounts, Google lists 6 minutes per execution, 90 minutes of trigger runtime per day and 20,000 Gmail read/write operations per day (<a href="https://developers.google.com/apps-script/guides/services/quotas">Apps Script quotas</a>).</li>
+        <li><strong>It has broad access.</strong> The Gmail service uses the full <code>https://mail.google.com/</code> scope. Only run code you have read, in an account you control.</li>
+        <li><strong>Trash still counts toward storage</strong> until Gmail empties it after up to 30 days, or until you empty it yourself.</li>
+      </ul>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>What can a Google Workspace admin set up?</h2>
+
+      <p>On a work or school account, an administrator with the Gmail Settings privilege can open the Admin console and go to Apps → Google Workspace → Gmail → Compliance. The <strong>Email and chat auto-deletion</strong> setting deletes messages older than a set number of days. Google says the minimum is 30. The admin chooses whether messages go to Trash (with 30 more days to recover them) or are deleted permanently. They can also exempt messages that carry specific labels. Google notes that the setting runs on a schedule, so messages may not disappear on the exact day. If one message in a conversation is kept, the whole conversation is kept. For legal or compliance retention, Google recommends <a href="https://support.google.com/vault/answer/2990828?hl=en">Google Vault retention rules</a>, and it advises using one approach or the other, not both. The setting lives in the Admin console, so on a managed account ask your administrator.</p>
+
+      <h2>Where does a sender-based cleaner fit?</h2>
+
+      <p>If the mail you want gone keeps coming from the same few senders, age is the wrong filter. Inbox Cleaner is the Chrome extension this site publishes. It runs in an open Gmail tab in desktop Chrome, ranks senders by email count and moves the senders you select to Trash. It is a one-off cleanup tool, not a scheduler. It does not apply a 30-day cutoff, date range, category or starred-mail exception, so use the Gmail search or script above when age matters. For the manual sender method, see <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Can a Gmail filter with older_than:30d delete mail when it turns 30 days old?</p>
+          <p class="faq-a">No. Google describes filters as a way to manage incoming mail. A new message is not 30 days old when it arrives, so an age condition in a filter does not schedule a later deletion.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does Gmail delete Trash automatically after 30 days?</p>
+          <p class="faq-a">Yes. Google says deleted messages stay in Trash for up to 30 days. That timer starts when a message is moved to Trash, not when it arrived, and it does not touch your inbox or archive.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Will the script permanently delete my email?</p>
+          <p class="faq-a">The script shown here calls moveToTrash, so trashed threads follow Gmail's normal Trash recovery window. Nothing in it calls a permanent-delete method.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">How do I stop the automatic deletion?</p>
+          <p class="faq-a">Open the script project, go to Triggers and delete the time-driven trigger. Installable triggers run under the account of the person who created them, so only that account's trigger list needs changing.</p>
+        </div>
+      </div>
+
+      <p>Source review: Gmail Help (search operators, deletion and recovery, filters), Google Workspace Admin Help (auto-deletion), Google Vault Help (retention) and the Google Apps Script reference (GmailApp, GmailThread, installable triggers, quotas) checked 23 November 2026. The script was syntax-checked and run against mock data only. No live mailbox test, Workspace admin test or original screenshot is claimed.</p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

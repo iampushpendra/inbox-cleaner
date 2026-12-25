@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-cleanup-for-multiple-accounts.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Clean Up Multiple Gmail Accounts | Inbox Cleaner</title>
+  <meta name="description" content="Gmail can't bulk-delete across accounts. Clean each account in turn with the same saved searches, and check the address before every delete.">
+  <meta property="og:title" content="How to Clean Up Multiple Gmail Accounts">
+  <meta property="og:description" content="Gmail can't bulk-delete across accounts. Clean each account in turn with the same saved searches, and check the address before every delete.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-cleanup-for-multiple-accounts.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Clean Up Multiple Gmail Accounts",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Clean Up Multiple Gmail Accounts",
+    "step": [
+      { "@type": "HowToStep", "name": "Write down your searches once", "text": "Before touching any account, list the two or three Gmail searches you want to run in each one, such as category:promotions older_than:1y or from: followed by a newsletter address." },
+      { "@type": "HowToStep", "name": "Switch to the first account", "text": "In Gmail on a computer, select your profile image at the top right and choose the account. Confirm the email address shown there before doing anything else." },
+      { "@type": "HowToStep", "name": "Run one search and review it", "text": "Paste the first search, open a few results and check for anything you need. Narrow the search if something important appears." },
+      { "@type": "HowToStep", "name": "Select every match and delete or archive", "text": "Click the select checkbox, then the banner link that selects all conversations matching the search, and choose Delete or Archive. Deleted mail goes to that account's Trash for 30 days." },
+      { "@type": "HowToStep", "name": "Repeat the list, then switch accounts", "text": "Run the remaining searches in the same account. Then switch to the next account, check the address again and repeat the same list." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does deleting mail in one Gmail account free storage in my other accounts?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google says each Google Account includes up to 15 GB of storage shared across Gmail, Drive and Photos, so each account has its own quota. Cleaning one account does not change another account's usage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I still pull another account's mail into Gmail with Check mail from other accounts?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not as a new setup. Google stopped supporting POP fetching for new users after the first quarter of 2026, and existing users can keep it until January 2027. Google recommends automatic forwarding instead, and messages already synced stay in Gmail." }
+      },
+      {
+        "@type": "Question",
+        "name": "If I forward an old account to my main one, will its old emails move too?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google says Gmail forwards all new messages, except spam. Mail already in the old account stays there, so it still needs its own cleanup." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can someone else clean up my Gmail account for me?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, through mail delegation. Google describes a delegate as someone who can read, send and delete emails in your account. Personal Gmail accounts can add up to 10 delegates, and a delegate can't change your password." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Clean Up Multiple Gmail Accounts</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> Gmail has no single action that cleans several accounts at once. Each account has its own inbox, Trash and storage quota, so on a computer you switch accounts from the profile image at the top right and run the same short list of searches in each one. Check the email address in that corner before every delete, because the action applies only to the account on screen.
+      </div>
+
+      <p>If you have a personal address, an old address and a work or side-project account, the fastest honest approach is a repeatable routine: decide the searches once, then run them account by account. This guide covers that routine, which situations call for forwarding or delegation instead, and the mistakes that happen when several accounts are open together.</p>
+
+      <h2>Why can't Gmail clean all my accounts in one go?</h2>
+      <p>Signing in to several accounts only lets you move between them without signing out. Google's <a href="https://support.google.com/accounts/answer/1721977?hl=en">multiple sign-in help</a> says you switch by selecting your profile image or initial at the top right, and that "your accounts have separate settings." Search, selection and Delete all work inside the account you're viewing.</p>
+      <p>Storage is separate too. Google says <a href="https://support.google.com/googleone/answer/9312312?hl=en">each Google Account includes up to 15 GB of storage</a>, shared across Gmail, Drive and Photos. Clearing your old account does nothing for the one showing a storage warning, so start with the account that's actually full. For storage-specific steps, see <a href="../blog/how-to-free-up-gmail-storage.html">how to free up Gmail storage</a>.</p>
+
+      <h2>Which approach fits my situation?</h2>
+      <div class="blog-table-scroll" role="region" aria-label="Multi-account cleanup options" tabindex="0">
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col">Your situation</th><th scope="col">What to use</th><th scope="col">What it won't do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Two or more Gmail accounts you still use</td><td>Multiple sign-in, then the same searches in each account</td><td>Run one delete across accounts</td></tr>
+            <tr><td>An old Gmail address you want to stop checking</td><td>Clean it once, then set <a href="https://support.google.com/mail/answer/10957?hl=en">automatic forwarding</a> to your main account</td><td>Move existing mail; Google says it forwards all new messages, except spam</td></tr>
+            <tr><td>A non-Gmail account pulled in with "Check mail from other accounts"</td><td>Forwarding from the other provider, or the Gmail mobile app over IMAP</td><td>New POP setups; Google's <a href="https://support.google.com/mail/answer/16604719?hl=en">Gmailify and POP notice</a> ends support for existing users in January 2027</td></tr>
+            <tr><td>A family member's or assistant-managed account</td><td><a href="https://support.google.com/mail/answer/138350?hl=en">Mail delegation</a>; a delegate can read, send and delete emails</td><td>Let the delegate change the password</td></tr>
+            <tr><td>One account is full, the others aren't</td><td>Clean only the full account and recheck its storage</td><td>Free space by cleaning a different account</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How do I clean each account with the same routine?</h2>
+      <p>Writing the searches down first keeps every account consistent and stops you improvising in the wrong one. These steps are for Gmail on a computer.</p>
+      <ol class="blog-steps">
+        <li><strong>Write down your searches once.</strong> Pick two or three, for example <code>category:promotions older_than:1y</code>, <code>category:social older_than:6m</code> and <code>larger:10M older_than:2y</code>. All of these operators are in Google's <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search reference</a>; <code>category:</code> only applies if you use inbox categories.</li>
+        <li><strong>Switch to the first account.</strong> Select your profile image at the top right, choose the account and read the email address before going further.</li>
+        <li><strong>Run one search and review it.</strong> Open a handful of results. If a receipt, a reply or anything you need shows up, narrow the search before acting.</li>
+        <li><strong>Select every match and delete or archive.</strong> Click the select checkbox, then the banner link that selects all conversations matching the search. Without that banner you only select the current page; <a href="../blog/how-to-select-all-emails-gmail.html">selecting all emails in Gmail</a> explains the difference. If you might need the mail later, archive it instead; <a href="../blog/gmail-archive-vs-delete.html">archive vs delete in Gmail</a> covers the trade-off.</li>
+        <li><strong>Repeat the list, then switch accounts.</strong> Finish the remaining searches, switch to the next account, check the address again and run the same list.</li>
+      </ol>
+      <p>Deleted mail goes to that account's Trash. Google says you can <a href="https://support.google.com/mail/answer/7401?hl=en">recover it for up to 30 days</a>, after which it is permanently deleted. Each account's Trash is separate, so restore from the account the mail came from.</p>
+      <p>One caveat for the age and exclusion searches: Gmail matches messages first, then shows whole conversations. Google notes that with negative operators, "conversations with excluded criteria may still appear." Review threads before deleting, especially in a work account. If you need more search recipes, see <a href="../blog/gmail-search-operators-to-find-old-emails.html">Gmail search operators for old emails</a>.</p>
+
+      <h2>What goes wrong when several accounts are open?</h2>
+      <ul>
+        <li><strong>Acting in the wrong tab.</strong> Two Gmail tabs for different accounts look almost identical. Close every Gmail tab except the account you're cleaning, or check the top-right address each time you come back to a tab.</li>
+        <li><strong>Assuming settings carry over.</strong> Filters, forwarding and other Gmail settings belong to each account. Google also warns that when it "can't tell which account you're using," it may apply settings from your default account, which is usually the one you signed in with first.</li>
+        <li><strong>Reusing a sender list from another account.</strong> Senders differ between a personal and a work address. Decide sender-by-sender cleanup per account, using <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a> for the native method.</li>
+        <li><strong>Mixing Chrome profiles.</strong> Google says Chrome profiles keep bookmarks, history, passwords and other settings separate. If you keep each account in its own profile, open that profile before cleaning and confirm any extension you rely on appears under Manage extensions there.</li>
+      </ul>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Where does Inbox Cleaner fit with several accounts?</h2>
+      <p>Inbox Cleaner, which publishes this guide, is a Chrome extension that groups the mail in an open Gmail tab by sender and moves the senders you select to Trash. It works on one account at a time, in desktop Chrome, inside a Gmail tab that is already open. It doesn't connect to several mailboxes or clean them together.</p>
+      <p>To use it across accounts, keep only the Gmail tab for the account you're cleaning open, confirm the address at the top right, and run a fresh scan after you switch accounts so the sender list you act on came from that account. Sender counts are email counts, not storage size. The sender-wide action can't keep starred mail or limit itself to a date range or category, so use the native searches above when those exceptions matter.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does deleting mail in one Gmail account free storage in my other accounts?</p>
+          <p class="faq-a">No. Google says each Google Account includes up to 15 GB of storage shared across Gmail, Drive and Photos, so each account has its own quota. Cleaning one account does not change another account's usage.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I still pull another account's mail into Gmail with Check mail from other accounts?</p>
+          <p class="faq-a">Not as a new setup. Google stopped supporting POP fetching for new users after the first quarter of 2026, and existing users can keep it until January 2027. Google recommends automatic forwarding instead, and messages already synced stay in Gmail.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">If I forward an old account to my main one, will its old emails move too?</p>
+          <p class="faq-a">No. Google says Gmail forwards all new messages, except spam. Mail already in the old account stays there, so it still needs its own cleanup.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can someone else clean up my Gmail account for me?</p>
+          <p class="faq-a">Yes, through mail delegation. Google describes a delegate as someone who can read, send and delete emails in your account. Personal Gmail accounts can add up to 10 delegates, and a delegate can't change your password.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

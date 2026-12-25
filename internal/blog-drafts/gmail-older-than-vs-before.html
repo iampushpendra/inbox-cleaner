@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-older-than-vs-before.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail older_than vs before: Rolling Age or Fixed Date? | Inbox Cleaner</title>
+  <meta name="description" content="In Gmail, older_than:1y is a rolling age that moves every day; before:2025/11/25 is a fixed date that never moves. Dated examples and a check to compare them.">
+  <meta property="og:title" content="Gmail older_than vs before: Rolling Age or Fixed Date? | Inbox Cleaner">
+  <meta property="og:description" content="In Gmail, older_than:1y is a rolling age that moves every day; before:2025/11/25 is a fixed date that never moves. Dated examples and a check to compare them.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-older-than-vs-before.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Gmail older_than vs before: Rolling Age or Fixed Date?",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Gmail older_than vs before: Rolling Age or Fixed Date?",
+    "step": [
+      { "@type": "HowToStep", "name": "Run the rolling search", "text": "In Gmail on a computer, search older_than:1y and note the date of the newest result." },
+      { "@type": "HowToStep", "name": "Run the fixed search", "text": "Search before: with today's date one year back, for example before:2025/11/25 on 25 November 2026, and note the date of the newest result." },
+      { "@type": "HowToStep", "name": "Look at the edge", "text": "Search a two-day window around that date, such as after:2025/11/24 before:2025/11/26, to see which messages fall near the cutoff in each search." },
+      { "@type": "HowToStep", "name": "Pick and write down the query", "text": "Use the search whose edge you have checked. If you need the same set later, save the fixed before: date rather than older_than." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are older: and older_than: the same thing in Gmail?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google lists older: and newer: in the same row as before: and after:, which take a date such as older:2025/11/25. older_than: and newer_than: take an age with a d, m or y unit, such as older_than:1y." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does before: include the date I type?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Gmail Help does not say. Google's Gmail API guide uses after:2014/01/01 before:2014/02/01 to mean all of January 2014, which treats the before: date as the first day left out. Check the boundary day in your own mailbox when it matters." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does older_than:1m mean 30 days or one calendar month?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google documents m as month but does not say how it is counted. If the exact day matters, use days, such as older_than:30d, or a fixed before: date." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use both operators in one search?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. A space between conditions means both must match, so older_than:1y before:2024/01/01 returns mail that satisfies both, which in practice is the stricter of the two cutoffs." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Search</span>
+    <h1 class="blog-h1">Gmail older_than vs before: Rolling Age or Fixed Date?</h1>
+    <p class="blog-meta">Updated November 2026 · 4 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> In Gmail, <code>older_than:</code> searches by age and <code>before:</code> searches by date. <code>older_than:1y</code> means "more than a year old today", so its cutoff moves forward every day. <code>before:2025/11/25</code> means "before 25 November 2025" and returns the same mail whenever you run it. Use <code>older_than</code> for a routine "clear anything stale" search. Use <code>before</code> when you need a cutoff you can repeat, write down or explain later.
+      </div>
+
+      <p>Both operators come from Google's <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operators reference</a>. It describes <code>older_than:</code> and <code>newer_than:</code> as searching for mail "older or newer than a time period" with <code>d</code>, <code>m</code> or <code>y</code> units. <code>before:</code> and <code>after:</code> are for mail "received during a certain time period" and take a date such as <code>2004/04/16</code> or <code>04/16/2004</code>. This page compares them with dated examples. To run the cleanup itself, see <a href="../blog/how-to-delete-emails-older-than-a-year-gmail.html">how to delete emails older than a year in Gmail</a>.</p>
+
+      <h2>What changes when you run the same search on different days?</h2>
+      <p>The examples below assume today is 25 November 2026. The "roughly before" column is an approximation. Google does not document the exact time of day, the rounding or the time zone <code>older_than:</code> uses to work out its cutoff.</p>
+      <table>
+        <thead>
+          <tr><th>Query</th><th>Run on 25 Nov 2026</th><th>Run on 1 Mar 2027</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>older_than:1y</code></td><td>Roughly before 25 Nov 2025</td><td>Roughly before 1 Mar 2026. About three more months of mail now match.</td></tr>
+          <tr><td><code>before:2025/11/25</code></td><td>Before 25 Nov 2025</td><td>Still before 25 Nov 2025. Only mail you have deleted or moved since changes the result.</td></tr>
+          <tr><td><code>older_than:6m</code></td><td>Roughly before 25 May 2026</td><td>Roughly before 1 Sep 2026</td></tr>
+          <tr><td><code>older_than:90d</code></td><td>Roughly before 27 Aug 2026</td><td>Roughly before 1 Dec 2026</td></tr>
+        </tbody>
+      </table>
+      <p>That drift is the whole difference. A rolling search suits a habit such as "every month, clear Promotions older than six months". A fixed date suits a one-off job, such as "remove everything from before I changed jobs". It also suits the case where someone may later ask exactly what you deleted.</p>
+
+      <h2>Which one should I use for my task?</h2>
+      <table>
+        <thead>
+          <tr><th>You want to</th><th>Use</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Repeat a cleanup on a schedule</td><td><code>older_than</code></td><td><code>category:promotions older_than:6m</code></td></tr>
+          <tr><td>Delete everything before a known event</td><td><code>before</code></td><td><code>before:2024/07/01</code></td></tr>
+          <tr><td>Keep a record of exactly what was removed</td><td><code>before</code></td><td>Write down <code>from:billing@example.com before:2025/01/01</code> with the date you ran it</td></tr>
+          <tr><td>Target a bounded period</td><td><code>after</code> + <code>before</code></td><td><code>after:2024/01/01 before:2025/01/01</code></td></tr>
+          <tr><td>Keep recent mail but clear an age band</td><td><code>older_than</code> + <code>newer_than</code></td><td><code>older_than:1y newer_than:3y</code></td></tr>
+          <tr><td>Be precise to the day</td><td><code>before</code>, or days instead of months</td><td><code>older_than:30d</code> rather than <code>older_than:1m</code></td></tr>
+        </tbody>
+      </table>
+      <p>The sender address is a placeholder. For bounded periods, <a href="../blog/how-to-delete-old-emails-gmail.html">how to delete old emails in Gmail by date or age</a> covers more recipes. The quick list of age recipes is in <a href="../blog/gmail-search-operators-to-find-old-emails.html">Gmail search operators for reviewing old emails</a>.</p>
+
+      <h2>How do I check where each cutoff actually falls?</h2>
+      <p>Neither operator's boundary is fully documented. The search reference does not say whether <code>before:</code> includes the date you type, or which time zone applies. Google's <a href="https://developers.google.com/workspace/gmail/api/guides/filtering">Gmail API search guide</a> does give one useful example: <code>after:2014/01/01 before:2014/02/01</code> means January 2014, which treats the <code>before:</code> date as the first day left out. The same guide says dates are read as midnight in the PST time zone. That page documents the API, not the search box, so test the edge yourself if it matters.</p>
+      <ol class="blog-steps">
+        <li><strong>Run the rolling search.</strong> In Gmail on a computer, search <code>older_than:1y</code> and note the date of the newest result.</li>
+        <li><strong>Run the fixed search.</strong> Search <code>before:</code> with today's date one year back, for example <code>before:2025/11/25</code> on 25 November 2026, and note the newest result.</li>
+        <li><strong>Look at the edge.</strong> Search a two-day window around that date, such as <code>after:2025/11/24 before:2025/11/26</code>, to see which messages sit near the cutoff in each search.</li>
+        <li><strong>Pick and write down the query.</strong> Use the search whose edge you have checked. If you will need the same set again later, save the fixed <code>before:</code> date, not <code>older_than</code>.</li>
+      </ol>
+      <p>Expect small differences between the two newest results. A message from late on the boundary day can land on either side.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Why does an old-mail search show a recent date?</h2>
+      <p>Both operators match messages, but Gmail shows conversations. Google explains that Gmail "identifies matching messages first". Take a conversation that began in 2023 and got a reply last week. It can appear for <code>before:2025/01/01</code> or <code>older_than:1y</code> showing last week's date, and deleting the conversation removes the reply too. Open conversations like this before you act. Once the results are right, <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail</a> covers selecting past the first page. Deleted mail goes to Trash and, per <a href="https://support.google.com/mail/answer/7401?hl=en">Gmail's delete and recover help</a>, can be recovered for up to 30 days.</p>
+
+      <h2>When is neither operator the right tool?</h2>
+      <p>Sometimes age is not the real goal, and you just want a few high-volume senders gone. Inbox Cleaner runs in an open Gmail tab in desktop Chrome, groups mail by sender and moves the selected senders' emails to Trash. That action covers all of a sender's mail. It does not keep an <code>older_than</code> or <code>before</code> cutoff, so recent mail from that sender goes too. Its counts are email counts, not storage size. If the date matters, stay with the native search. For the sender-only route, see <a href="../blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender in Gmail</a>.</p>
+
+      <p>Source review: checked on 25 November 2026 against Gmail Help (search operators; deleting and recovering messages) and the Gmail API search guide. Roughly-before dates for <code>older_than</code> are calculated from today's date, not observed in a mailbox. Google does not document the exact cutoff, rounding or time zone for <code>older_than</code>, or whether <code>before:</code> includes its date in the search box. The steps cover Gmail on a computer. No live mailbox test or original screenshot is claimed. <a href="/blog/">All guides</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Are older: and older_than: the same thing in Gmail?</p>
+          <p class="faq-a">No. Google lists <code>older:</code> and <code>newer:</code> in the same row as <code>before:</code> and <code>after:</code>, which take a date such as <code>older:2025/11/25</code>. <code>older_than:</code> and <code>newer_than:</code> take an age with a d, m or y unit, such as <code>older_than:1y</code>.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does before: include the date I type?</p>
+          <p class="faq-a">Gmail Help does not say. Google's Gmail API guide uses <code>after:2014/01/01 before:2014/02/01</code> to mean all of January 2014, which treats the <code>before:</code> date as the first day left out. Check the boundary day in your own mailbox when it matters.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does older_than:1m mean 30 days or one calendar month?</p>
+          <p class="faq-a">Google documents m as month but does not say how it is counted. If the exact day matters, use days, such as <code>older_than:30d</code>, or a fixed <code>before:</code> date.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I use both operators in one search?</p>
+          <p class="faq-a">Yes. A space between conditions means both must match, so <code>older_than:1y before:2024/01/01</code> returns mail that satisfies both, which in practice is the stricter of the two cutoffs.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

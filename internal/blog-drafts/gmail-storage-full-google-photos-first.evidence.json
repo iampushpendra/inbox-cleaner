@@ -1,0 +1,93 @@
+{
+  "slug": "gmail-storage-full-google-photos-first",
+  "state": "draft",
+  "intent_owner": "gmail-storage-full-google-photos-first",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "should i delete gmail emails or google photos to free storage",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-27",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/9312312?hl=en",
+      "supports": "Shared quota across Gmail, Drive and Photos; counts 'Gmail messages and attachments, which includes your Spam and Trash folders', 'Files in Google Drive', 'Original quality photos and videos backed up to Google Photos'; Storage saver/Express count if backed up after June 1, 2021; 'normally takes up to 48–72 hours' to update. WhatsApp backups on Android and Android backup data count (per 2026-11-26 fetch recorded in gmail-15gb-storage-explained.evidence.json). Links to drive.google.com/settings/storage as 'how you use your storage'.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent (HTTP 200). Supports intro paragraph, 48–72 hour step, breakdown URL in step 1. The Backups table row relies on the 2026-11-26 fetch of the same page, not re-quoted today; reviewer should confirm."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6558?hl=en",
+      "supports": "'If your account reaches its storage limit, critical services like Gmail stop.' 'You can't send or receive emails.' 'Messages sent to you go back to the sender.' Page body is canonical article 6374270.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. Supports the 'Does deleting photos free space for Gmail?' section. 'Only the files you own count toward your Google storage' (Drive section) comes from the 2026-11-26 fetch of this page recorded in gmail-15gb-storage-explained.evidence.json; not re-quoted today."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9776477?hl=en",
+      "supports": "Google One Storage Manager at one.google.com/storage/management; 'Clean up suggested items' / 'Clean up by service'; delete button for files is 'Permanently delete'; for Photos the button is 'Move to trash'.",
+      "review_notes": "Fetched 2026-11-27 (Computer variant). Supports step 1 link, Drive section 'Permanently delete' sentence and FAQ 4. The page does not name categories like 'large items'; the article does not claim specific categories."
+    },
+    {
+      "url": "https://support.google.com/photos/answer/6128858?hl=en",
+      "supports": "'Items you delete from Google Photos are also removed from: Android devices, iPhones, and iPads with Google Photos installed and backup turned on.' Backed-up deleted items stay in trash 30 days. 'Photos and videos that were permanently deleted can't be restored.'",
+      "review_notes": "Fetched 2026-11-27; the fetched variant was Android. Supports Photos bullets 1–2 and FAQ 3. The page does not say whether Photos trash counts toward storage, so the article makes no claim either way. Reviewer should check iPhone/computer variants give the same 30-day figure."
+    },
+    {
+      "url": "https://support.google.com/photos/answer/6220791?hl=en",
+      "supports": "'Photos and videos backed up in Storage saver count toward your Google Account storage'; Original quality counts; pre-June 1, 2021 Storage saver/Express exempt. Convert path: photos.google.com Settings → Manage storage → Recover storage → 'Convert existing photos & videos to Storage saver'. 'You can only recover storage once a day.' Storage saver resizes videos above 1080p. Setting absent with unlimited Photos storage; some items not eligible.",
+      "review_notes": "Fetched 2026-11-27 (Computer variant). Supports Photos bullets 3–4 and FAQ 2. Page does not state reversibility or whether originals are retained; article says the page doesn't say it can be undone and advises downloading originals."
+    },
+    {
+      "url": "https://support.google.com/drive/answer/2375102?hl=en",
+      "supports": "'Files you move to the Trash are deleted forever after 30 days.' 'Files in your Trash still count towards your storage until they are permanently deleted.' Empty trash deletes forever.",
+      "review_notes": "Fetched 2026-11-27 (Computer variant). Supports Drive section and step 5."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Gmail search operators including larger: and has:attachment.",
+      "review_notes": "Not re-fetched in this run; relied on earlier drafts' fetches (e.g. how-to-check-whats-using-gmail-storage, 2026-11-26). Reviewer should re-open."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted Gmail messages stay in Trash up to 30 days, then are permanently deleted.",
+      "review_notes": "Not re-fetched in this run; relied on 2026-11-25 fetch recorded in delete-emails-from-specific-date-range-gmail.evidence.json. Reviewer should re-open."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-27",
+    "query": "should i delete gmail emails or google photos to free storage",
+    "results_reviewed": [
+      "Google Help 'How your Google storage works' (9312312, multiple subdomains)",
+      "Google Help 'Manage your storage in Drive, Gmail & Photos' (6374270)",
+      "popsci.com 'How to clear space in your Google for free'",
+      "zapier.com 'manage google storage'",
+      "macpaw.com 'free up gmail storage'",
+      "yahoo.com 'Google storage can fill up fast'"
+    ],
+    "observation": "Results are generic 'free up Google storage' guides or Google's reference pages; none frames the choice as a decision by breakdown share with the 'can free at most what the service uses' bound. The search tool's summary stated that Storage saver photos don't count against the limit, which contradicts Google's current Photos help (Storage saver backups since June 1, 2021 count). Third-party pages were seen as titles only and not read.",
+    "limitation": "One standard US web search; third-party articles were not opened, so the outdated-claim observation rests on the search summary, not on named pages."
+  },
+  "information_gain": "A breakdown-to-action decision table (Photos / Drive / Gmail / Backups / even / plenty of space) with the bound that deleting a service frees at most what it uses, an illustrative worked example, and the service-specific deletion consequences readers miss when switching from Gmail to Photos or Drive: Photos deletion propagates to synced devices, Storage saver still counts (correcting outdated summaries), the once-a-day Recover storage conversion with unstated reversibility, and Storage Manager's Permanently delete for Gmail/Drive versus Gmail's 30-day Trash.",
+  "overlap_check": "Hub gmail-mailbox-full-cant-receive-emails focuses on restoring delivery and links out here for the service choice. Published how-to-free-up-gmail-storage and gmail-storage-upgrade-vs-cleanup say to check Drive/Photos first in one sentence but give no Photos/Drive procedure or decision table. Pending draft how-to-check-whats-using-gmail-storage owns locating space inside Gmail; this draft only mentions one Gmail size search and links to published size guides. Pending gmail-15gb-storage-explained owns the full counts table; this draft cites only the counts needed for the decision. Reviewer should confirm the Storage saver FAQ does not duplicate gmail-15gb-storage-explained excessively.",
+  "limitations": [
+    "Documentation and source review only. No live Google account, Photos or Drive test and no screenshots.",
+    "Google pages were read via a web-fetch subagent; quotes come from its report. Photos deletion page fetched in its Android variant.",
+    "Gmail Help 7190 and 7401, the Backups row (9312312) and 'only files you own count' (6558) rely on fetches from 2026-11-25/26 recorded in other draft evidence files, not re-quoted today.",
+    "Decision-table thresholds and the worked example are illustrative rules of thumb, labelled as such, not Google guidance.",
+    "Photos Recover storage reversibility is not documented by Google; the article says so rather than asserting either way.",
+    "Whether Photos trash counts toward storage is not stated in the fetched help; the article avoids the claim.",
+    "Extension paragraph limited to long-standing behaviour (open Gmail tab in desktop Chrome, groups by sender, moves to Trash, counts not bytes, no date/starred filters); no 3.4.0-specific claims."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-storage-upgrade-vs-cleanup.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "edde56f77f5810beff715b0a4dadf63717c7f3ed6a89b3a61b087b66bbb173d3",
+  "structural_check": "content_gate.check_post on the draft path passed on 2026-11-27 (basic structure/facts only; not readiness).",
+  "review_needed": "Independent substantive reviewer should re-open each Google source claim (especially Photos device-sync deletion across platform variants, Recover storage conditions, Storage Manager button labels, 7190 and 7401), confirm overlap with pending gmail-15gb-storage-explained and how-to-check-whats-using-gmail-storage is acceptable, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

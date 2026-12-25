@@ -1,0 +1,80 @@
+{
+  "slug": "how-to-find-duplicate-emails-gmail",
+  "state": "draft",
+  "intent_owner": "how-to-find-duplicate-emails-gmail",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to find and delete duplicate emails in gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-28",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "rfc822msgid: 'Find emails with a specific message-id header', example rfc822msgid:200503292@example.com; subject:, from:, in:anywhere ('includes emails in Spam and Trash'), has:attachment, larger:10M, exact-phrase quotes; Tips caveat that Gmail 'identifies matching messages first' so conversations with excluded criteria may still appear. No mention of duplicates.",
+      "review_notes": "Fetched 2026-11-27/28 via web-fetch subagent; quotes come from its report. older_than:30d is used in the article but the older_than row was not re-quoted in this fetch (it was quoted in the 2026-11-25 sent-mail evidence fetch); reviewer should re-confirm. Whether rfc822msgid: values must omit angle brackets is not stated; the article only says to match the form of Google's example."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Delete a single message in a conversation: open the message, next to Reply click More, Delete this message. Deleted mail moves to Trash; recoverable up to 30 days; after 30 days permanently deleted. Select-all-conversations notification link.",
+      "review_notes": "Fetched 2026-11-27/28 via web-fetch subagent. Page does not discuss duplicates."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Conversation view groups replies; turn off via Settings, See all settings, Conversation View section, Conversation view off, Save Changes.",
+      "review_notes": "Fetched 2026-11-27/28 via web-fetch subagent. Page also says conversations split when the subject changes or exceed 100 emails; not used."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/29436?hl=en",
+      "supports": "Show original: open the email, next to Reply click More, Show original; the full header shows in a new window; Copy to clipboard.",
+      "review_notes": "Fetched 2026-11-27/28 via web-fetch subagent. The page does NOT mention Message-ID by name. The article's statement that the Show original window has a value labelled 'Message ID' is based on general knowledge of Gmail's Show original summary, not this source; reviewer must confirm in a mailbox or reword to 'find the Message-ID: line in the header'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/21289?hl=en",
+      "supports": "Importing from another account via POP; recommendation to keep Gmail's copy when POP is enabled. Page does not mention duplicates or re-importing.",
+      "review_notes": "Fetched 2026-11-27/28 via web-fetch subagent. Cited only for the negative claim that Google's import help does not describe duplicate handling. Page notes upcoming changes to Gmailify and POP support. A POP help URL (answer/7104) returned 404 and is not cited."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-27",
+    "query": "how to find and delete duplicate emails in gmail",
+    "results_reviewed": [
+      "discussions.apple.com thread 252643653 (Apple Mail duplicates, title)",
+      "recoverytools.com/blog/remove-duplicate-emails-gmail (title)",
+      "systoolsgroup.com/how-to/remove-duplicate-emails-in-gmail (title)",
+      "bitrecover.com/blog/remove-duplicate-emails-in-gmail (title)",
+      "help.zoho.com duplicate emails after Gmail migrations (title)",
+      "dev.to how to stop duplicate emails in gmail categories (title)",
+      "support.mozilla.org Thunderbird duplicate threads (titles)",
+      "smallbusiness.chron.com Gmail contacts duplicates (title, different intent)"
+    ],
+    "observation": "Per the search tool's summary, top results are vendor blogs selling dedupe tools plus Apple/Thunderbird forum threads; they agree Gmail has no built-in remover and suggest subject/sender/date searches. None in the summary uses the rfc822msgid: operator to confirm true copies or warns about conversation-level deletion removing the original.",
+    "limitation": "One standard US web search; no competitor page opened in full; observation rests on titles and the tool summary. No competitor named or linked in the article."
+  },
+  "information_gain": "A cause-triage table separating true copies (shared Message-ID) from repeated sends and conversation-view grouping, and a reproducible Message-ID check (Show original, then rfc822msgid: search, read the result count) that confirms a copy before deleting only that message, with the conversation-level deletion caveat. Plus honest bulk-import options instead of a vendor pitch.",
+  "overlap_check": "No published guide or unpublished draft mentions duplicates or rfc822msgid (grep of docs/blog and internal/blog-drafts on 2026-11-28). Hub delete-all-emails-from-one-sender-gmail owns sender-wide deletion; this draft links to it for repeated-sender mail rather than repeating steps. how-to-select-all-emails-gmail and gmail-search-operators-to-find-old-emails are linked for select-all and age operators.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test and no screenshots.",
+    "Google's Show original help does not name Message-ID; the 'value labelled Message ID' wording needs mailbox confirmation or rewording.",
+    "That two messages sharing a Message-ID both appear as separate search results in Gmail (rather than being merged) is not documented by Google; the article's 2+ results reading should be confirmed in a test mailbox, ideally with a deliberate double import.",
+    "Attributing duplicates to double imports/fetches and repeated notifications to the sender sending twice is reasoned from how Message-ID works, not stated by Google.",
+    "The claim that text-only copies rarely matter much for storage is a general judgement without a Google source; reviewer may soften or remove.",
+    "Third-party dedupe tools were not reviewed; the article says so and names none.",
+    "Only computer versions of Gmail Help were read; mobile apps not covered.",
+    "Google pages were read through a web-fetch subagent; quotes come from its report.",
+    "Extension paragraph is limited to long-standing behaviour in scripts/product-facts.json (open Gmail tab in desktop Chrome, groups by sender, moves to Trash, conversation counts not bytes); no 3.4.0-specific claims. Store listing is 3.2.1."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/how-to-permanently-delete-gmail-emails.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "bf8ae6cffb011e523bec2d0b51f30ee36a3a730dcc3e475f39950a03d232e78c",
+  "review_needed": "An independent reviewer should re-open each Google source, confirm the older_than row and Show original Message ID labelling, ideally test rfc822msgid: on a deliberately duplicated message in a test mailbox (saving assets if it is to count as live_mailbox), then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

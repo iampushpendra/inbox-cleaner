@@ -1,0 +1,89 @@
+{
+  "slug": "gmail-apps-script-delete-old-emails",
+  "state": "draft",
+  "intent_owner": "gmail-apps-script-delete-old-emails",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "how to use gmail apps script to delete old emails",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-23",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "older_than:/newer_than: 'Search for emails older or newer than a time period. Use d (day), m (month), or y (year).' Negative-operator caveat quoted verbatim in the article: 'Gmail can find an entire conversation if it contains at least one unstarred message, even if other emails in that same conversation are starred.'",
+      "review_notes": "Fetched 2026-11-23 with curl and parsed to text. Both the unit list and the -is:starred quotation confirmed verbatim."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages move to Trash; 'Up to 30 days after deletion' they can be found and recovered; after 30 days the message is permanently deleted.",
+      "review_notes": "Fetched 2026-11-23 with curl. Confirmed the 30-day Trash wording used in the quick answer, FAQ and limits section."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/reference/gmail/gmail-app",
+      "supports": "search(query, start, max) returns GmailThread[]; unpaged thread calls 'will fail when the size of all threads is too large for the system to handle', advising paged ranges; methods require the https://mail.google.com/ scope.",
+      "review_notes": "Fetched 2026-11-23 with curl. Confirmed the signature, the paging warning (quoted in the article) and the scope. No documented maximum for 'max' was found; the article claims none and the script uses pages of 100."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/reference/gmail/gmail-thread",
+      "supports": "getLastMessageDate() 'Gets the date of this thread's most recent message'; hasStarredMessages(); getFirstMessageSubject(); getMessages(); moveToTrash() 'Moves this thread to the trash'.",
+      "review_notes": "Fetched 2026-11-23 with curl. Each thread method called by the script confirmed present with the described behaviour."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/reference/gmail/gmail-message",
+      "supports": "getDate() 'Gets the date and time of this message'; isStarred(); isInTrash(); getSubject(); moveToTrash() 'Moves the message to the trash'.",
+      "review_notes": "Fetched 2026-11-23 with curl. Confirmed every message-level method the message mode uses."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/guides/properties",
+      "supports": "Properties service stores string key-value data scoped to script, user or document; getUserProperties() is specific to the current user; getProperty/setProperty.",
+      "review_notes": "Fetched 2026-11-23 with curl. Supports storing the resume offset in user properties."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/guides/services/quotas",
+      "supports": "Consumer vs Workspace: Script runtime 6 min/execution (both); Triggers total runtime 90 min/day vs 6 hr/day; Email read/write (excluding send) 20,000/day vs 50,000/day; 'All limits are subject to elimination, reduction, or change at any time, without notice.'",
+      "review_notes": "Fetched 2026-11-23 with curl and read directly from the quota table text. All four figures and the change-without-notice caveat quoted in the article match."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/guides/triggers/installable",
+      "supports": "Installable triggers support time-driven (clock) events; 'Installable triggers always run under the account of the person who created them'; on failure 'no error message appears on your screen' and Apps Script sends a failure-summary email.",
+      "review_notes": "Fetched 2026-11-23 with curl. Confirmed both quoted sentences. The article describes the editor path as Triggers > Add Trigger > time-driven event source without naming specific interval menu labels, which were not verified in the UI."
+    },
+    {
+      "url": "https://developers.google.com/apps-script/guides/services/authorization",
+      "supports": "Scripts using sensitive scopes: 'Users attempting to authorize such apps may see a warning screen saying the app is unverified by Google'; revoke via Google Account Security > Your connections to third-party apps & services > See all connections > select the script.",
+      "review_notes": "Fetched 2026-11-23 with curl. Confirmed the hedged unverified-app wording and the revoke-access path used in the FAQ (article paraphrases the path without exact button labels)."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-23",
+    "query": "how to use gmail apps script to delete old emails",
+    "observation": "Results are dominated by GitHub gists and repositories of label- or query-based purge scripts, labnol.org posts on bulk-delete and auto-purge scripts, a DEV Community 'email bankruptcy' Apps Script post and a personal blog post. Per the search summary, common scripts trash every thread returned by a label/age query on a timer; some add -is:starred/-is:important to the query, and one notes hitting the execution-time limit.",
+    "limitation": "One standard US web search; characterisation rests on titles and the search tool's summary. Third-party pages were not opened, and the article does not name or compare them."
+  },
+  "information_gain": "Explains why query-only purge scripts are unsafe (search matches messages but moveToTrash acts on whole threads; Google's own -is:starred caveat), and provides a dry-run-first script with two documented modes in a decision table: thread mode keeps any conversation with a recent reply or starred message; message mode trims only old unstarred messages inside kept conversations. It also solves the backlog problem the common scripts hit: a self-imposed time budget under the 6-minute limit, an offset persisted in user properties per mode/query that only advances past threads still listed, and a design where a stale offset can only delay, never widen, deletion. A native-search vs script table states when not to use a script.",
+  "overlap_check": "Hub how-to-delete-emails-older-than-a-year-gmail covers manual older_than:1y selection and is linked for one-off cleanups; gmail-search-operators-to-find-old-emails, how-to-select-all-emails-gmail, gmail-empty-trash-automatically and delete-all-emails-from-one-sender-gmail are linked rather than repeated. IMPORTANT for the reviewer: the unpublished draft gmail-auto-delete-emails-after-30-days (drafted the same day) embeds a simpler thread-only Apps Script with a 500-thread scan cap. Its own evidence lists the cap's skipped-thread starvation as a limitation, and this article's resumable offset solves it. To avoid two competing script versions, consider trimming that draft's script section to a short summary that links here (its distinct value is the 30-day decision table and the Workspace admin path). gmail-cleaner-without-oauth (unpublished draft) mentions Apps Script only for authorization and does not overlap.",
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/gmail-empty-trash-automatically.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox, Apps Script deployment, authorization screen or trigger run was tested, and no screenshots exist.",
+    "The script was checked with `node --check` and executed against a mocked GmailApp/PropertiesService (9 fake threads: recent reply, starred, mixed old+starred, multi-message old, single old, non-matching recent; page size 2; runs split at 1 page per run to exercise resume). Thread and message modes trashed exactly the expected items and split runs matched full runs. The mock was not saved as an asset; it is a synthetic logic check and the article labels it as such.",
+    "The mock assumes trashed threads leave GmailApp.search results immediately within the same execution. If live search lags, the offset undercounts and threads are re-examined (harmless re-check, possibly inflated counts); not tested live.",
+    "In message mode, a thread is assumed to stay listed only if it keeps a message older than the cutoff. A query with extra non-age terms could make that assumption wrong, delaying some threads to a later run (never causing extra deletion).",
+    "Whether a cached GmailMessage object's isInTrash() updates after moveToTrash() in the same run is not documented; the script avoids relying on it by tracking kept old messages locally.",
+    "Trigger editor menu labels (e.g. interval names) were not verified in the live UI, so the article does not name them.",
+    "The article's claim that Workspace organization-wide auto-deletion is an admin setting rests on the sibling draft's source (support.google.com/a/answer/151128), not re-fetched in this run; it is stated without details."
+  ]
+}

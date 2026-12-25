@@ -1,0 +1,71 @@
+{
+  "slug": "gmail-15gb-storage-explained",
+  "state": "draft",
+  "intent_owner": "gmail-15gb-storage-explained",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "what does gmail 15gb storage limit include",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/9312312?hl=en",
+      "supports": "'Each Google Account includes up to 15 GB of storage, which is shared across Gmail, Google Drive, and Google Photos.' Counts: 'Gmail messages and attachments, which includes your Spam and Trash folders'; 'Files in Google Drive, which includes PDFs, images, and videos'; 'Meet call recordings'; 'WhatsApp backups on Android'; 'All data managed through the Android backup settings' (SMS/MMS, call logs, device settings, app data); 'Original quality photos and videos backed up to Google Photos'; older inactive Original-quality libraries still count. Docs/Sheets/Slides/Forms/Drawings etc.: 'Files created or edited after June 1, 2021 count against your quota' and 'Files uploaded or last edited before June 1, 2021 don't count'. Shared files: count against the owner; copies or files you add to a shared folder use your storage. Drive for desktop note mentions 'items left in your Drive Trash'. Some quota changes apply to some Workspace/education plans. Over quota 2 years: content eligible for deletion, at least 3 months notice. Totals 'normally take up to 48–72 hours' to update.",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent. The googleone/, drive/ and mail/ versions of answer 9312312 returned the same article body; quotes above come from that report. Supports the whole counts/doesn't-count table, the 'out of date' bullets on Docs and the 2-year FAQ. Drive Trash counting is stated in the Drive for desktop context only; the table words it as 'Items left in Drive Trash also count' — reviewer should confirm this reading. The page gives no Workspace specifics, so the article only says limits can differ and to use the displayed limit. No 'last updated' date shown."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6558?hl=en",
+      "supports": "Storage 'shared across Google Drive, Gmail, Whatsapp backups, and Google Photos'. Trash and Spam: 'Until you permanently clear items in these folders, they count against your storage limit.' Full account: 'You can't send or receive emails.' 'Messages sent to you go back to the sender.' Up to 48–72 hours for storage to update. WhatsApp backups not updated in 5 months may be deleted automatically. Account storage 'is separate from the free space on your computer'. 'Only the files you own count toward your Google storage.'",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent while signed out. Supports Spam/Trash FAQ, full-account behaviour sentence, WhatsApp 5-month note and local-disk row. Wording differs from 9312312, which says Gmail send/receive 'can be impacted'; the article attributes the stronger statement to Google's storage page as written on 6558. Reviewer should decide whether to soften it. The page links to the storage breakdown; the exact URL of the breakdown page was not separately quoted, so the article links this help page instead."
+    },
+    {
+      "url": "https://support.google.com/photos/answer/6220791?hl=en",
+      "supports": "'Photos and videos backed up in Original quality count toward your Google Account storage.' Storage saver (formerly High quality) and Express backups made before June 1, 2021 don't count; backups in those qualities now count.",
+      "review_notes": "Fetched 2026-11-26 via web-fetch subagent (Computer version). Supports the two Photos rows and the 'High-quality photos are free' out-of-date bullet."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted Gmail messages stay in Trash for up to 30 days, then are permanently deleted.",
+      "review_notes": "Not re-fetched in this run; content relied on the 2026-11-25 fetch recorded in internal/blog-drafts/delete-emails-from-specific-date-range-gmail.evidence.json ('Up to 30 days after deletion', then permanently deleted). Reviewer should re-open it."
+    }
+  ],
+  "failed_sources": [
+    { "url": "https://support.google.com/googleone/answer/10247990?hl=en", "note": "HTTP 404 on 2026-11-26; not used." }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "what does gmail 15gb storage limit include",
+    "results_reviewed": [
+      "Google Help 'How your Google storage works' (answer 9312312 on docs/drive/googleone/mail/accounts subdomains)",
+      "Google Help 'See your storage limit' / 'Manage your storage in Drive, Gmail & Photos' (mail 6558, googleone 6374270)",
+      "Google One Help 'How your existing storage works with Google One' (9004014)"
+    ],
+    "observation": "Results are dominated by Google's own help pages. The search tool's generated summary stated 'Google Docs, Sheets, and Slides don't' count and 'Photos count only if they were uploaded at Original quality', both of which conflict with the current help page (Docs edited after June 1, 2021 count; Storage saver/Express backups since June 1, 2021 count). This supports an angle that consolidates the rules into one table and explicitly corrects the outdated claims.",
+    "limitation": "One standard US web search; only Google pages appeared on the result list. Third-party articles were not reviewed, so the claim that outdated advice circulates rests on the search tool's own summary, not on named competitor pages."
+  },
+  "information_gain": "A single counts / doesn't-count / date-conditional table covering Gmail, Spam/Trash, Drive, Docs-family files (June 1, 2021 cutoff), shared files and copies, Photos by backup quality and date, Android and WhatsApp backups, Meet recordings and local disk — plus an explicit 'out-of-date answers' list correcting claims that still appear in search summaries, and a breakdown-driven branch telling the reader whether Gmail cleanup can help at all.",
+  "overlap_check": "Hub gmail-mailbox-full-cant-receive-emails is action-oriented (restore delivery) and mentions 15 GB and the shared quota in one sentence; how-to-free-up-gmail-storage and gmail-storage-upgrade-vs-cleanup cover cleanup/upgrade decisions. None enumerates what counts. Deferred gmail-storage-shared-drive-photos has intent_owner = this slug, so its intent is absorbed here. Pending gmail-spam-trash-storage-quota owns a folder-to-quota reference with retention detail; this draft limits Spam/Trash to one table row and one FAQ. Reviewer should confirm that is not pre-emptive. Pending how-much-storage-do-emails-take-gmail and how-to-check-whats-using-gmail-storage are not covered beyond a short breakdown branch.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail/Google One account test and no original screenshots.",
+    "Google pages were read via a web-fetch subagent; quotes come from that report and no page showed a last-updated date.",
+    "Gmail Help 7401 (30-day Trash) was not re-fetched in this run.",
+    "Google Help pages differ on full-account Gmail behaviour ('can be impacted' vs 'can't send or receive'); the article uses the 6558 wording.",
+    "Workspace, education and paid-plan quotas are not detailed; the article tells readers to use the limit shown for their account.",
+    "Drive Trash counting is inferred from a Drive for desktop passage; flagged for reviewer.",
+    "Extension paragraph limited to long-standing behaviour (open Gmail tab in desktop Chrome, grouping by sender, Trash, counts are not bytes, no date/starred filters); no 3.4.0-specific claims."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/gmail-storage-upgrade-vs-cleanup.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "195da3e445a10aafee61cd39d8bfa40a089aa65e4bf27f3ffa3bb81ca835fedc",
+  "review_needed": "An independent substantive reviewer should re-open each Google source claim by claim (especially Drive Trash, the June 1, 2021 Docs and Photos rules, and the full-account wording), re-fetch Gmail Help 7401, confirm the Spam/Trash coverage does not pre-empt pending gmail-spam-trash-storage-quota, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

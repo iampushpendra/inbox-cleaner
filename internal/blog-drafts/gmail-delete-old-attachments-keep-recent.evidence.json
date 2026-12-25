@@ -1,0 +1,71 @@
+{
+  "slug": "gmail-delete-old-attachments-keep-recent",
+  "state": "draft",
+  "intent_owner": "gmail-delete-old-attachments-keep-recent",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "how to delete old gmail emails with attachments but keep recent files",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "has: row 'Find emails that include:' Attachments, Inline images, YouTube videos, Drive files, Google Docs, Google Sheets, Google Slides (examples has:attachment, has:drive, has:document, has:spreadsheet, has:presentation); filename: 'Find emails that have attachments with a certain name or file type' (filename:pdf); older_than:/newer_than: with d, m, y (older_than:1y, newer_than:2d); larger:/smaller:/size: 'Find emails by their size' (larger:10M); is:starred status; tip 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.' with the -is:starred example. Computer variant.",
+      "review_notes": "Fetched 2026-11-25 by the drafting agent via a fetch subagent; quotes above are as reported. Google gives no per-operator description of has:attachment vs has:drive; the article's 'may leave Drive-link emails behind' is inferred from them being listed as separate content kinds, and is hedged with 'may'. in:sent was not reported in the fetch summary and should be confirmed by the reviewer (long-standing documented operator). The conversation-risk table applies the 'matching messages first' sentence to positive attachment+age searches; the article labels it as reasoning, and the row 'old message without file + recent message with file' explicitly says Google doesn't state whether both conditions must match one message."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer delete steps (check the box, click Delete at the top); select-all notification ('All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.') and 'click the link in the notification'; inside a message, Next to Reply > More > Delete this message, with the conversation-view note; Trash recovery up to 30 days, permanently deleted after 30 days.",
+      "review_notes": "Fetched 2026-11-25. All four items confirmed by quote. The page does not explicitly say a list selection trashes every message in a conversation; the article's 'the recent reply goes to Trash with the thread' is inferred from the separate per-message option. Reviewer should confirm or soften."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/30719?hl=en",
+      "supports": "Open & download attachments: computer steps (open a message, hover over the attachment at the bottom, click Download); Download to Google Drive section ending 'Click Add to Drive'; 'To remove original attachments when you reply to or forward a message, on the right of the attachment, click Remove attachment.'",
+      "review_notes": "Fetched 2026-11-25. Download, Add to Drive and Remove attachment (reply/forward only) confirmed. No download-all-attachments option was found on the page; the article says Google doesn't document one. No page checked documents removing an attachment from a received message while keeping it; the article's forward-to-yourself workaround is labelled as a workaround, not a Gmail feature, and its 'new date' statement is ordinary behaviour, not sourced."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Storage includes 'Gmail messages and attachments, which includes your Spam and Trash folders'; 'it normally takes up to 48–72 hours for Google's systems to accurately update the storage space.'",
+      "review_notes": "Fetched 2026-11-25. Both quotes confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "Send attachments; 'Remove an attachment' applies only to a message being composed.",
+      "review_notes": "Fetched 2026-11-25 to check whether Google documents attachment-only removal from received mail. It does not. Not linked in the article; listed for the reviewer."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "delete old gmail emails with attachments keep recent has:attachment older_than",
+    "observation": "A standard web search returned Google's operator reference plus general old-mail guides (macpaw.com, clean.email, androidauthority.com, notion.com blog, fitnyc.edu). They give has:attachment older_than:2y or filename:pdf/larger: variants in a line, select-all and Trash. None paired a keep-preview search, covered conversations where an old attachment message sits beside a recent reply or new file version, explained that the attachment cannot be removed while keeping the received email, or flagged that Drive links are a separate has: type. One result suggested saving an age search as a filter, which does not work for existing-mail age cleanup.",
+    "limitation": "A single standard search, US results only; not a full Google SERP capture."
+  },
+  "information_gain": "(1) A conversation-composition risk table for has:attachment older_than:1y (old file only; old file + recent reply; old file + recent new version; old no-file + recent file; same file forwarded in another conversation), labelled as reasoning from Google's 'matching messages first' caveat. (2) Paired delete/keep-preview searches for five attachment scopes (all, PDFs, large, sent, starred-excluded). (3) The whole-message constraint, sourced: Google's Remove attachment applies only to replies/forwards, and no download-all option is documented, so saving is per message. (4) Drive-link emails sit under separate has: operators. The hub (older than a year) mentions attachments only as 'attachment exclusion' in a caveat; gmail-delete-emails-by-size has one row has:attachment larger:5M with no age or keep-recent treatment.",
+  "overlap_check": "how-to-delete-emails-older-than-a-year-gmail (published hub) owns rolling-age cleanup; linked. gmail-delete-emails-by-size (published) owns size cleanup; linked as the storage-first alternative. Pending topics gmail-save-attachments-before-delete, gmail-delete-attachment-keep-email, gmail-search-operator-has-attachment and gmail-drive-links-vs-attachments-storage own those questions in depth; this draft covers each in one short section/FAQ only as it applies to age-scoped cleanup, and should link to them once published. Sibling keep-recent drafts (unread, sender, promotions) share the paired-search structure; this draft's distinct content is the attachment-specific thread table, the new-version risk and the whole-message constraint. Reviewer should confirm the keep-recent siblings remain distinct enough to publish separately.",
+  "limitations": [
+    "Source and documentation review only; no live Gmail mailbox test was run and no screenshots were produced.",
+    "The conversation-risk table is reasoning from Google's negative-operator caveat, not tested behaviour; whether has:attachment and older_than: must match the same message is undocumented.",
+    "That a list selection trashes the whole conversation is inferred from Google's separate 'Delete this message' option, not stated outright.",
+    "has:attachment excluding Drive-link emails is inferred from Google listing them as separate has: content kinds; not tested. Inline images are also listed under has: and their interaction with has:attachment was not reviewed.",
+    "The forward-to-yourself workaround for keeping text without the file is not a documented Gmail feature and was not tested.",
+    "Inbox Cleaner claim ('can't limit a cleanup to emails with attachments') checked against scripts/product-facts.json for repository 3.4.0 (unreleased; store 3.2.1), which has optional starred/important/unread exclusions and a before: date but no attachment scope.",
+    "Computer variants of Google help only; mobile apps not reviewed."
+  ],
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-25; --ready was not run because the draft is not in docs/blog.",
+  "review_needed": "An independent substantive reviewer should re-read the cited Google pages claim by claim (especially in:sent, the whole-thread list-delete inference, the has:drive vs has:attachment inference and the Remove attachment scope), decide whether the conversation table's reasoning is adequately labelled, then (if satisfied) promote to scripts/content-records.json with real identity, verified_on and post_sha256."
+}

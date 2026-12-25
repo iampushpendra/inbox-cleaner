@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/offboarding-employee-gmail-cleanup.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Clean Up a Former Employee's Gmail During Offboarding | Inbox Cleaner</title>
+  <meta name="description" content="Preserve a departing employee's Gmail before you delete anything: suspend, route mail, migrate or archive, then clean only the copy. Order and caveats.">
+  <meta property="og:title" content="How to Clean Up a Former Employee's Gmail During Offboarding | Inbox Cleaner">
+  <meta property="og:description" content="Preserve a departing employee's Gmail before you delete anything: suspend, route mail, migrate or archive, then clean only the copy. Order and caveats.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/offboarding-employee-gmail-cleanup.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Clean Up a Former Employee's Gmail During Offboarding",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Clean Up a Former Employee's Gmail During Offboarding",
+    "step": [
+      { "@type": "HowToStep", "name": "Check holds and retention first", "text": "Ask whoever owns records or legal holds whether the mailbox must be kept. Do not delete messages from the departing user's account while that is open." },
+      { "@type": "HowToStep", "name": "Block access without deleting", "text": "Suspend the user in the Admin console. Google says suspended users' email and other data aren't deleted, but new email is blocked and the account is still billed." },
+      { "@type": "HowToStep", "name": "Route new mail to a colleague", "text": "In the Admin console Gmail routing settings, add an email forwarding rule using a recipient address map from the former employee's address to a colleague's. Google says changes can take up to 24 hours." },
+      { "@type": "HowToStep", "name": "Preserve the existing mail", "text": "Archive the account with an Archived User license, migrate the email to another account with the data import tool, or export it with Vault. Gmail can't be transferred in the user deletion dialog." },
+      { "@type": "HowToStep", "name": "Inventory senders before deleting anything", "text": "In the preserved copy, list the services and vendors that email the former employee so accounts, renewals and approvals can be reassigned." },
+      { "@type": "HowToStep", "name": "Clean only the copy", "text": "In the mailbox that now holds the mail, delete clearly disposable senders such as newsletters and expired notifications. Archive anything uncertain." },
+      { "@type": "HowToStep", "name": "Delete or archive the account last", "text": "Delete the user only after the mail is preserved. Google says a deleted user can be restored for up to 20 days, after which the data is unrecoverable." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does suspending a user stop their email from arriving?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google says new email and calendar invitations are blocked for a user an administrator has suspended. Their existing mail isn't deleted, and the account is still billed at the same rate as an active one." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I transfer a former employee's Gmail when I delete their account?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Google's deletion dialog lets super admins transfer Drive and Docs files, primary Calendar and Data Studio data, not Gmail. Migrate or export the email first, or archive the account instead of deleting it." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I already deleted the account?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google says you can restore a deleted account for up to 20 days, which brings back Gmail content that wasn't transferred. You need to restore the user before copying their data. After that, Google says a deleted user's data is unrecoverable." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does deleting the account also delete mail kept by Vault?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google's Vault guidance says deleting a user also deletes their Workspace data, including data held or retained by Vault. To keep it under Vault, assign an Archived User license instead of deleting the account." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Clean Up a Former Employee's Gmail During Offboarding</h1>
+    <p class="blog-meta">Updated November 2026 · 6 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To clean up an employee's Google Workspace Gmail during offboarding, preserve the mail before you delete anything. Suspend the user, route new mail to a colleague, then archive the account or migrate or export the email. Clean up only that preserved copy, one sender at a time, and delete the user last. Google's deletion dialog can't transfer Gmail, and deleting a user also removes mail held by Vault. You have 20 days to restore a deleted user.
+      </div>
+
+      <p>Offboarding cleanup is really two jobs. One is an admin job: stop access and keep the company's mail. The other is ordinary Gmail work: sort the useful mail from the noise. The mistake is doing the second job first. Bulk-deleting a departing employee's inbox to tidy it up, or deleting the account to free a license, can remove records the business still needs. This guide puts the steps in a safe order, using what Google's Workspace Admin Help documents. It is written for Workspace admins and the managers who inherit a former colleague's mail.</p>
+
+      <h2>What happens to the mailbox with each offboarding action?</h2>
+      <p>Google's admin pages describe each action separately. This table puts them side by side, so you can see which ones keep the mail, which ones stop new mail and which ones cost a license.</p>
+      <table>
+        <thead>
+          <tr><th>Action</th><th>Existing mail</th><th>New incoming mail</th><th>License and recovery</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Suspend the user</td><td>Kept. Google says email and other data "aren't deleted."</td><td>Blocked.</td><td>Still billed "at the same rate as active accounts."</td></tr>
+          <tr><td>Archive the user (Archived User license)</td><td>Kept, and searchable and exportable through Vault by people with a Vault license.</td><td>Blocked.</td><td>The active license is freed for reassignment within 24 hours. Archived data counts toward pooled storage.</td></tr>
+          <tr><td>Migrate email to another account (data import tool)</td><td>Copied to the destination account.</td><td>Not affected. Route it separately.</td><td>The destination account needs its own license. Only a super admin can run the import.</td></tr>
+          <tr><td>Export with Vault</td><td>Exported for use outside Google Workspace.</td><td>Not affected.</td><td>An export is a file, not a working mailbox.</td></tr>
+          <tr><td>Route mail with a recipient address map</td><td>Not affected.</td><td>Redirected to the address you choose, or also delivered to the original recipient.</td><td>Changes can take up to 24 hours.</td></tr>
+          <tr><td>Delete the user</td><td>Deleted, including data held or retained by Vault. Gmail isn't offered in the deletion transfer dialog.</td><td>The address is removed from Workspace 20 days after deletion.</td><td>Restorable for up to 20 days, then "unrecoverable."</td></tr>
+        </tbody>
+      </table>
+      <p>Two rows matter most. Suspending and archiving both block new mail, so routing has to be set up separately if customers still write to the old address. And deletion is the only action that destroys the mail, so it belongs at the end.</p>
+
+      <h2>In what order should I offboard the Gmail account?</h2>
+      <p>These steps assume a Google Workspace account and an admin with the right privileges. Menus vary by edition, and some steps need a super admin.</p>
+      <ol class="blog-steps">
+        <li><strong>Check holds and retention first.</strong> Ask whoever owns records or litigation holds whether the mailbox must be kept. Until you have an answer, don't delete messages from the departing user's account.</li>
+        <li><strong>Block access without deleting.</strong> Suspend the user. Google's delete-user page also recommends wiping the user's mobile devices, resetting their sign-in cookies and revoking their security keys.</li>
+        <li><strong>Route new mail to a colleague.</strong> In the Admin console, under Gmail routing, add an "Email forwarding using recipient address map" rule from the former employee's address to a colleague's. Without this, suspension blocks the mail.</li>
+        <li><strong>Preserve the existing mail.</strong> Pick one: archive the account with an Archived User license, migrate the email into another account with the data import tool, or export it with Vault. Do this before deletion. The deletion dialog transfers Drive, primary Calendar and Data Studio data, not Gmail.</li>
+        <li><strong>Inventory senders before deleting anything.</strong> In the preserved copy, list the vendors, software tools and customers that wrote to this person. The next section shows searches for this.</li>
+        <li><strong>Clean only the copy.</strong> Delete clearly disposable senders, such as newsletters and notifications from tools that are no longer used. Archive anything you're unsure about. <a href="../blog/gmail-archive-vs-delete.html">Gmail archive vs delete</a> explains what each does.</li>
+        <li><strong>Delete or archive the account last.</strong> Delete only once the mail is preserved and the sender inventory is done. If you need to undo it, Google says you have up to 20 days to restore the user.</li>
+      </ol>
+
+      <h2>Which senders should I check before deleting a former employee's mail?</h2>
+      <p>A departing employee's mailbox is also a map of the accounts they opened for work. Welcome emails, password resets and invoices show which software tools, vendors and renewals were tied to their address. Once that mail is gone, the clues go with it. Run these searches in the preserved copy before any cleanup. They use operators from Google's <a href="https://support.google.com/mail/answer/7190?hl=en" rel="noopener">Gmail search reference</a>. They are starting points for review, not tested queries with guaranteed results.</p>
+      <table>
+        <thead>
+          <tr><th>Search</th><th>What it helps find</th><th>What to do with it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>subject:("welcome to" OR "verify your email" OR "confirm your account")</code></td><td>Services the employee signed up for with their work address</td><td>Transfer ownership or change the login email before the address stops receiving mail.</td></tr>
+          <tr><td><code>subject:("password reset" OR "sign-in" OR "security alert")</code></td><td>Accounts they actively used</td><td>Add these to the access-removal list.</td></tr>
+          <tr><td><code>{invoice receipt renewal subscription} newer_than:1y</code></td><td>Recent billing tied to this person</td><td>Reassign the billing contact so renewals don't go unread.</td></tr>
+          <tr><td><code>from:example.com newer_than:6m</code> (replace with a customer's domain)</td><td>Recent customer conversations</td><td>Hand over open threads. Keep them, don't delete them.</td></tr>
+        </tbody>
+      </table>
+      <p>Only after this list exists should you start deleting noise. If one newsletter or notification sender makes up most of the clutter, <a href="../blog/delete-all-emails-from-one-sender-gmail.html">How to delete all emails from one sender in Gmail</a> covers the search, mixed conversations and paging limits. To act on every match rather than the first page, see <a href="../blog/how-to-select-all-emails-gmail.html">How to select all emails in Gmail</a>.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>What changes when the mail is migrated into my own inbox?</h2>
+      <p>If you migrate a former colleague's mail into an existing account, such as a manager's, their senders and yours end up in the same mailbox. Google's import page doesn't say how imported mail is labeled, so check where it lands before you clean up. Any sender-wide deletion then removes your own mail from that sender as well. If that's a problem, migrate into a separate account instead. Google notes that the account holding transferred data still needs a license.</p>
+      <p>Inbox Cleaner, which publishes this guide, is a Chrome extension that groups the Gmail mail in an open tab by sender and moves the senders you select to Trash. It suits the last step, clearing bulk senders from a preserved copy, after the inventory is done. It isn't an offboarding tool. It can't keep recent, starred or large messages from a sender it deletes. Its counts are numbers of conversations, not storage size. It needs desktop Chrome, and a Workspace admin can block extensions on managed accounts. For anything that might be a business record, use Gmail search and Archive instead.</p>
+
+      <h2>Sources and review</h2>
+      <p>Checked on 28 November 2026 against Google Workspace Admin Help: <a href="https://knowledge.workspace.google.com/admin/getting-started/options-to-preserve-former-employee-data" rel="noopener">Options to preserve former employee data</a>, <a href="https://knowledge.workspace.google.com/admin/users/delete-or-remove-a-user-from-your-organization" rel="noopener">Delete or remove a user from your organization</a>, <a href="https://knowledge.workspace.google.com/admin/users/suspend-a-user-temporarily" rel="noopener">Suspend a user temporarily</a>, <a href="https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts" rel="noopener">Archive former employee accounts</a>, <a href="https://knowledge.workspace.google.com/admin/vault/preserve-data-for-users-who-leave-your-organization" rel="noopener">Preserve data for users who leave your organization</a> (Vault), <a href="https://knowledge.workspace.google.com/admin/migrate/migrate-email-with-the-new-data-migration-service" rel="noopener">Import email with the data import tool</a>, <a href="https://knowledge.workspace.google.com/admin/gmail/advanced/redirect-or-forward-gmail-messages-to-another-user" rel="noopener">Redirect incoming messages to another email address</a>, and Gmail Help's <a href="https://support.google.com/mail/answer/7401?hl=en" rel="noopener">Delete messages in Gmail</a>. This is a documentation review. None of the steps or searches were run in a live Workspace tenant for this article. Admin console menus, editions and licensing change, so confirm them in your own console. This is not legal advice about retention obligations.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does suspending a user stop their email from arriving?</p>
+          <p class="faq-a">Yes. Google says new email and calendar invitations are blocked for a user an administrator has suspended. Their existing mail isn't deleted, and the account is still billed at the same rate as an active one.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I transfer a former employee's Gmail when I delete their account?</p>
+          <p class="faq-a">No. Google's deletion dialog lets super admins transfer Drive and Docs files, primary Calendar and Data Studio data, not Gmail. Migrate or export the email first, or archive the account instead of deleting it.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">What if I already deleted the account?</p>
+          <p class="faq-a">Google says you can restore a deleted account for up to 20 days, which brings back Gmail content that wasn't transferred. You need to restore the user before copying their data. After that, Google says a deleted user's data is unrecoverable.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does deleting the account also delete mail kept by Vault?</p>
+          <p class="faq-a">Yes. Google's Vault guidance says deleting a user also deletes their Workspace data, including data held or retained by Vault. To keep it under Vault, assign an Archived User license instead of deleting the account.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

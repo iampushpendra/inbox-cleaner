@@ -1,0 +1,72 @@
+{
+  "slug": "gmail-delete-old-unread-keep-recent",
+  "state": "draft",
+  "intent_owner": "gmail-delete-old-unread-keep-recent",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "how to delete old unread gmail emails without deleting recent unread mail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "is:unread and is:read (status operators); older_than:/newer_than: with d, m, y (examples older_than:1y, newer_than:2d); after:/before: with YYYY/MM/DD or MM/DD/YYYY dates; in:anywhere 'includes emails in Spam and Trash'; the caveat 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.' Computer variant.",
+      "review_notes": "Fetched 2026-11-25 by the drafting agent via a fetch subagent. All operators used in the first table appear on the page. in:inbox and category:promotions were not reported in the fetch summary and should be confirmed by the reviewer (both are long-standing documented operators). The page does not state that ordinary searches exclude Spam/Trash; the FAQ infers it from in:anywhere's description. The thread-risk table applies the 'matching messages first' sentence to positive unread+age searches; the article labels this as reasoning, and the 'old read + recent unread reply is not expected to match' row in particular depends on both criteria being evaluated on one message, which Google does not state."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer delete steps (check boxes, Delete at the top); select-all notification ('All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'); inside an open conversation, More next to Reply > 'Delete this message', with the note to turn on conversation view; Trash recovery up to 30 days, permanent deletion after 30 days.",
+      "review_notes": "Fetched 2026-11-25. Notification wording, Delete this message steps and 30-day wording confirmed. The page does not explicitly say that a list selection trashes every message in a conversation; the article's 'the recent unread reply goes to Trash with the thread' is inferred from the existence of the separate per-message option. Reviewer should confirm or soften this phrasing."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Turning conversation view on/off on a computer: Settings > See all settings > Conversation View > Conversation view on/off > Save Changes; off means each email shows up separately (by implication of the intro text).",
+      "review_notes": "Fetched 2026-11-25. Steps confirmed. The page does not describe bulk Delete scope with conversation view off; the article says this is untested."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6594?hl=en",
+      "supports": "Keyboard shortcuts: Mark as read = Shift + i, Mark as unread = Shift + u, Mark unread from the selected message = _ ; shortcuts only work when keyboard shortcuts are turned on.",
+      "review_notes": "Fetched 2026-11-25. All three shortcuts and the turned-on requirement confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/12516?hl=en",
+      "supports": "Mark messages as read or unread; 'You can also mark messages as read without opening them.'",
+      "review_notes": "Fetched 2026-11-25. Only the iPhone & iPad content was returned; computer steps were not visible, so the article cites the keyboard shortcut page instead and does not link this page. Listed for the reviewer's reference. No Google page checked states that opening a conversation marks it read; the article presents this as ordinary Gmail behaviour ('normally')."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "delete old unread emails gmail but keep recent unread",
+    "observation": "A standard web search returned general old-mail and all-unread deletion guides (clean.email, macpaw.com, helpdeskgeek.com, labnol.org, bgr.com, androidauthority.com, Zapier automation, GSweep add-on). They suggest combining is:unread with before:/older_than: at most in a line. None covered a keep-preview search, mixed old/recent unread threads, or how opening a thread to check it marks it read and changes the is:unread result set.",
+    "limitation": "A single standard search, US results only; not a full Google SERP capture."
+  },
+  "information_gain": "(1) A thread-state risk table for is:unread older_than:30d (old unread only; old unread + recent unread reply; old unread + recent read reply; old read + recent unread reply; recent unread only) with expected match and list-trash risk, labelled as reasoning from Google's 'matching messages first' caveat. (2) The unread-specific inspection trap: opening a thread to check it marks it read, which both strips the keep-unread flag from the recent reply and removes the opened old messages from the is:unread result set; fix with Shift + u / '_' (documented shortcuts) and per-message deletion. (3) Paired delete/keep-preview searches for five unread scopes. The hub (older than a year) has no unread angle; the unread hub (gmail-delete-all-unread-emails) has one line 'is:unread category:promotions older_than:6m' with no keep-recent treatment.",
+  "overlap_check": "gmail-delete-all-unread-emails (published) owns generic unread deletion and Mark as read; this draft links to it and keeps Mark as read to one FAQ. how-to-delete-emails-older-than-a-year-gmail (published hub) owns rolling-age cleanup; linked. Sibling pending drafts gmail-delete-from-sender-keep-recent and gmail-delete-old-promotions-keep-recent use the same paired-search structure for sender and category; this draft's distinct content is the unread-state table and the open-marks-read trap. Pending gmail-search-exclude-recent-replies owns the general recent-reply question; covered here only as it applies to unread state. Reviewer should confirm the four keep-recent siblings remain distinct enough to publish separately.",
+  "limitations": [
+    "Source and documentation review only; no live Gmail mailbox test was run and no screenshots were produced.",
+    "The thread-risk table is reasoning from Google's negative-operator caveat, not tested behaviour; in particular whether is:unread and older_than: must match the same message is not documented.",
+    "That a list selection trashes the whole conversation is inferred from Google's separate 'Delete this message' option, not stated outright.",
+    "No checked Google page states that opening a conversation marks it read; the article calls it normal behaviour. The 'Mark as read' timing setting (if any) was not reviewed.",
+    "Effect of turning conversation view off on bulk Delete scope is untested and labelled as such.",
+    "The 'before this year' row uses 2026/01/01 and 2025/12/31 and needs updating after the year changes; before:/after: boundary inclusivity is undocumented.",
+    "Inbox Cleaner claim ('cannot limit a cleanup to unread mail') checked against scripts/product-facts.json for repository 3.4.0 (unreleased; store 3.2.1), which can optionally exclude unread mail but has no unread-only scope; the store version has no unread option at all.",
+    "Computer variants of Google help only; mobile apps not reviewed."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-all-unread-emails.html",
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-25; --ready was not run because the draft is not in docs/blog.",
+  "review_needed": "An independent substantive reviewer should re-read the cited Google pages claim by claim (especially in:inbox/category: operators, the whole-thread list-delete inference, and the 'opening marks read' wording), decide whether the thread table's reasoning is adequately labelled, then (if satisfied) promote to scripts/content-records.json with real identity, verified_on and post_sha256."
+}

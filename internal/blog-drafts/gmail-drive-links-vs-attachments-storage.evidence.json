@@ -1,0 +1,80 @@
+{
+  "slug": "gmail-drive-links-vs-attachments-storage",
+  "state": "draft",
+  "intent_owner": "gmail-drive-links-vs-attachments-storage",
+  "hub_slug": "gmail-delete-emails-by-size",
+  "target_query": "do google drive links in gmail count as email attachments for storage",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": {
+    "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+    "kind": "agent"
+  },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Counts 'Gmail messages and attachments, which includes your Spam and Trash folders' and 'Files in Google Drive'; Docs/Sheets/Slides etc. 'created or edited after June 1, 2021 count against your quota'; 'Files in shared folders only consume the cloud storage quota of the original file owner, never the recipient'; Shared-with-me FAQ: 'No, but they count against the file owner's storage', and a copy of a shared file uses your storage; 'up to 48–72 hours' to update.",
+      "review_notes": "Fetched 2026-11-26 by the drafting agent through a web-fetch subagent. The quotes are as the subagent reported them. Backs table rows 1, 3, 5 and 6, FAQs 1 and 2, and the 48–72 hour line. The reviewer should re-confirm the June 1, 2021 wording and the 'copy uses your storage' FAQ wording."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "'For personal Gmail accounts, the limit is 25 MB.' Over the limit 'Gmail automatically removes the attachment and adds it as a Google Drive link in the email.' 'Attachments count toward your Google storage.' Workspace admins set work/school limits.",
+      "review_notes": "Fetched 2026-11-26. Confirmed. The page gives no receiving limit, so the article doesn't state one. The table row says a converted file 'sits in the sender's Drive'. That is inference: Google says the file is added as a Drive link but doesn't name whose Drive."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/2487407?hl=en",
+      "supports": "'Drive link' works for any Drive file including Docs, Sheets, Slides or Forms; 'Attachment' 'only works for files that weren't created using Google Docs, Sheets, Slides, or Forms'; Gmail checks recipients' access and prompts to change sharing.",
+      "review_notes": "Fetched 2026-11-26. Confirmed. Backs the 'attachments or Drive links' section. 'An attachment puts a copy in your Sent mail and another in each recipient's mailbox' is reasoning from how mail works, not a Google quote."
+    },
+    {
+      "url": "https://support.google.com/drive/answer/2375102?hl=en",
+      "supports": "Shared users keep access until the file is permanently deleted; 'anyone you shared the file with loses access when you permanently delete it'; 'Files in your Trash still count towards your storage until they are permanently deleted'; trash deleted forever after 30 days; non-owners can only remove from their Drive.",
+      "review_notes": "Fetched 2026-11-26. Confirmed. Backs the Drive-cleanup section."
+    },
+    {
+      "url": "https://support.google.com/drive/answer/6374270?hl=en",
+      "supports": "'Your Google storage is shared across Google Drive, Gmail, Whatsapp backups, and Google Photos.' 'In Google Drive: On the left-hand menu, click Storage.' Results 'automatically list from largest to smallest.' 'Only the files you own count toward your Google storage.'",
+      "review_notes": "Fetched 2026-11-26. Confirmed. The article says the intro quota is shared across Gmail, Drive and Photos and omits WhatsApp backups for brevity. The 'only files you own' line is in the Drive for desktop section of the page. The article uses it to say that the Storage list contains owned files, which the reviewer should judge."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Under 'Find emails that include:' the page lists has:attachment, has:drive, has:document, has:spreadsheet, has:presentation; size operators size: and larger: ('Find emails by their size').",
+      "review_notes": "Fetched 2026-11-26. Operators confirmed. 'larger: measures the email, so a Drive link leaves a small email' is reasoning, not a Google statement. The conversation-display caveat was not re-quoted in this fetch. It comes from this page per prior sibling evidence, and the reviewer should re-confirm it."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages stay in Trash up to 30 days, then are permanently deleted.",
+      "review_notes": "Not re-fetched in this run. Confirmed 2026-11-25 in the gmail-save-attachments-before-delete draft evidence. The reviewer should re-check."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "do google drive links in gmail count as email attachments for storage",
+    "observation": "One standard web search returned mostly Google help pages (6584, 6558, 9312312 in several locales, 6374270) and university IT FAQs (Cornell, Berkeley). The Berkeley FAQ says larger attachments saved to Drive apply to the Drive portion of usage. No result put the cases side by side: received vs sent attachment, received link, auto-converted 25 MB+ file, own shared file, copied shared file. None explained that size search can't see linked files, or where each one has to be deleted.",
+    "limitation": "One standard US search; titles and snippets only, and third-party pages were not opened. Not a full SERP capture."
+  },
+  "information_gain": "A six-row 'who pays / where to delete' table covering received attachment, sent attachment, received Drive link, Gmail's automatic 25 MB+ conversion, own shared file and a copied shared file, each tied to Google's storage and attachment pages. The has:attachment larger: vs has:drive split explains why Drive-linked files are invisible to size search and why deleting link-only emails frees almost nothing. Drive-side cleanup steps (Storage view, Drive trash, the sharing-access consequence) and the Docs/Sheets June 2021 rule. Existing published coverage is a single sentence in how-to-find-biggest-emails-gmail. The sibling drafts (save-attachments-before-delete, find-large-sent-attachments, large-email-query-no-results) mention Drive links only in passing. The save-attachments draft's evidence names this topic as the owner of storage accounting.",
+  "overlap_check": "The unpublished draft gmail-save-attachments-before-delete has a three-row attachment vs Drive link table focused on saving files before deletion. This page owns storage accounting (whose quota, where to delete) and adds the sent, auto-converted, copied and Docs cases. If both publish, the reviewer may want that draft to link here for storage questions. Published hub gmail-delete-emails-by-size and how-to-free-up-gmail-storage are linked as the next steps for freeing space.",
+  "limitations": [
+    "Source and documentation review only. No live Gmail or Drive test was run, and no screenshots were made.",
+    "Personal Google accounts and Gmail on a computer only. Workspace pooled storage and admin limits are only mentioned.",
+    "These are reasoning consistent with Google's pages, not quoted statements: the Sent copy counts for the sender; a file Gmail auto-converts sits in the sender's Drive; larger: doesn't see linked file sizes; and an attachment creates copies in the sender's and recipients' mailboxes.",
+    "answer/7401 and the conversation-display caveat on 7190 were not re-fetched in this run.",
+    "Source quotes came through a web-fetch subagent. The drafting agent did not read the pages directly.",
+    "The Inbox Cleaner description (ranks by Gmail counts, not bytes; moves selected senders' mail to Trash; no attachment filter) was checked against scripts/product-facts.json for repository 3.4.0. That isn't a live store-package check."
+  ],
+  "related_links": [
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-26. --ready was not run because the draft is not in docs/blog.",
+  "draft_fingerprint_at_drafting": "565c14455c15495a79971eeef3b3c075d7ff1fa554014a651b128305c11540d4",
+  "review_needed": "An independent reviewer should re-read the cited Google pages claim by claim. Priorities: 9312312 (June 2021 Docs rule, shared vs copy), the inferred rows (sent copy, auto-converted file location), 6374270's 'only files you own' context, and the overlap with the gmail-save-attachments-before-delete draft. If satisfied, promote to scripts/content-records.json with a real reviewer identity, verified_on and a freshly computed post_sha256. The fingerprint above is informational only."
+}

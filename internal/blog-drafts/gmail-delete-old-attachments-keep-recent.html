@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-delete-old-attachments-keep-recent.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Old Gmail Emails With Attachments but Keep Recent Files | Inbox Cleaner</title>
+  <meta name="description" content="Search has:attachment older_than:1y in Gmail on a computer, save files you need, check threads with recent dates, then trash the rest. Recent mail stays.">
+  <meta property="og:title" content="Delete Old Gmail Emails With Attachments but Keep Recent Files">
+  <meta property="og:description" content="Search has:attachment older_than:1y in Gmail on a computer, save files you need, check threads with recent dates, then trash the rest. Recent mail stays.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-delete-old-attachments-keep-recent.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Delete Old Gmail Emails With Attachments but Keep Recent Files",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Delete Old Gmail Emails With Attachments but Keep Recent Files",
+    "step": [
+      { "@type": "HowToStep", "name": "Preview what you will keep", "text": "In Gmail on a computer, search has:attachment newer_than:1y, using your own cutoff. These are the recent emails with files that the cleanup should leave alone." },
+      { "@type": "HowToStep", "name": "Search for the old attachment mail", "text": "Change the search to has:attachment older_than:1y. This is the set you intend to trash." },
+      { "@type": "HowToStep", "name": "Save the old files you still need", "text": "Open each message whose file you want, hover over the attachment and click Download, or use Add to Drive. Deleting the email deletes its attachment with it." },
+      { "@type": "HowToStep", "name": "Find threads that show a recent date", "text": "A result dated after your cutoff is a conversation that also holds newer mail. Open it and use More, then Delete this message, on the old messages only." },
+      { "@type": "HowToStep", "name": "Trash the rest", "text": "Select the remaining results with the top checkbox. If Gmail offers a link to select all matching conversations, use it, then click Delete." },
+      { "@type": "HowToStep", "name": "Rerun both searches", "text": "Rerun has:attachment older_than:1y to see what remains, and has:attachment newer_than:1y to confirm your recent files are still there." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I delete just the attachment and keep the old email?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not from Gmail's documented controls. The Remove attachment option Google describes applies when you reply to or forward a message, not to the original email. To keep the text without the file, forward or reply to yourself with the attachment removed, then delete the original." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does has:attachment find emails with Google Drive links?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google lists attachments and Drive files as separate kinds of content for the has: operator, with has:drive, has:document, has:spreadsheet and has:presentation as their own searches. Run those separately if you want to review Drive-link emails too." }
+      },
+      {
+        "@type": "Question",
+        "name": "When does deleting old attachments free storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google counts Gmail messages and attachments, including Spam and Trash, toward storage. Trashed mail still counts until it is permanently deleted, which happens after 30 days or when you empty Trash. Google says large deletions can take 48 to 72 hours to show in your storage total." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Search</span>
+    <h1 class="blog-h1">How to Delete Old Gmail Emails With Attachments but Keep Recent Files</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To delete old Gmail emails with attachments but keep recent ones, search <code>has:attachment older_than:1y</code> in Gmail on a computer, using your own cutoff. Download or save to Drive any old files you still need first, because Gmail deletes the whole email, not just the file. Check results that show a date newer than the cutoff, since those threads hold recent mail, then move the rest to Trash.
+      </div>
+
+      <p>Gmail has no "delete attachments older than X" button. It does let you combine an attachment search with an age search. The search is the easy part. Three things trip people up: the attachment goes with the email, conversations mix old and new messages, and Drive links aren't attachments.</p>
+
+      <h2>Which search finds only old emails with attachments?</h2>
+      <p>Google's <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operator reference</a> lists <code>has:attachment</code>, <code>filename:</code> for a file name or type, <code>older_than:</code> and <code>newer_than:</code> with the units <code>d</code>, <code>m</code> and <code>y</code>, and <code>larger:</code> for message size. Pair each delete search with a keep search, so you can see both sides of the cutoff before anything moves.</p>
+
+      <table>
+        <thead>
+          <tr><th>Goal</th><th>Delete search</th><th>Keep search (preview)</th><th>Watch for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Keep the last year of attachments</td><td><code>has:attachment older_than:1y</code></td><td><code>has:attachment newer_than:1y</code></td><td>The cutoff moves forward every day.</td></tr>
+          <tr><td>Only old PDFs</td><td><code>filename:pdf older_than:2y</code></td><td><code>filename:pdf newer_than:2y</code></td><td>Old invoices, tax forms and contracts are often PDFs. Save them first.</td></tr>
+          <tr><td>Only big old emails</td><td><code>has:attachment larger:5M older_than:1y</code></td><td><code>has:attachment larger:5M newer_than:1y</code></td><td><code>larger:</code> measures the whole email, not one file.</td></tr>
+          <tr><td>Files you sent long ago</td><td><code>in:sent has:attachment older_than:1y</code></td><td><code>in:sent has:attachment newer_than:1y</code></td><td>Your sent copy may be the only copy you have left.</td></tr>
+          <tr><td>Old attachments, keeping starred mail</td><td><code>has:attachment older_than:1y -is:starred</code></td><td><code>has:attachment is:starred</code></td><td>Google warns that a thread can still appear when only some of its messages are unstarred.</td></tr>
+        </tbody>
+      </table>
+
+      <p>For age cleanup without the attachment condition, see <a href="../blog/how-to-delete-emails-older-than-a-year-gmail.html">how to delete emails older than a year in Gmail</a>. If storage is the real goal and age doesn't matter, <a href="../blog/gmail-delete-emails-by-size.html">deleting Gmail emails by size</a> is the better starting point.</p>
+
+      <h2>Which conversations put recent files at risk?</h2>
+      <p>Google's search reference says that "Gmail identifies matching messages first", and that a whole conversation can appear when only one message in it matches. Google gives this for negative searches like <code>-is:starred</code>. Applying it here is our reading: a conversation can appear if one message in it is old and has an attachment. The rows below are what to expect from that rule, not results from a test mailbox.</p>
+
+      <table>
+        <thead>
+          <tr><th>What the conversation contains</th><th>Expected in <code>has:attachment older_than:1y</code>?</th><th>Risk if you trash it from the list</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Only old messages with files</td><td>Yes</td><td>None, once you have saved the files you need.</td></tr>
+          <tr><td>An old message with a file and a recent reply without one</td><td>Yes, because of the old message</td><td>High. The recent reply goes to Trash with the thread.</td></tr>
+          <tr><td>An old message with a file and a recent reply with a new version</td><td>Yes</td><td>High. The recent file goes too, even though it is the one you wanted to keep.</td></tr>
+          <tr><td>An old message without a file and a recent message with one</td><td>Not expected, if both conditions must match the same message. Google doesn't say.</td><td>Check the keep search to confirm it is still listed.</td></tr>
+          <tr><td>The same file forwarded recently in a different conversation</td><td>Only the old conversation</td><td>Low. The forwarded copy is a separate email with its own attachment.</td></tr>
+        </tbody>
+      </table>
+
+      <p>The date in the list is your hint. If a result in an <code>older_than:1y</code> search shows a date inside the last year, a newer message sits in that conversation.</p>
+
+      <h2>How do I delete the old attachment emails and keep the rest?</h2>
+      <ol class="blog-steps">
+        <li><strong>Preview what you will keep.</strong> On a computer, search <code>has:attachment newer_than:1y</code> with your own cutoff. Note roughly what is there.</li>
+        <li><strong>Search for the old attachment mail.</strong> Change <code>newer_than</code> to <code>older_than</code>. This is the set you will trash.</li>
+        <li><strong>Save the old files you still need.</strong> Open the message, hover over the attachment and click Download, or use Add to Drive. Google's <a href="https://support.google.com/mail/answer/30719?hl=en">attachment download help</a> covers both. Google doesn't document a way to download every attachment in a search at once, so this is one message at a time.</li>
+        <li><strong>Handle threads that show a recent date.</strong> Leave them unticked. Open each one, and on every old message click More next to Reply, then Delete this message. Google's <a href="https://support.google.com/mail/answer/7401?hl=en">deletion help</a> documents this option for conversation view.</li>
+        <li><strong>Trash the rest.</strong> Tick the top checkbox to select the current page. If Gmail shows a link to select all matching conversations, click it, then click Delete. The <a href="../blog/how-to-select-all-emails-gmail.html">guide to selecting all emails in Gmail</a> explains the page versus all-results difference.</li>
+        <li><strong>Rerun both searches.</strong> The <code>older_than</code> search should be empty or close to it. The <code>newer_than</code> search should still list the recent files you meant to keep.</li>
+      </ol>
+
+      <h2>Why can't I keep the email and delete only the file?</h2>
+      <p>Gmail deletes messages, and the attachment is part of the message. The Remove attachment option in Google's help applies when you reply to or forward a message. It removes the file from your new email, not from the original. If you want the old text without the file, forward the email to yourself with the attachment removed, then delete the original. That's a workaround, not a Gmail feature, and the forwarded copy has a new date.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>What about emails with Google Drive links?</h2>
+      <p>Google's search reference lists attachments and Drive files as separate kinds of content. <code>has:drive</code>, <code>has:document</code>, <code>has:spreadsheet</code> and <code>has:presentation</code> are their own searches. So <code>has:attachment older_than:1y</code> may leave Drive-link emails behind. Run <code>has:drive older_than:1y</code> separately if you want to review those as well.</p>
+
+      <h2>Can a sender cleanup tool keep recent attachments?</h2>
+      <p>Not for this job. Inbox Cleaner runs in an open Gmail tab in desktop Chrome. It ranks senders by email count and moves the selected senders' mail to Trash. It can't limit a cleanup to emails with attachments, so it would also take that sender's plain emails. Use the native Gmail searches above when attachments are the rule. The extension fits when you want a sender gone entirely, as in <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender in Gmail</a>. Its counts are email counts, not storage size.</p>
+      <p>Deleting old attachments only frees storage once Trash is emptied or the 30 days pass. Google counts Gmail messages and attachments, including Spam and Trash, toward your storage, and says large deletions can take 48 to 72 hours to show. The <a href="../blog/how-to-free-up-gmail-storage.html">guide to freeing up Gmail storage</a> covers checking whether Gmail is even the main user.</p>
+
+      <p>Source review: 25 November 2026. The search operators, the "matching messages first" caveat, the select-all link, Delete this message, attachment download and Add to Drive, the Remove attachment option for replies and forwards, storage counting and the 30-day Trash window were checked against the linked Google help pages for Gmail on a computer and Google's <a href="https://support.google.com/googleone/answer/9312312?hl=en">storage help</a>. The conversation table applies Google's caveat to attachment and age searches. It is reasoning, not a live-mailbox test, and no original screenshots are claimed. <a href="/blog/">All guides</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Can I delete just the attachment and keep the old email?</p>
+          <p class="faq-a">Not from Gmail's documented controls. The Remove attachment option Google describes applies when you reply to or forward a message, not to the original email. To keep the text without the file, forward or reply to yourself with the attachment removed, then delete the original.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does has:attachment find emails with Google Drive links?</p>
+          <p class="faq-a">Google lists attachments and Drive files as separate kinds of content for the <code>has:</code> operator, with <code>has:drive</code>, <code>has:document</code>, <code>has:spreadsheet</code> and <code>has:presentation</code> as their own searches. Run those separately if you want to review Drive-link emails too.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">When does deleting old attachments free storage?</p>
+          <p class="faq-a">Google counts Gmail messages and attachments, including Spam and Trash, toward storage. Trashed mail still counts until it is permanently deleted, which happens after 30 days or when you empty Trash. Google says large deletions can take 48 to 72 hours to show in your storage total.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "slug": "how-to-check-whats-using-gmail-storage",
+  "state": "draft",
+  "intent_owner": "how-to-check-whats-using-gmail-storage",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "how to check what is using your gmail storage",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Operator rows for in:anywhere ('Find emails across Gmail. This includes emails in Spam and Trash.'), in:archive ('Search for archived messages.'), has:attachment, and size/larger: ('Find emails by their size', example larger:10M). Also the caveat on negative operators and conversations.",
+      "review_notes": "Fetched 2026-11-26. All rows quoted above were confirmed. The page doesn't list in:sent, in:trash or in:spam. The article presents those three operators as optional and says plainly that Google's operator page doesn't list them. The page doesn't define the K/M units."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Gmail storage counts 'Gmail messages and attachments, which includes your Spam and Trash folders'. Storage is shared across services. Storage manager tools exist. The 48–72 hour update wording. Links to drive.google.com/settings/storage.",
+      "review_notes": "Fetched 2026-11-26. The quotes were confirmed. The page doesn't give click paths for the per-service breakdown on computer or mobile, so the article only names the storage page URLs and doesn't describe any UI steps."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6558?hl=en",
+      "supports": "Shared storage across Drive, Gmail, WhatsApp backups and Photos. A personal account has up to 15 GB. Trash and spam 'count against your storage limit' until permanently cleared. The has:attachment larger:10M search. The 48–72 hour update wording.",
+      "review_notes": "Fetched 2026-11-26 while signed out. The page is titled 'Manage your storage in Drive, Gmail & Photos'. It doesn't mention a Gmail-page usage indicator, and the article doesn't claim one. Third-party results disagree about whether a usage indicator still appears at the bottom of Gmail, so the article leaves it out."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9776477?hl=en",
+      "supports": "The storage manager clean-up flow: review suggested items or clean up by service, with the final step 'Permanently delete'.",
+      "review_notes": "Fetched 2026-11-26. The article doesn't list Gmail-specific storage manager categories. The page doesn't confirm them and they weren't verified while signed in. The article states only that the documented step ends in Permanently delete."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages go to Trash and can be recovered for up to 30 days, after which they are permanently deleted.",
+      "review_notes": "Fetched 2026-11-26. Confirmed. The claim that Trash counts toward storage comes from 9312312 and 6558, not from this page."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "how to check what is using your gmail storage",
+    "observation": "A standard web search returned clean.email, Fast Company, Alphr, Tom's Guide, Streak and several university KB pages (Stanford, Michigan, Maine, New School), as well as Google's 6558 and 9312312. The results mostly stop at the per-service breakdown (Drive, Gmail, Photos) plus a single larger: search. Some describe a usage indicator at the bottom of Gmail, but a Michigan KB page says it no longer shows. None gave a location-by-location check inside Gmail (anywhere, archive, attachments, Trash, Spam, Sent) or said what each check can miss.",
+    "limitation": "This was one standard US web search. It isn't a Google-specific ranking capture, and the third-party pages weren't opened."
+  },
+  "information_gain": "The article answers a second-level question that the published hub and the free-up guide don't: once Gmail is identified as the service using the space, where inside Gmail is it? It gives a location-by-location table (whole account, in:anywhere, in:archive, has:attachment, Trash/Spam, Sent), says what each check can miss, and marks which operators Google documents and which it doesn't. It also says plainly that Google's help documents no per-folder or per-sender byte report. The published how-to-free-up-gmail-storage and gmail-mailbox-full-cant-receive-emails pages each stop at the per-service breakdown plus one larger:10M or has:attachment larger:10M search.",
+  "overlap_check": "There is real overlap with how-to-free-up-gmail-storage, whose H1 is 'Free Up Gmail Storage by Reviewing What Uses It', and with the hub's 'What does the storage breakdown tell me?' table. This draft is the brief's designated intent_owner for the diagnostic query and keeps the cleanup procedure out, linking to the free-up guide for it. The unpublished drafts gmail-counts-vs-storage-by-sender (per-sender size bands) and how-much-storage-do-emails-take-gmail (estimating size) cover other angles, and this draft doesn't repeat them. A reviewer should decide whether the overlap with how-to-free-up-gmail-storage is small enough for a separate URL or whether this table belongs in that page as a refresh.",
+  "limitations": [
+    "Source and documentation review only. No live Gmail mailbox was searched, no screenshots were taken, and the storage page wasn't viewed while signed in. one.google.com/storage redirected to sign-in.",
+    "in:trash, in:spam and in:sent aren't listed on Google's operator page (7190). They're offered as optional, with a visible caveat, and their behavior wasn't tested.",
+    "The claim that in:archive misses labeled mail that isn't archived is an inference from the operator's description ('archived messages'). It wasn't tested.",
+    "The claim that has:attachment can miss large messages carrying heavy inline images is an inference: 7190 lists inline images as a separate has: value. It wasn't tested.",
+    "Search results are conversations, and result counts don't measure bytes. The article states both.",
+    "Inbox Cleaner is described from scripts/product-facts.json (sender ranking by count, Trash action, desktop Chrome with an open Gmail tab). The installed store package (3.2.1) wasn't tested. Repository manifest is 3.4.0 (unreleased)."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should do the following. Re-read the five Google pages claim by claim. Optionally confirm in a real account that in:trash, in:spam and in:sent work as shown, or remove them. Check that the 'what it can miss' cells are fair. Rule on the overlap with how-to-free-up-gmail-storage. If satisfied, record evidence_checked or publish_ready with real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

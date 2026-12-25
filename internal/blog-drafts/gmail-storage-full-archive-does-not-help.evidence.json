@@ -1,0 +1,91 @@
+{
+  "slug": "gmail-storage-full-archive-does-not-help",
+  "state": "draft",
+  "intent_owner": "gmail-storage-full-archive-does-not-help",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "why does archiving emails not fix gmail storage full",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en",
+      "supports": "Archived messages no longer appear in the inbox but stay under All mail; in:archive search; E keyboard shortcut archives; replies return archived conversations to the inbox.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Archive Gmail messages - Computer - Gmail Help'). Quoted sentence 'no longer appears in your inbox, but you can still find it under the “All mail” label' and 'Press E' confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android swipe actions can be set to Archive via Menu > Settings > General settings > Swipe actions > Right/Left swipe > Change.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Archive Gmail messages - Android phone & tablet'). Path confirmed. The page does NOT state the default swipe action, so the article says 'if that swipe direction is set to Archive' and makes no default claim."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "iPhone/iPad swipe path Menu > Settings > Inbox customizations > Mail swipe actions > Right/Left swipe > Archive.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Archive Gmail messages - iPhone & iPad'). Path confirmed; no default stated."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Delete is a separate swipe action on Android (Change > Delete); iOS equivalent is labelled Trash (checked on the iOS variant of the same answer).",
+      "review_notes": "Fetched 2026-11-26 via curl, both Android and iOS variants. Android: 'Next to \"Right swipe\" or \"Left swipe,\" tap Change Delete'. iOS: 'add \"Trash\" as a swipe action'. Article wording 'Delete (or Trash on iPhone)' matches."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/78892?hl=en",
+      "supports": "'You can find messages you delete from an IMAP folder in your \"All Mail\" label in Gmail.' and 'Don't change your IMAP settings to save deleted messages in the Trash. When you do this, any messages you delete from your email client will get permanently deleted from Gmail in 30 days.'",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Choose your IMAP email client settings for Gmail'). Both sentences confirmed verbatim. The article therefore advises cleaning up in Gmail rather than changing IMAP delete behaviour. Exact client behaviour varies by app and settings; no client was tested."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6579?hl=en",
+      "supports": "Filters can archive or delete incoming mail; filters are edited under Settings > See all settings > Filters and Blocked Addresses.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Create rules to filter your emails'). 'send email to a label, or archive, delete, star, or automatically forward your mail' and the Filters and Blocked Addresses path confirmed. The literal checkbox label 'Skip the Inbox (Archive it)' was not in the fetched text, so the article does not quote it."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Up to 15 GB shared across Gmail, Drive and Photos; 'Gmail messages and attachments, which includes your Spam and Trash folders' count; large deletions normally take up to 48–72 hours to update.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'How your Google storage works - Google One Help'). All three statements confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Operators in:archive, in:anywhere ('This includes emails in Spam and Trash'), larger:.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Refine searches in Gmail - Computer'). in:archive and in:anywhere definitions confirmed. The combinations in:archive larger:10M / larger:5M / in:anywhere larger:10M were not run live."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted mail moves to Trash, recoverable up to 30 days; select-all-conversations banner; Empty Trash now.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Delete messages in Gmail - Computer'). Confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/118708?hl=en",
+      "supports": "'When you delete an email, it's removed from every label and your inbox.'",
+      "review_notes": "Fetched 2026-11-26 via curl; sentence confirmed verbatim."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "why does archiving emails not fix gmail storage full",
+    "observation": "Standard web search returned dev.to ('Archiving your Gmail does not free a single byte'), getmailbird x2, clean.email (several locales), howtogeek, androidauthority, ghacks, hackster.io, Mozilla support threads about Thunderbird archiving leaving mail on the server, techspot, multcloud (which contradicts itself on whether archiving frees space). Common points: archive = still stored, delete + empty Trash, shared 15 GB. Result summaries did not show a diagnosis of actions that silently archive (mobile swipe action setting, IMAP client deletes landing in All Mail per Google's own IMAP guidance, archiving filters), nor Google's warning against switching IMAP deletes to Trash.",
+    "limitation": "One standard US web search summary; result pages were not opened individually. Not a ranking capture."
+  },
+  "information_gain": "A 'did I actually delete?' diagnosis table mapping four actions that archive rather than delete (Gmail app swipe set to Archive, deleting in an IMAP client such as Outlook/Apple Mail/Thunderbird, archiving filters, the E shortcut) to what Gmail does and where to check, each sourced to Google help, including Google's documented statement that IMAP-client deletions land in All Mail and its warning not to redirect them to Trash. Followed by a size-first in:archive cleanup sequence. Top results explain the misconception generically but did not show these causes.",
+  "overlap_check": "Published gmail-archive-vs-delete owns the general archive/delete comparison; this draft links it in the opening paragraph and does not repeat its table. Unpublished sibling draft gmail-inbox-empty-storage-full maps all mail locations (archive is one row); sibling drafts gmail-empty-trash-storage-still-full and gmail-storage-not-updating-after-deleting cover post-deletion lag. Residual overlap: the 48–72 hour and Trash-counts points recur across the storage cluster. Pending topics gmail-archived-emails-return-inbox and gmail-find-archived-emails-no-label are not covered here. The IMAP and swipe diagnosis is not present in any published page or existing draft (grep for 'expunge' and IMAP All Mail found none; swipe appears only in mobile bulk-delete drafts as a deletion shortcut).",
+  "limitations": [
+    "Source and documentation review only. No live Gmail mailbox, mobile app or IMAP client was tested; no screenshots exist.",
+    "Google does not document the default Gmail app swipe action, so the article makes no claim about defaults.",
+    "IMAP client delete behaviour depends on the client and its settings; the article relies on Google's general statement that IMAP-folder deletions appear in All Mail.",
+    "The in:archive larger:10M / larger:5M combinations were not executed; the in:archive result set's exact scope (e.g. Sent or labelled mail) was not tested.",
+    "48–72 hours is Google's 'normally' figure, not a guarantee.",
+    "Workspace admin retention or quota policies are out of scope."
+  ],
+  "related_links": [
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-read the ten Google pages claim by claim (especially the IMAP All Mail statement and the swipe paths), ideally confirm in a test mailbox that in:archive larger:10M behaves as described and that an IMAP client delete lands in All Mail, decide cluster overlap with the sibling storage drafts, and only then promote a record into scripts/content-records.json with real identity, verified_on and post_sha256."
+}

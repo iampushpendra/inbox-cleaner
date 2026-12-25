@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-search-operator-has-attachment.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Find and Delete Emails With Attachments in Gmail | Inbox Cleaner</title>
+  <meta name="description" content="Search has:attachment in Gmail, narrow it with filename:, larger: or from:, save files you need, then trash the results. Drive-link emails need has:drive.">
+  <meta property="og:title" content="How to Find and Delete Emails With Attachments in Gmail">
+  <meta property="og:description" content="Search has:attachment in Gmail, narrow it with filename:, larger: or from:, save files you need, then trash the results. Drive-link emails need has:drive.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-search-operator-has-attachment.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Find and Delete Emails With Attachments in Gmail",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Find and Delete Emails With Attachments in Gmail",
+    "step": [
+      { "@type": "HowToStep", "name": "Search for attachments", "text": "In Gmail on a computer, type has:attachment in the search bar and press Enter." },
+      { "@type": "HowToStep", "name": "Narrow the search", "text": "Add one condition that describes the files you want gone, such as filename:pdf, larger:5M or from:sender@example.com." },
+      { "@type": "HowToStep", "name": "Save files you still need", "text": "Open each message whose file you want to keep, hover over the attachment and click Download or Add to Drive. Deleting the email deletes its attachment." },
+      { "@type": "HowToStep", "name": "Check mixed conversations", "text": "Gmail shows a whole conversation when one message in it matches. Open threads that hold replies you want, and use More, then Delete this message, on the attachment messages only." },
+      { "@type": "HowToStep", "name": "Select and delete the rest", "text": "Tick the top checkbox to select the current page. If Gmail offers a link to select all matching conversations, click it, then click Delete." },
+      { "@type": "HowToStep", "name": "Search for Drive-link emails separately", "text": "Run has:drive to review emails that carry Google Drive links instead of attached files." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I sort Gmail search results by attachment size?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google's search help documents no sort by size. Use size thresholds instead: start with has:attachment larger:10M and lower the number on later passes. larger: measures the whole email, not one file." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I delete only the attachment and keep the email?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not with a documented Gmail control. Google's Remove attachment option applies when you reply to or forward a message, not to the original email. Deleting the email is how the attached file leaves your mailbox." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does deleting emails with attachments free storage straight away?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Deleted mail moves to Trash and still counts toward storage until it is permanently deleted, either when you empty Trash or after 30 days. Google says large deletions can take 48 to 72 hours to show in your storage total." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find attachments I sent?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Search from:me has:attachment. Your sent copy may be the only copy of that file you still have, so download anything you need before deleting." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Find and Delete Emails With Attachments in Gmail</h1>
+    <p class="blog-meta">Updated November 2026 · 4 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To find and delete emails with attachments in Gmail on a computer, search <code>has:attachment</code>, narrow it with <code>filename:pdf</code>, <code>larger:5M</code> or <code>from:</code>, save any files you still need, then select the results and click Delete. Deleting removes the whole email, and it goes to Trash for 30 days. Emails that carry Google Drive links instead of attached files need a separate <code>has:drive</code> search.
+      </div>
+
+      <p>Gmail has no "attachments" folder and no button that deletes only files. What it has is a search operator. The trick is picking the operator that matches the kind of "attachment" you actually mean, because Gmail treats attached files, Drive links and file types as different searches.</p>
+
+      <h2>Which Gmail search finds the attachments I mean?</h2>
+      <p>Google's <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail search operator reference</a> lists <code>has:</code> as finding emails that include attachments, inline images, YouTube videos, Drive files, Google Docs, Sheets and Slides. Each of those is its own search. Use the row that fits your job.</p>
+
+      <table>
+        <thead>
+          <tr><th>What you want to find</th><th>Search</th><th>What it can miss or over-include</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Any email with a file attached</td><td><code>has:attachment</code></td><td>Emails that only link to a Drive file. Google lists Drive files separately.</td></tr>
+          <tr><td>One file type, like PDFs</td><td><code>filename:pdf</code></td><td>Google describes it as matching a file name or type, so a file called <em>pdf-notes.txt</em> may also match.</td></tr>
+          <tr><td>Two file types at once</td><td><code>{filename:pdf filename:docx}</code></td><td>Curly braces mean OR in Google's reference. Check both types appear in the results.</td></tr>
+          <tr><td>A file with a known name</td><td><code>filename:invoice.pdf</code></td><td>Name variations, such as <em>invoice (1).pdf</em>, may not match exactly.</td></tr>
+          <tr><td>Big emails with files</td><td><code>has:attachment larger:5M</code></td><td><code>larger:</code> measures the whole email, not the single file.</td></tr>
+          <tr><td>Files from one sender</td><td><code>from:sender@example.com has:attachment</code></td><td>Mail that sender forwarded from someone else is still "from" them.</td></tr>
+          <tr><td>Files you sent</td><td><code>from:me has:attachment</code></td><td>Your sent copy may be the only copy of the file you have left.</td></tr>
+          <tr><td>Emails with Drive links</td><td><code>has:drive</code>, or <code>has:document</code>, <code>has:spreadsheet</code>, <code>has:presentation</code></td><td>The email holds a link. Deleting it is not the same as deleting the Drive file.</td></tr>
+        </tbody>
+      </table>
+
+      <p>Google doesn't say whether <code>has:attachment</code> also matches inline images, which it lists as a separate kind of content. If you only want real attached files, <code>filename:</code> with a file type is the tighter search. For age-based searches on top of these, see the <a href="../blog/gmail-search-operators-to-find-old-emails.html">Gmail search operators for finding old emails</a>.</p>
+
+      <h2>How do I delete the emails once I've found them?</h2>
+      <ol class="blog-steps">
+        <li><strong>Search for attachments.</strong> In Gmail on a computer, type <code>has:attachment</code> in the search bar and press Enter.</li>
+        <li><strong>Narrow the search.</strong> Add one condition from the table above, such as <code>filename:pdf</code>, <code>larger:5M</code> or <code>from:</code>. One condition at a time keeps the result set easy to check.</li>
+        <li><strong>Save files you still need.</strong> Open the message, hover over the attachment at the bottom and click Download, or Add to Drive. Google's <a href="https://support.google.com/mail/answer/30719?hl=en">attachment download help</a> covers both. It doesn't document a way to download every attachment in a search at once, so this is one message at a time.</li>
+        <li><strong>Check mixed conversations.</strong> Google's reference notes that "Gmail identifies matching messages first." A thread can appear because one message in it has a file, even if later replies don't. Open threads with replies you want to keep, then click More next to Reply and choose Delete this message on the attachment messages only. Google's <a href="https://support.google.com/mail/answer/7401?hl=en">deletion help</a> documents this option for conversation view.</li>
+        <li><strong>Select and delete the rest.</strong> Tick the top checkbox to select the current page. If Gmail shows a link to select all matching conversations, click it, then click Delete. The guide to <a href="../blog/how-to-select-all-emails-gmail.html">selecting all emails in Gmail</a> explains the page versus all-results difference.</li>
+        <li><strong>Search for Drive-link emails separately.</strong> Run <code>has:drive</code> if you also want to review emails that share files as links.</li>
+      </ol>
+
+      <p>Deleted emails go to Trash. Google says you can recover them for up to 30 days, after which they're permanently deleted.</p>
+
+      <h2>Why doesn't has:attachment find some emails with files?</h2>
+      <p>Usually because the file was never attached. Google's <a href="https://support.google.com/mail/answer/6584?hl=en">attachment help</a> says personal Gmail accounts can send up to 25 MB, and that above the limit Gmail "automatically removes the attachment and adds it as a Google Drive link in the email." Big videos and file bundles often arrive that way. Those emails are found with <code>has:drive</code>, not <code>has:attachment</code>. Work and school accounts have limits set by their administrator.</p>
+      <p>A file shared as a Drive link is stored in Google Drive, not inside the email. Deleting the email removes the link, not the Drive file. If storage is the reason you're cleaning, emails with real attachments are the ones to look at first. Start with <a href="../blog/gmail-delete-emails-by-size.html">deleting Gmail emails by size</a> or <a href="../blog/how-to-find-biggest-emails-gmail.html">finding your biggest emails</a> instead.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Can a sender cleanup tool delete only attachment emails?</h2>
+      <p>Not Inbox Cleaner. It runs in an open Gmail tab in desktop Chrome, ranks senders by email count and moves the selected senders' mail to Trash. It can't limit a cleanup to emails with attachments, so it would also take that sender's plain emails. Use the native searches above when the file is the rule. The extension fits when you want a sender gone entirely, as in <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender in Gmail</a>. Its counts are email counts, not storage size.</p>
+      <p>Trashed mail still counts toward storage until Trash is emptied or the 30 days pass, and Google says large deletions can take 48 to 72 hours to show. The <a href="../blog/how-to-free-up-gmail-storage.html">guide to freeing up Gmail storage</a> covers checking whether Gmail is even the main user of your space.</p>
+
+      <p>Source review: 25 November 2026. The <code>has:</code>, <code>filename:</code>, <code>larger:</code>, <code>from:</code> and curly-brace OR syntax, the "matching messages first" note, Delete this message, the select-all link, the 30-day Trash window, attachment download and Add to Drive, and the 25 MB Drive-link behaviour were checked against the linked Google help pages for Gmail on a computer. The "may miss" column is our reading of those pages, not a live-mailbox test, and no original screenshots are claimed. <a href="/blog/">All guides</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Can I sort Gmail search results by attachment size?</p>
+          <p class="faq-a">Google's search help documents no sort by size. Use size thresholds instead: start with <code>has:attachment larger:10M</code> and lower the number on later passes. <code>larger:</code> measures the whole email, not one file.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I delete only the attachment and keep the email?</p>
+          <p class="faq-a">Not with a documented Gmail control. Google's Remove attachment option applies when you reply to or forward a message, not to the original email. Deleting the email is how the attached file leaves your mailbox.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does deleting emails with attachments free storage straight away?</p>
+          <p class="faq-a">No. Deleted mail moves to Trash and still counts toward storage until it is permanently deleted, either when you empty Trash or after 30 days. Google says large deletions can take 48 to 72 hours to show in your storage total.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">How do I find attachments I sent?</p>
+          <p class="faq-a">Search <code>from:me has:attachment</code>. Your sent copy may be the only copy of that file you still have, so download anything you need before deleting.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

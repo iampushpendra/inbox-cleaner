@@ -1,0 +1,99 @@
+{
+  "slug": "offboarding-employee-gmail-cleanup",
+  "state": "draft",
+  "intent_owner": "offboarding-employee-gmail-cleanup",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to clean up an employee gmail account during offboarding",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-28",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://knowledge.workspace.google.com/admin/getting-started/options-to-preserve-former-employee-data",
+      "supports": "Lists preservation options: data migration service ('You can transfer the email data from the old user account to a new or existing user account'), Vault export ('export a user's email data for access outside Google Workspace'), Archived User license, and email forwarding 'After preserving any email data'. 'Before transferring data for a deleted user, you need to restore that user within 20 days of deletion.' 'Google Workspace license fees for the account holding the transferred data are still necessary.' Supports table rows 3-4, step 4, the separate-account licence note and FAQ 3.",
+      "review_notes": "Fetched 2026-11-28 via web-fetch subagent, HTTP 200, 'Last updated 2026-11-10 UTC'. The page offers no mailbox-delegation option for former employees, so the article does not recommend delegation."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/users/delete-or-remove-a-user-from-your-organization",
+      "supports": "Gmail messages and attachments are deleted with the user. 'During the deletion process, super admins can transfer the user's Drive and Docs files, primary Calendar data, and Data Studio data' (Gmail not included); Gmail options are 'Migrate email to another account' and 'Redirect incoming messages to another email address'. 'You can restore a deleted account for up to 20 days' (restores Gmail that wasn't transferred). 'Twenty days after a user's account is deleted, their email address is removed from Google Workspace.' 'A deleted user's data is unrecoverable once it's deleted.' Best practices: 'wiping the user's mobile devices, resetting their sign-in cookies, or revoking their security keys.' Supports quick answer, table row 6, steps 2, 4 and 7, FAQ 2 and 3.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200, 'Last updated 2026-11-10 UTC'. Fetch truncated at ~40k of 49.7k chars; quotes used are from the verbatim portion except 'unrecoverable', which a second fetch quoted verbatim. Page does not say what happens to mail sent to a deleted address during the 20 days; the article does not claim bounce behavior."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/users/suspend-a-user-temporarily",
+      "supports": "'Email, documents, calendars, and other data aren't deleted.' 'New email and calendar invitations are blocked.' 'Suspended accounts are still charged at the same rate as active accounts on both the Annual billing plan and the Flexible plan.' Google-initiated suspensions may still receive mail. Supports table row 1, step 2-3 and FAQ 1.",
+      "review_notes": "support.google.com/a/answer/33312 301-redirected here; fetched 2026-11-28, HTTP 200, 'Last updated 2026-11-10 UTC'. FAQ 1 is scoped to admin suspension because of the Google-initiated exception. Page says nothing about delegate or admin access to a suspended mailbox; the article claims none."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts",
+      "supports": "Archiving 'securely retain[s] their data'; archived users can't sign in; 'Can't receive new email and calendar invitations'; data 'available to other users in your organization who have a Google Vault license'; 'active Google Workspace license becomes available to reassign to another user within 24 hours'; 'Data for archived users counts toward your organization's pooled storage limit.' Supported editions: Business Starter/Standard/Plus, Enterprise Standard/Plus, Education. Supports table row 2 and step 4.",
+      "review_notes": "support.google.com/a/answer/9048836 301-redirected here; fetched 2026-11-28, HTTP 200, 'Last updated 2026-11-17 UTC'. Without an Archived User subscription, Business/Enterprise admins archive via the delete flow; the article says 'Archived User license' and does not detail that flow."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/vault/preserve-data-for-users-who-leave-your-organization",
+      "supports": "'If you delete a user, you also delete that user's Google Workspace data, including data held or retained by Vault.' Recommends assigning an Archived User license; 'Do not delete the account.' Supports quick answer, table row 6 and FAQ 4.",
+      "review_notes": "support.google.com/vault/answer/2736622 301-redirected here; fetched 2026-11-28, HTTP 200. Fetch truncated; the key warning came from the model-summary portion, so a reviewer must confirm the exact wording on the live page."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/migrate/migrate-email-with-the-new-data-migration-service",
+      "supports": "Data import tool for email; super admin required; target user needs a Gmail-enabled license. Supports table row 3 and step 4.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200, 'Last updated 2026-11-10 UTC'. The Workspace-source section was in the truncated part (summary only) and examples use two different domains; same-organization user-to-user import is implied by the delete-user page's 'Migrate email to another account' link, not shown step by step. The page does not say how imported mail is labeled; the article says so explicitly."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/redirect-or-forward-gmail-messages-to-another-user",
+      "supports": "'Email forwarding using recipient address map' on the Gmail Routing page; redirect only or 'Also route to original destination'; changes can take up to 24 hours. Supports table row 5 and step 3.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200, 'Last updated 2026-11-10 UTC'; the menu path and 24-hour figure came from the summary portion. Page does not say whether the map works after the user is deleted; the article only places routing before deletion and does not claim post-deletion behavior."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Search operators used in the sender-inventory table: subject:, OR, quoted phrases, {} OR-group, newer_than:, from:.",
+      "review_notes": "Not re-fetched in this run; the operators are those already cited across published guides. The four inventory searches were not run against a mailbox; the article labels them untested starting points."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages go to Trash and are recoverable for 30 days (CTA and footer statement).",
+      "review_notes": "Cited per blog_prompt.md; not re-fetched in this run (fetched 2026-11-28 by the sibling delete-emails-shared-mailbox-workspace draft run)."
+    },
+    {
+      "url": "https://support.google.com/chrome/a/answer/7532015?hl=en",
+      "supports": "Admins can block Chrome Web Store extension installs for managed accounts (extension paragraph).",
+      "review_notes": "Not fetched in this run; relied on the clean-up-google-workspace-inbox draft evidence from 2026-11-28. Reviewer should re-open. The article's visible Sources paragraph does not list this URL; add it there if the reviewer wants the claim cited inline."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-28",
+    "query": "how to clean up an employee gmail account during offboarding",
+    "results_reviewed": [
+      "GitLab handbook: Google Workspace Deprovisioning (company-specific policy, 90-day delegation window)",
+      "1Password SaaS Manager: Offboard accounts from Google Workspace (vendor)",
+      "UNC Asheville KB: employee separation Google data (university IT)",
+      "Mailbird: hidden risks of offboarding employees who owned Gmail conversations (vendor blog)",
+      "ITGenius, Promevo, Patronum, SysTools, Electric (reseller/vendor offboarding checklists)",
+      "Google Workspace Admin Help pages listed in sources (via a second, Google-restricted search)"
+    ],
+    "observation": "Results are admin checklists (suspend, reset password, delegate, export, transfer Drive, delete) mostly from vendors selling offboarding or backup tools. None reviewed lays out, in one table, what each Workspace action does to existing mail, new mail and licensing (notably that suspension and archiving both block new mail, so routing is a separate step, and that Gmail can't be transferred in the deletion dialog), and none treats the departing user's sender list as an inventory of third-party accounts to reassign before mail is cleaned.",
+    "limitation": "One standard US web search plus one Google-domain search; third-party pages judged from search summaries only."
+  },
+  "information_gain": "A side-by-side table of six Workspace offboarding actions (suspend, archive, migrate, Vault export, routing map, delete) showing the effect on existing mail, new incoming mail, and licensing/recovery, from Google's separate admin pages; a safe order of operations that puts mail cleanup after preservation and deletion last; and a sender-inventory step with search recipes to find services, billing and customers tied to the departing address before noise is deleted. Also flags that migrating into an existing inbox mixes senders, so sender-wide deletion would hit the recipient's own mail.",
+  "overlap_check": "Hub delete-all-emails-from-one-sender-gmail is linked for the actual sender-deletion mechanics and not repeated. how-to-select-all-emails-gmail and gmail-archive-vs-delete linked for selection and archive decisions. Unpublished drafts: clean-up-google-workspace-inbox (user's own work inbox, Vault retention table, 25-day admin restore) — this draft is admin-side lifecycle of a departed user and does not repeat the 25-day restore material; delete-emails-shared-mailbox-workspace (delegation/shared inbox) — not covered here; gmail-cleanup-before-closing-account and delete-emails-from-inactive-accounts-gmail are personal-account topics. Reviewer should confirm the Vault deletion warning isn't duplicated awkwardly with clean-up-google-workspace-inbox when both publish.",
+  "limitations": [
+    "Documentation and source review only. No live Workspace tenant, suspension, archive, migration, routing map or deletion was performed; no screenshots.",
+    "The four sender-inventory searches were not run against a mailbox; they are labeled as untested starting points.",
+    "Several fetched pages were truncated; the Vault deletion warning, routing menu path/24-hour figure and data import tool limits came from model-summary portions and need confirmation on the live pages.",
+    "Google does not document how mail imported with the data import tool is labeled, nor whether a recipient address map keeps working after the user is deleted; the article states the first gap and avoids the second claim.",
+    "Admin console menus, editions and Archived User licensing vary and change; the article tells readers to confirm in their console and is not legal advice.",
+    "Inbox Cleaner was not tested on a migrated or delegated mailbox. Extension claims are limited to long-standing behavior (open Gmail tab, sender grouping, Trash, conversation counts not bytes, no exceptions in sender-wide deletion). Repository manifest is 3.4.0; the Chrome Web Store build may differ.",
+    "Two sources (chrome/a/answer/7532015 and mail/answer/7401) were relied on from sibling drafts' same-day fetches rather than re-fetched in this run."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "7b273263ba06343ce04545f3e6cb127a62d1ce42328e270ac772a39f25649631",
+  "review_needed": "An independent reviewer should re-open each source, especially the Vault 'deleting a user deletes held/retained data' warning, the suspend-page 'new email blocked' and billing lines, the archive-page license/24-hour and storage lines, and the routing page menu path; decide whether the extension paragraph needs the Chrome policy source cited inline; check the four search recipes are reasonable; and confirm no collision with the clean-up-google-workspace-inbox draft. Then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

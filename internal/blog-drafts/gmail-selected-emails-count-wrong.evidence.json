@@ -1,0 +1,65 @@
+{
+  "slug": "gmail-selected-emails-count-wrong",
+  "state": "draft",
+  "intent_owner": "gmail-selected-emails-count-wrong",
+  "hub_slug": "how-to-select-all-emails-gmail",
+  "target_query": "why does gmail show a different number of selected emails",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-22",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Conversation view groups replies ('When people reply to an email, Gmail groups their responses together in conversations'); setting path Settings > See all settings > Conversation View > Conversation view on/off > Save Changes; with it off each email 'shows up in your inbox separately'; a conversation breaks off when the subject changes or it gets to more than 100 emails.",
+      "review_notes": "Fetched 2026-11-22 by the drafting agent through a web-fetch subagent. Confirmed the grouping quote, the setting path and the 100-email split. The page does not say whether conversation view is on by default and has no mobile notes, so the article makes no default or mobile-setting claim."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Select box at the top left above messages selects the current page; the notification shows the number of selected conversations, e.g. 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'; click the link to select all conversations; Delete a message in a conversation: open the message, More next to Reply, Delete this message; Trash recovery for up to 30 days.",
+      "review_notes": "Fetched 2026-11-22. Confirmed the select-box wording, the notification example verbatim, the 'Delete this message' steps and the 30-day statement. This page is the main support for 'the notice counts conversations'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android: touch and hold a message, tap Select all; 'By default, Gmail selects up to 50 messages to delete'; tap Select all again for 50 more.",
+      "review_notes": "Fetched 2026-11-22. Confirmed the 'messages' unit and the 50 default. The iPhone variant was not re-fetched in this run (a sibling draft recorded the same wording on 2026-11-22). The page does not mention a desktop-style all-matching link, so the article describes that absence only as absence from Google's instructions."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.' Example -is:starred can return a conversation containing starred emails.",
+      "review_notes": "Fetched 2026-11-22. Quote confirmed verbatim. The article uses 'identifies matching messages first' to explain why a whole conversation appears when one message matches; Google states this in the negative-operator context, and the article does not claim more than that."
+    }
+  ],
+  "product_source_review": {
+    "files": ["content.js"],
+    "observation": "countQueryTotal reads Gmail's own result-range total for a sender search and marks 'of many' results as unknown; scan rows are de-duplicated by thread id; up to 250 senders are counted (MAX_SENDERS_TO_COUNT). The article therefore says counts follow how Gmail groups results rather than measuring individual emails or storage, and that some counts are approximate (~).",
+    "limitation": "Repository source at manifest 3.4.0 only. The installed Chrome Web Store package was not inspected, and the article avoids stating that counts equal conversations exactly."
+  },
+  "serp_review": {
+    "checked_on": "2026-11-22",
+    "query": "why does gmail show a different number of selected emails conversations vs messages; gmail maximum page size setting conversations per page",
+    "observation": "Results were mostly Thunderbird and Mozilla forum threads, a third-party analytics vendor's FAQ explaining that Gmail counts threads, university IT knowledge-base articles on conversations, clean.email and other select-all how-tos, and page-size guides that disagree on the available values. None put the selection notice, all-results link, conversation-view-off view, the app's 50-message selection and third-party tool counts side by side, and none used a mixed conversation to show matching emails versus selected conversations versus emails inside the selection.",
+    "limitation": "Two standard US web searches. The characterisation rests on the search tool's summary of titles and snippets; result pages were not opened. Not a Google-specific ranking capture."
+  },
+  "information_gain": "A 'which count am I looking at' table that maps five places a count appears (desktop selection notice, the all-conversations link, conversation view off, the Gmail app's Select all, other tools) to the unit each counts, each tied to Google Help. Plus a labelled synthetic mixed-conversation example (3 conversations, 5 matching emails, 8 emails inside the selection) that shows why all three numbers are correct at once and why a conversation-level action can include non-matching replies, with Google's documented 'Delete this message' as the per-email alternative.",
+  "overlap_check": "how-to-select-all-emails-gmail (hub) covers the page-versus-all procedure but not conversations-versus-messages counting. gmail-select-all-conversations-not-showing covers a missing link. inbox-cleaner-vs-native-gmail has a synthetic mixed thread about starred replies and a sender-overlap count model, but frames them as a tool comparison, not a selection-count explanation. The pending gmail-search-exclude-recent-replies topic covers mixed-age deletion scope. This draft links out instead of repeating those and keeps the deletion caution brief.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test was run; the mixed-conversation table is synthetic and labelled as such in the article.",
+    "Google documents the notice unit through its example ('conversations'), not as a formal rule for every view. The article says 'counts conversations' based on that example and the conversation-view page.",
+    "The statement that a selected conversation's action covers all of its emails is presented as the safe assumption ('treat a selected conversation as all of its emails unless you have opened it and checked'), not as a tested behavior.",
+    "Gmail's Maximum page size help was not confirmed from an official page (the candidate Workspace page redirected off-host and was not fetched; third-party value lists disagree), so the article mentions the page-size setting without values.",
+    "The iPhone variant of answer 7401 was not re-fetched in this run; the article cites only the Android page.",
+    "The extension paragraph is based on repository source at manifest 3.4.0; the released store version was not verified. Manifest 3.4.0 archive and protection options are not mentioned."
+  ],
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/how-to-delete-old-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-open answers 5900, 7401 (computer and Android) and 7190 claim by claim, decide whether 'the notice counts conversations' is adequately supported, ideally reproduce the mixed-conversation case in a disposable Gmail account (which would allow a synthetic_fixture or live_mailbox record with saved assets), confirm the extension count wording against the released store version, then record evidence_checked or publish_ready with their real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

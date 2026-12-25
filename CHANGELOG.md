@@ -8,6 +8,13 @@ Versioning: see `VERSION` file (semver, no `package.json` — this isn't a Node/
 
 ### Editorial pipeline
 
+- The daily job had failed every day from 8 to 25 December: uncommitted copies of an already-pushed post blocked its merge. It now runs in a dedicated clone that no working edits can block.
+- Writing and review moved back to Claude Code, in separate sessions with file and web tools only. `scripts/daily_publish.py` does approval, gates, commits and pushes.
+- Added `scripts/growth_loop.py`: Search Console data now ranks new topics, picks one weak page a day to rework, records before/after figures and supplies new topics weekly.
+- Target is 5 new posts and 1 refresh a day, with catch-up runs at 2 PM and 8 PM.
+
+Earlier in this release:
+
 - The daily blog job now writes with OpenCode's free models (`opencode/deepseek-v4.1-flash-free`, falling back to `seaglass-alpha-free` then `mimo-v2.6-flash-free`) instead of `claude -p`, runs once a day at 09:00 and publishes up to 5 articles per run. OmniRoute's free routing was tried and rejected: its combo lands on gemini-3.1-flash-lite and its `oc/*` upstreams return 400/429.
 - Topic selection reviews existing drafts before drafting new ones, so a daily run works through the reviewed backlog instead of stockpiling unreviewed drafts.
 - A scheduled run may now perform a real source review and promote its own evidence record to `publish_ready` before publishing; a draft that fails review is deferred so the queue keeps moving.

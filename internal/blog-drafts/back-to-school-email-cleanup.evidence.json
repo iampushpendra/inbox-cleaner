@@ -1,0 +1,88 @@
+{
+  "slug": "back-to-school-email-cleanup",
+  "state": "draft",
+  "intent_owner": "back-to-school-email-cleanup",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "back to school gmail cleanup for students",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-30",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/edu/classroom/answer/6141557?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "Computer steps: classroom.google.com > Settings > 'Allow email notifications' switch; per-class: 'Next to Class notifications, click the Down arrow' then per-class switch. Still sent when off: 'Course changes, such as ownership transfer and copying a course', 'Drive quota exceeded errors', 'Abuse alerts for customer accounts', 'Any notifications related to guardians'. Student types include 'Due-date reminders for your work' and 'Returned work and grades from your teachers'. Supports step 2, the 'rest of term' section and FAQ 2.",
+      "review_notes": "Fetched 2026-11-30 via WebFetch, HTTP 200. Mobile variant (same answer id, Android/iOS) says device settings are managed separately; article only says the phone app has its own notification settings. Article paraphrases 'Abuse alerts for customer accounts' as 'abuse alerts'."
+    },
+    {
+      "url": "https://support.google.com/edu/classroom/answer/6024971?hl=en",
+      "supports": "Admin-side page 'Allow Classroom email notifications for teachers and students': admins must enable services and allow Classroom email. Supports the bullet that Classroom email depends on school settings.",
+      "review_notes": "Seen in search results 2026-11-30 (title and snippet only); not fetched in full. Reviewer should open and confirm the admin-control wording."
+    },
+    {
+      "url": "https://support.google.com/groups/answer/46608?hl=en",
+      "supports": "Subscription > 'No email'; 'click Leave group' then 'Yes, leave group'; email 'group name+unsubscribe@group domain'; work/school accounts 'can't leave a group that your administrator set to include all members of your work or school'; leaving only from the desktop site. Supports the school-account bullet and step 3.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. Desktop-only leave claim came from search snippet of same page; article says 'On the desktop Google Groups site' which is consistent."
+    },
+    {
+      "url": "https://support.google.com/chrome/a/answer/7532015?hl=en",
+      "supports": "'Set Chrome app and extension policies (Windows)': ExtensionSettings installation mode 'blocked' means 'Users can't install apps or extensions from the Chrome Web Store'. Supports the school-account extension bullet and FAQ 3.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. Page is the Windows policy page; equivalent admin-console controls exist for ChromeOS/managed users but were not separately fetched. Article claim is general ('can set Chrome to block installs')."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "from:, before:/after: (e.g. after:2004/04/16), older_than: with d/m/y, list:, filename: (e.g. filename:pdf), and negative-operator caveat 'conversations with excluded criteria may still appear'. Supports steps 1 and 4 and the search caveat paragraph.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200. OR syntax in step 1 is a standard Gmail search feature also on this page; reviewer should confirm. Example queries were not run against a live mailbox."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'When you delete a message in Gmail, it's moved to Trash.' Recoverable within 30 days; 'After 30 days: The message is permanently deleted.' Supports quick answer and step 5.",
+      "review_notes": "Fetched 2026-11-30, HTTP 200."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-30",
+    "query": "back to school gmail cleanup for students",
+    "results_reviewed": [
+      "alicekeeler.com - 7 Steps to Clean Up Your Gmail (2021, teacher audience)",
+      "alicekeeler.com - School is Out: 7 Tips to Clean Up Your G Suite (2018, teacher audience)",
+      "alicekeeler.com - Tech Tips for End of Year Digital Cleanup (2024, teacher audience)",
+      "University of Maine System KB - Cleaning Out Gmail Without Losing Important Files",
+      "VCU Collaborate - Clean up your Google mail (storage/retention)",
+      "Edutopia - Managing your Gmail inbox: tips for educators",
+      "gatlabs.com education post (admin-tool vendor)"
+    ],
+    "observation": "Results target teachers, admins or university storage quotas; several are years old. None reviewed combine a student keep/stop/delete decision table with stopping Classroom and Google Groups mail at the source before bulk deletion, or explain school-account extension restrictions."
+  },
+  "information_gain": "Student-specific order of operations (protect records, stop senders at source, then delete) with a decision table mapping typical school mail types to keep/archive/turn off/unsubscribe/delete, sourced Classroom per-class notification steps and the list of emails that still arrive when off, Google Groups school-account leave limitation, and when a sender-wide extension does and does not fit (school-admin blocks, no date filtering).",
+  "overlap_check": {
+    "hub": "delete-all-emails-from-one-sender-gmail covers generic sender deletion; this post links to it and only adds the student-mail context.",
+    "pending_siblings": "family-gmail-account-cleanup-kids (draft) covers parental access and Family Link; delete-old-college-emails-gmail (pending, no draft) should own leaving/graduating and losing a school account - this draft deliberately avoids graduation/account-deletion claims.",
+    "published": "how-to-select-all-emails-gmail, gmail-archive-vs-delete, how-to-unsubscribe-from-emails-gmail, gmail-filters-delete-emails-automatically are linked rather than duplicated."
+  },
+  "limitations": [
+    "Documentation-only source review; no live student mailbox, Classroom account or managed Chrome was tested.",
+    "The example sender from:classroom.google.com is not confirmed by an official page; the article tells readers to check the sender address on their own notification first.",
+    "Classroom and Groups menu labels may vary by platform, language and school admin settings.",
+    "Admin controls (extension blocking, Classroom email, all-member groups) differ by school; article states possibilities, not defaults.",
+    "No screenshots or original testing assets."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/how-to-unsubscribe-from-emails-gmail.html",
+    "/blog/gmail-filters-delete-emails-automatically.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "5c4e9199a30d8173b617ddcdac900c14c7260f59b8867b8f12cb4eb5cd3c9ae3",
+  "review_needed": [
+    "Open classroom/answer/6024971 and confirm admin-control wording.",
+    "Confirm the Classroom notification sender domain on a real notification, or soften the example further.",
+    "Confirm OR operator wording on mail/answer/7190.",
+    "Recompute post_sha256 after any edit; drafting run did not set evidence_checked or publish_ready."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "gmail-select-all-search-results-keyboard",
+  "state": "draft",
+  "intent_owner": "gmail-select-all-search-results-keyboard",
+  "hub_slug": "how-to-select-all-emails-gmail",
+  "target_query": "how to select gmail search results with keyboard shortcuts",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-23",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/6594?hl=en",
+      "supports": "Shortcuts won't work unless keyboard shortcuts are turned on (Settings > See all settings > Settings tab > Keyboard shortcuts on > Save Changes); not supported by all languages or keyboards; Ctrl on PC vs Command on Mac; custom keyboard shortcuts via Advanced; listed keys: / Search mail, x Select conversation, * + a Select all conversations, * + n Deselect all, * + r/u/s/t read/unread/starred/unstarred, # Delete, e Archive, v Move to, l Label as, z Undo last action, ? shortcut help, j/k older/newer conversation, g + n / g + p next/previous page.",
+      "review_notes": "Fetched 2026-11-23 by the drafting agent through a web-fetch subagent; each key in the article table matched against the page's listed label. The page does NOT list Shift+x/range select, a key for leaving the search box (Esc), or any shortcut for the 'select all conversations that match' link; the article states those absences. The page does not say whether shortcuts default to on or off, nor the scope of * + a, so the article avoids both claims."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Select box above messages selects all messages on the current page; notification example 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'; click the link in the notification to select all conversations; deleted mail goes to Trash, recoverable up to 30 days, then permanently deleted.",
+      "review_notes": "Fetched 2026-11-23. Quotation in the article matches. The page describes the checkbox, not * + a; the article's page-scope reading of * + a is labelled as inference and tells readers to read the notification."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6593?hl=en",
+      "supports": "By default, emails in Spam and Trash aren't included in a standard search.",
+      "review_notes": "Fetched 2026-11-23. Confirmed the Spam/Trash default. The page says nothing about selecting search results."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Negative operators: Gmail identifies matching messages first, so -is:starred can return a conversation containing starred messages; older_than operator exists.",
+      "review_notes": "Fetched 2026-11-23; caveat wording confirmed verbatim. Page does not mention selecting results."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android app: touch and hold a message, then tap Select all.",
+      "review_notes": "Not re-fetched this run; wording carried from the 2026-11-22 sibling draft review (gmail-select-all-greyed-out). Reviewer should re-open."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-23",
+    "query": "how to select gmail search results with keyboard shortcuts select all *a; gmail keyboard shortcut \"select all conversations that match this search\"",
+    "observation": "Results were Google's shortcut page (6594) plus generic shortcut listicles (HubSpot, Zapier, Kinsta, PopSci, Tom's Guide, Android Authority, Berkeley PDF). They list * + a and say shortcuts must be enabled; some describe it as selecting the current screen. None gives a search-specific sequence (/ search, leaving the search box, * + a, reading the notification, extending via the link, # or e, z), and none states that Google lists no shortcut for the select-all-matching link.",
+    "limitation": "Two standard US web searches; characterisation based on the search tool's summaries of titles/snippets, result pages not opened. Not a Google-specific ranking capture."
+  },
+  "information_gain": "A search-results-specific keyboard sequence with an explicit scope boundary: * + a covers the loaded page, Google lists no key for the 'select all conversations that match this search' link (one click required), plus the focus pitfall of typing * a into the search box. A table maps each Google-listed selection/action key to its use on search results, and the article names what Google does not list (range select, the all-matches link, a leave-search-box key).",
+  "overlap_check": "how-to-select-all-emails-gmail (hub) covers checkbox selection and contains no keyboard content. gmail-select-all-conversations-not-showing covers the missing link and is linked rather than repeated. Pending gmail-select-all-greyed-out mentions * a only in one table row/FAQ about the setting. Pending gmail-keyboard-shortcuts-power-user targets broad 'hidden shortcuts' lists, a different intent; this draft stays scoped to selecting search results.",
+  "limitations": [
+    "Documentation and search-result review only. No live Gmail mailbox, keyboard or browser test was run; the brief's 'test procedural claims' requirement is not met and the article says no test is claimed.",
+    "Google does not state the scope of * + a; the page-only reading is inferred from the checkbox instructions in answer/7401 and the article labels it as such.",
+    "How focus leaves the search box after Enter is not documented by Google and was not tested; the article advises a click rather than asserting Esc works.",
+    "Whether Tab/Enter can reach the select-all-matching link by keyboard was not tested, so the article says a click is needed.",
+    "The extension paragraph sticks to long-standing behaviour; manifest 3.4.0 Archive/protection options are not mentioned because store release was not verified.",
+    "The Android help page was not re-fetched in this run."
+  ],
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-select-all-conversations-not-showing.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent reviewer should re-open 6594 and 7401 claim by claim, ideally run the six-step sequence in a real Gmail tab (shortcuts on, a search with >1 page of results) to confirm * + a page scope, the search-box focus behaviour and whether the all-matches link is keyboard-reachable, then record evidence_checked or publish_ready with real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

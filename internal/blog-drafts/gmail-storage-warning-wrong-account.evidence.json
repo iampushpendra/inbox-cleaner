@@ -1,0 +1,73 @@
+{
+  "slug": "gmail-storage-warning-wrong-account",
+  "state": "draft",
+  "intent_owner": "gmail-storage-warning-wrong-account",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "why does gmail show storage full for a different google account",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-27",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Each Google Account includes up to 15 GB shared across Gmail, Drive and Photos. Over-quota Gmail send/receive 'can be impacted'. Content is eligible for deletion after 2 years over quota, with at least 3 months' notice. Gmail storage includes Spam and Trash. Totals normally take up to 48–72 hours to update.",
+      "review_notes": "Fetched 2026-11-27 (title 'How your Google storage works - Google One Help'). Verbatim quotes confirmed: 'Each Google Account includes up to 15 GB of storage, which is shared across Gmail, Google Drive, and Google Photos', 'Your content will be eligible for deletion when you have been over your storage quota for 2 years', 'it normally takes up to 48–72 hours for Google's systems to accurately update the storage space'. The article doesn't quote 15 GB as universal. Its per-account framing rests on 'Each Google Account'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "At the storage limit, you can't send or receive email and messages sent to you go back to the sender. Trash and Spam count until they are cleared. Allow 48–72 hours for an update.",
+      "review_notes": "Fetched 2026-11-27 (title 'Manage your storage in Drive, Gmail & Photos - Gmail Help'). Quotes confirmed: 'You can't send or receive emails.', 'Messages sent to you go back to the sender.', 'Until you permanently clear items in these folders, they count against your storage limit.' The bounce row in the article's table is inferred from 'messages sent to you go back to the sender'. Google doesn't document the wording of bounce messages, so the article doesn't quote any."
+    },
+    {
+      "url": "https://support.google.com/accounts/answer/1721977?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "You switch accounts from the profile menu. The default account is often the first one signed in. The default on mobile varies by operating system and app.",
+      "review_notes": "Fetched 2026-11-27 (title 'Sign in to multiple accounts at once - Computer - Google Account Help'). Quotes confirmed: 'On the menu, select the account you'd like to use.', 'In many cases, your default account is the one you signed in with first.', 'On mobile devices, your default account can vary depending on your device's operating system and the apps you use.' The page does NOT say that one.google.com/storage or links in warning emails open in the default account. The article therefore frames this as 'check the address on the profile icon' and doesn't present it as documented link behaviour."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9004014?hl=en",
+      "supports": "With a 100 GB Google One upgrade, all members of the family share the 100 GB. Each person also keeps up to 15 GB of personal storage. Over quota, Gmail can't send or receive and messages are returned to the sender.",
+      "review_notes": "Fetched 2026-11-27 (title 'How your existing storage works with Google One - Google One Help'). Quote confirmed: 'With a 100 GB storage upgrade via Google One, all members of your family share 100 GB.' The page doesn't say who gets notified when shared storage is full, who can buy more, or what the member limit is. The article doesn't claim any of those. An unsourced sentence saying only the manager can see or change the plan was removed during drafting."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/10957?hl=en",
+      "supports": "Gmail can forward new messages to another address. By default, automatic forwarding sends all Gmail messages to the new address.",
+      "review_notes": "Fetched 2026-11-27 (title 'Automatically forward Gmail messages to another account - Gmail Help'). Quote confirmed: 'By default, automatic forwarding sends all your Gmail messages to the new address.' The page doesn't discuss storage warnings specifically. The article says only that a forwarded warning 'can' arrive in another inbox. Whether Google's storage notification emails are themselves forwarded wasn't tested."
+    }
+  ],
+  "sources_rejected": [
+    {
+      "url": "https://support.google.com/a/answer/9223653?hl=en",
+      "reason": "Intended as a Google Workspace pooled-storage source. On 2026-11-27 it redirected to an unrelated data-regions page on knowledge.workspace.google.com. The article's work/school row therefore says only 'ask your administrator', and this gap is recorded as a limitation."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-27",
+    "query": "why does gmail show storage full for a different google account",
+    "observation": "The standard web search returned Google help pages 6374270 and 9312312 (several language and product variants), a 2020 Google Account community thread about a warning email whose link showed another account's usage, appuals, AARP, askleo, thewindowsclub and two Mozilla support threads. The results say to check the profile picture or sign out of other accounts, and they mention pooled storage and Trash. None of them separates out bounces (the recipient is full), forwarding, the phone app's selected account, family-plan storage, and work or school accounts. None gives a where-you-saw-it → which-account → how-to-confirm → don't-do-yet table.",
+    "limitation": "One standard US web search. This isn't a Google-specific ranking capture, and the third-party result pages weren't opened individually."
+  },
+  "information_gain": "An account-identity decision table for 'storage full' warnings that seem to belong to the wrong account. It covers six sources of confusion: a bounce from a full recipient, a forwarded warning, a different account in the same browser, the account selected in the phone app, family-plan shared storage and organization-managed work or school accounts. For each it gives the way to confirm and the action to avoid. A six-step checklist runs before buying storage or deleting. The hub page gmail-mailbox-full-cant-receive-emails has only a one-line 'the displayed account is wrong → switch' table row. It doesn't cover bounces, forwarding, the phone app or family sharing.",
+  "overlap_check": "The hub gmail-mailbox-full-cant-receive-emails covers restoring delivery. gmail-storage-upgrade-vs-cleanup covers the buy-versus-clean decision, and how-to-free-up-gmail-storage covers reducing usage. This draft stops once the correct account has been identified and links to those pages. The unpublished draft gmail-storage-not-updating-after-deleting has one 'different account' row. A reviewer should confirm that the two pages cross-link rather than converge if both are published.",
+  "product_claims_check": "In line with the brief ('do not imply extension multi-account safeguards are shipped'), the article claims no account binding, detection or safeguard. product-facts.json records account binding as repository-only 3.4.0 behaviour, with the store on 3.2.1. The article says the extension works in whichever account the open Gmail tab is signed in to. It tells readers to check the address and close Gmail tabs for other accounts, and not to rely on the extension to spot an account mix-up. The extension claims are limited to Trash, desktop Chrome, an open Gmail tab, counts rather than bytes, and no date/size/category/starred narrowing for sender-wide cleanup.",
+  "limitations": [
+    "Source and documentation review only. No live Gmail mailbox, multi-account browser, phone app, forwarding, family-plan or bounce test was run, and there are no screenshots.",
+    "There is no Google source for which account a storage link opens in. The article gives this as a check to make, not as documented behaviour.",
+    "Work and school (Google Workspace) storage isn't sourced. The intended Workspace help URL redirected to an unrelated page, so the article says only to ask the administrator.",
+    "The family-plan text rests on Google's 100 GB shared example. Notification recipients, purchase rights and member limits are not stated.",
+    "The wording of bounce messages varies and isn't quoted. The bounce row is inferred from Google's 'messages sent to you go back to the sender'.",
+    "The extension text assumes the released 3.2.1 behaviour, which acts in the open Gmail tab. Multi-tab targeting in 3.2.1 wasn't tested, so the article advises closing other accounts' Gmail tabs rather than describing how tabs are chosen."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-storage-upgrade-vs-cleanup.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should do the following. Re-read the five Google pages claim by claim. Decide whether the work/school row needs a verified Workspace storage source or should be cut. Confirm that the extension paragraph makes no shipped account-safeguard claim against the released store version. Check the overlap with the gmail-storage-not-updating-after-deleting draft. If satisfied, record evidence_checked or publish_ready with their real identity, verified_on and post_sha256 in scripts/content-records.json during a separate promotion."
+}

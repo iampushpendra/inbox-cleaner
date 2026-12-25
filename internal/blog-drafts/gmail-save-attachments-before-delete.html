@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-save-attachments-before-delete.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Save Gmail Attachments Before Deleting the Email | Inbox Cleaner</title>
+  <meta name="description" content="Download or Add to Drive each Gmail attachment, open the saved copy, then delete. Drive links aren't attachments: the file stays with its owner.">
+  <meta property="og:title" content="How to Save Gmail Attachments Before Deleting the Email | Inbox Cleaner">
+  <meta property="og:description" content="Download or Add to Drive each Gmail attachment, open the saved copy, then delete. Drive links aren't attachments: the file stays with its owner.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-save-attachments-before-delete.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Save Gmail Attachments Before Deleting the Email",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Save Gmail Attachments Before Deleting the Email",
+    "step": [
+      { "@type": "HowToStep", "name": "Find the emails", "text": "In Gmail on a computer, search for the mail you plan to delete and add has:attachment, for example from:sender@example.com has:attachment or has:attachment larger:10M. Run has:drive separately to find emails that contain Drive links instead." },
+      { "@type": "HowToStep", "name": "Open every message in the conversation", "text": "Open each result and expand the conversation. Files can sit on an earlier or later message than the one that matched the search." },
+      { "@type": "HowToStep", "name": "Save each file", "text": "Hover over the attachment at the bottom of the message and click Download for a copy on your computer, or click Add to Drive for a copy in Google Drive." },
+      { "@type": "HowToStep", "name": "Open the saved copy", "text": "Open the downloaded file or the Drive copy and confirm it opens, is complete, and has a name you will recognise later." },
+      { "@type": "HowToStep", "name": "Handle Drive links separately", "text": "For a Drive link, open the file and download it or make your own copy if the owner allows that. Deleting the email does not delete the linked file, and does not keep it either." },
+      { "@type": "HowToStep", "name": "Move the email to Trash and wait before emptying it", "text": "Select only the emails you checked and move them to Trash. Leave Trash alone for a while; Gmail keeps trashed mail for up to 30 days." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I download all Gmail attachments at once?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google's attachment help describes Download and Add to Drive for one attachment at a time and documents no download-all button. For a whole-mailbox copy, Google Takeout exports your Mail data, but Google says Takeout does not support exporting specific time frames." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does saving attachments to Drive free up Google storage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not overall. Google counts Gmail messages and attachments and Drive files in the same storage. Adding a file to Drive and then deleting the email moves that file's space from Gmail to Drive. Downloading to your computer is the option that reduces cloud storage after the email is permanently deleted." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can't I download an attachment?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google lists several cases. Messages sent in confidential mode block downloading text and attachments, some attachments can't be added to Drive, and the owner of a Drive link can turn off downloading and copying for viewers. Google's attachment page also has troubleshooting steps for downloads that fail." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I delete the attachment but keep the email?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google documents Remove attachment only when you reply to or forward a message, not for the original email. Deleting a received email removes its attachments with it." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Storage</span>
+    <h1 class="blog-h1">How to Save Gmail Attachments Before Deleting the Email</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> Before you delete a Gmail email, save its attachments one at a time. In Gmail on a computer, open the message, hover over the attachment, and click Download (a copy on your computer) or Add to Drive (a copy in Google Drive). Then open the saved copy to check it before you move the email to Trash. A Google Drive link in an email is not an attachment: deleting the email neither deletes the linked file nor saves a copy for you.
+      </div>
+
+      <p>Gmail deletes a message and its attachments together. Google documents <a href="https://support.google.com/mail/answer/30719?hl=en">removing an attachment</a> only when you reply to or forward an email, so you can't strip the file from a received email and keep the rest. Save the file first, check the copy, and only then delete. This guide covers the computer version of Gmail; Google's attachment steps below are the computer instructions.</p>
+
+      <h2>Is the file in the email, or only linked from it?</h2>
+      <p>Answer this before saving anything. It decides where the file lives, whose storage it uses, and what deleting the email does to it.</p>
+
+      <div class="blog-table-scroll" role="region" aria-label="Attachment versus Drive link" tabindex="0">
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col">What you see in the email</th><th scope="col">Where the file lives</th><th scope="col">What deleting the email does</th><th scope="col">How to keep it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A regular attachment at the bottom of the message</td><td>Inside the email, counted in your Gmail storage</td><td>The file goes to Trash with the email and is gone once Trash is emptied or 30 days pass</td><td>Download it, or Add to Drive</td></tr>
+            <tr><td>A Google Drive link or Drive file chip (including files over the 25 MB limit that Gmail turned into a link)</td><td>In the owner's Google Drive, counted in the owner's storage</td><td>Removes only your copy of the link. The file stays, and the owner can still delete it or stop sharing it</td><td>Open the file and download it or make your own copy, if the owner allows that</td></tr>
+            <tr><td>A link you shared from your own Drive</td><td>In your Drive</td><td>Nothing happens to the file</td><td>Nothing needed. Check it's still in your Drive</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The sources for this table: Google says personal accounts have a 25 MB attachment limit, and above it <a href="https://support.google.com/mail/answer/6584?hl=en">Gmail automatically removes the attachment and adds it as a Google Drive link</a>. Shared files <a href="https://support.google.com/googleone/answer/9312312?hl=en">count against the owner's storage, not the recipient's</a>. If the owner permanently deletes a file, <a href="https://support.google.com/drive/answer/2375102?hl=en">everyone they shared it with loses access</a>. So the email you are about to delete may be the only thing pointing to a file you don't control.</p>
+
+      <h2>How do I save Gmail attachments and check them before deleting?</h2>
+      <ol class="blog-steps">
+        <li><strong>Find the emails.</strong> Search for the mail you plan to delete and add <code>has:attachment</code>, for example <code>from:sender@example.com has:attachment</code> or <code>has:attachment larger:10M</code>. Google lists Drive files as a separate <code>has:</code> type, so also run <code>has:drive</code> on the same scope to find emails with Drive links. Both operators are in Google's <a href="https://support.google.com/mail/answer/7190?hl=en">search operator list</a>.</li>
+        <li><strong>Open every message in the conversation.</strong> Gmail matches individual messages but shows whole conversations. A file can be on an earlier or later message than the one that matched, so expand the thread.</li>
+        <li><strong>Save each file.</strong> Google's steps: at the bottom of the message, hover over the attachment, then click <em>Download</em> or <em>Add to Drive</em>. Google notes that <a href="https://support.google.com/mail/answer/30719?hl=en">you can't add certain attachments to Google Drive</a>; download those instead.</li>
+        <li><strong>Open the saved copy.</strong> Open the downloaded file, or find it in Drive and open it there. Check that it opens, is complete (every page of a PDF, the full video) and has a name you'll recognise. Gmail filenames like <em>scan001.pdf</em> mean nothing in a folder six months later, so rename them now.</li>
+        <li><strong>Handle Drive links separately.</strong> Open each linked file. If you need it, download it or make your own copy. The owner can <a href="https://support.google.com/drive/answer/2494893?hl=en">turn off downloading and copying</a> for viewers; if both are blocked, ask the owner for a copy before deleting the email.</li>
+        <li><strong>Move the emails to Trash, then wait before emptying it.</strong> Select only the emails you checked. Gmail keeps trashed mail for <a href="https://support.google.com/mail/answer/7401?hl=en">up to 30 days</a> before deleting it permanently, so you have time to notice a missing file.</li>
+      </ol>
+
+      <p>If you're deleting a large batch after saving, <a href="../blog/how-to-select-all-emails-gmail.html">how to select all emails in Gmail</a> explains the page selection and the select-all-conversations link. Selecting across pages makes it easy to include emails you didn't check, so keep the search the same one you used for saving.</p>
+
+      <h2>Should I download the file or add it to Drive?</h2>
+      <p>It depends on why you're deleting. Google counts <a href="https://support.google.com/googleone/answer/9312312?hl=en">Gmail messages and attachments and Drive files in the same storage</a>.</p>
+      <ul>
+        <li><strong>To free storage:</strong> download to your computer or another backup. Add to Drive moves the file's space from Gmail to Drive, so your total barely changes.</li>
+        <li><strong>To tidy the inbox but keep files online:</strong> Add to Drive is fine. The file stays searchable from any device, and the inbox clutter goes.</li>
+        <li><strong>For files you can't afford to lose:</strong> keep two copies, for example a download plus a copy in Drive, before deleting the only email that had them.</li>
+      </ul>
+      <p>Storage takes time to update after a big cleanup. Google says it can take <a href="https://support.google.com/googleone/answer/9312312?hl=en">48 to 72 hours</a>, and Trash still counts until it's emptied. For a storage-first plan, start with <a href="../blog/gmail-delete-emails-by-size.html">deleting Gmail emails by size</a> or the <a href="../blog/how-to-free-up-gmail-storage.html">broader guide to freeing Gmail storage</a>.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Is there a way to save many attachments at once?</h2>
+      <p>Not from Gmail's own controls. Google's <a href="https://support.google.com/mail/answer/30719?hl=en">attachment help</a> describes Download and Add to Drive for one attachment at a time, and we found no download-all option documented there. You have two broader options:</p>
+      <ul>
+        <li><strong>Google Takeout</strong> exports your Mail data as a downloadable archive. Google says message labels are kept in an <code>X-Gmail-Labels</code> header, that you <a href="https://support.google.com/accounts/answer/3024190?hl=en">can't export specific time frames</a>, and that the archive expires after about 7 days. It suits a full backup, not saving a few files.</li>
+        <li><strong>Third-party add-ons</strong> in the Google Workspace Marketplace advertise saving attachments to Drive in bulk. They ask for access to your mail. We haven't reviewed them, so check their permissions and reviews yourself.</li>
+      </ul>
+
+      <h2>Where does Inbox Cleaner fit?</h2>
+      <p>Inbox Cleaner moves all mail from the senders you select to Trash, working in an open Gmail tab in desktop Chrome. It doesn't save, download or check attachments, and it can't limit a cleanup to emails with or without attachments. Use the native search above to save files from a sender first, then clear the sender. <a href="../blog/delete-all-emails-from-one-sender-gmail.html">Deleting all emails from one sender</a> compares the Gmail search route with the extension. Everything it moves goes to Gmail Trash, where it stays recoverable for up to 30 days.</p>
+
+      <p class="blog-meta">Sources checked 25 November 2026: Google's Gmail help on attachments, sending attachments, search operators and deleting messages; Google Drive help on deleting and sharing files; Google One storage help; and Google Takeout help. This is a review of Google's documentation. These steps were not tested in a live mailbox for this article. <a href="/blog/">All guides</a></p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Can I download all Gmail attachments at once?</p>
+          <p class="faq-a">Google's attachment help describes Download and Add to Drive for one attachment at a time and documents no download-all button. For a whole-mailbox copy, Google Takeout exports your Mail data, but Google says Takeout does not support exporting specific time frames.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does saving attachments to Drive free up Google storage?</p>
+          <p class="faq-a">Not overall. Google counts Gmail messages and attachments and Drive files in the same storage. Adding a file to Drive and then deleting the email moves that file's space from Gmail to Drive. Downloading to your computer is the option that reduces cloud storage after the email is permanently deleted.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Why can't I download an attachment?</p>
+          <p class="faq-a">Google lists several cases. Messages sent in confidential mode block downloading text and attachments, some attachments can't be added to Drive, and the owner of a Drive link can turn off downloading and copying for viewers. Google's attachment page also has troubleshooting steps for downloads that fail.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I delete the attachment but keep the email?</p>
+          <p class="faq-a">Google documents Remove attachment only when you reply to or forward a message, not for the original email. Deleting a received email removes its attachments with it.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

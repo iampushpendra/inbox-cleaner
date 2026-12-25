@@ -1,0 +1,83 @@
+{
+  "slug": "delete-github-notification-emails-gmail",
+  "state": "draft",
+  "intent_owner": "delete-github-notification-emails-gmail",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to delete github notification emails in gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-27",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers",
+      "supports": "From 'will always be notifications@github.com'; 'GitHub will cc you if you're subscribed to a conversation. The second cc email address matches the notification reason', suffix @noreply.github.com; reason list assign, author, ci_activity, comment, manual, mention, push, review_requested, security_alert, state_change, subscribed, team_mention, your_activity with meanings; List-Id format 'OWNER/REPOSITORY <REPOSITORY.OWNER>' with example grain.grain-lang.github.com; X-GitHub-Severity on Dependabot alerts.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent (reached via link from the configuring-notifications page). Page states headers are consistent so they can be used to filter in an email client. It does not mention Gmail or say which Gmail operator matches List-Id or Cc; that mapping is the article's inference."
+    },
+    {
+      "url": "https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications",
+      "supports": "Email vs On GitHub delivery per Participating and Watching ('deselect email for participating and watching notifications'); default notification email; settings reached via inbox, Manage notifications, Notification settings.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. Article links it for the Watching/Participating email choice only."
+    },
+    {
+      "url": "https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions",
+      "supports": "github.com/watching; participating-and-@mentions option; 'Unwatch all' dropdown per organization, 'only available if you are watching all activity or custom notifications on over 10 repositories'; unwatching does not stop @mentions.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent."
+    },
+    {
+      "url": "https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications",
+      "supports": "Notification settings, System, Actions; 'Only notify for failed workflows'.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "from:, cc:/bcc: ('Find emails that include specific people in the Cc or Bcc fields'), list: ('Find emails from a mailing list', list:info@example.com), OR and { } grouping, '-' exclusion, older_than with d/m/y; Tips: 'When you use negative search operators, conversations with excluded criteria may still appear... Gmail identifies matching messages first.'",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. Google's list: example uses an email-style address; whether list:REPO.OWNER.github.com matches GitHub's List-Id value is not documented by Google and was not tested. Whether cc: matches the reason address GitHub places in Cc is likewise inferred, not tested."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Select all via notification link; Trash recovery 'Up to 30 days after deletion'; Delete forever and Empty Trash now; 'Delete a message in a conversation': open message, More next to Reply, 'Delete this message'.",
+      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. The FAQ restore wording 'move them back' was not quoted in this fetch."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-27",
+    "query": "how to delete github notification emails in gmail",
+    "results_reviewed": [
+      "code.dblock.org managing-github-notifications-in-gmail (title and search-tool summary: List-Id based filtering)",
+      "gist.github.com example Gmail filters for GitHub (summary: sender filters, false-positive warning)",
+      "leavemealone.com how-to-unsubscribe-from/github (title)",
+      "hspaans.github.io deleting-github-notifications (summary: deleting notifications on GitHub via API, not Gmail mail)",
+      "github.com/meeech/github-shush (summary: GitHub-side notification tool)",
+      "hackforla admin wiki Gmail unsubscribe page (title)",
+      "docs.github.com managing marketing emails (title)"
+    ],
+    "observation": "According to the search tool summary, results are filter/label setups, unsubscribe guides or GitHub-side notification deletion. None in the summary uses GitHub's documented Cc reason addresses as Gmail delete searches, and none addresses the mixed-conversation risk of losing mentions/review requests during a bulk delete.",
+    "limitation": "One standard US web search; competitor pages not opened in full; observation rests on titles and the search tool's summary. No competitor named or linked in the article."
+  },
+  "information_gain": "A reason-and-repository recipe table that maps GitHub's documented Cc reason addresses (subscribed, ci_activity, push, state_change, mention, review_requested, assign, security_alert, team_mention) and List-Id to Gmail cc:/list: searches, each with what can slip through; a keep-direct-asks exclusion query; and the mixed-conversation explanation of why an excluded mention can still be deleted, with the single-message delete path. The hub covers whole-sender deletion only.",
+  "overlap_check": "Hub delete-all-emails-from-one-sender-gmail covers deleting one sender's full history and is linked for that case. gmail-delete-social-media-notifications and pending/deferred LinkedIn, Facebook, X and Calendar notification topics cover other senders; no published post or draft mentions notifications@github.com, X-GitHub headers or noreply.github.com. gmail-filters-delete-emails-automatically is linked for future-mail filters rather than repeated.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test and no screenshots; the article says so.",
+    "That Gmail's cc: operator matches GitHub's reason address and that list:REPO.OWNER.github.com matches GitHub's List-Id are inferences from the two vendors' docs, not stated by either and not tested. The article tells readers to check counts and samples and to test one result. A reviewer should verify both in a mailbox that receives GitHub notifications.",
+    "The 'Show original' path for reading headers was not quoted from a Google source in this run; reviewer should confirm or cite it.",
+    "The FAQ claim that no reviewed source says deleting the Gmail copy affects the GitHub inbox is a statement about sources, not a tested behaviour.",
+    "The FAQ statement that other GitHub sender addresses are excluded relies on GitHub documenting notifications@github.com as the notification From address; other GitHub senders (account, billing, marketing) were not enumerated from an official source.",
+    "Gmail filter behaviour is described only at the level Google's filter page supports (label, archive, delete); the specific filter option names and whether filters apply to existing mail were not found on https://support.google.com/mail/answer/6579?hl=en and are not claimed.",
+    "Only computer versions of Gmail Help were read; mobile apps not covered.",
+    "All pages were read through web-fetch subagents; quotes come from their reports.",
+    "Extension paragraph is limited to scripts/product-facts.json (open Gmail tab in desktop Chrome, ranks senders, conversation counts not bytes, Trash, starred/important skipped by default, no mixed-thread guarantee); no 3.4.0-only claims. Store listing is 3.2.1."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/gmail-filters-delete-emails-automatically.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "6e6c20c7544d262206ab8a7a82b4403e78e42e8cbe135043dfb05d83bcfb80ac",
+  "review_needed": "An independent reviewer should re-open each source, ideally confirm in a mailbox receiving GitHub notifications that cc:<reason>@noreply.github.com and list:REPO.OWNER.github.com return the expected messages (save assets if it is to count as live_mailbox), confirm the Show original path, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/delete-github-notification-emails-gmail.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Delete GitHub Notification Emails in Gmail | Inbox Cleaner</title>
+  <meta name="description" content="Delete GitHub notification emails in Gmail by sender, by repository (list:) or by notification reason (cc:), keeping mentions and review requests.">
+  <meta property="og:title" content="How to Delete GitHub Notification Emails in Gmail | Inbox Cleaner">
+  <meta property="og:description" content="Delete GitHub notification emails in Gmail by sender, by repository (list:) or by notification reason (cc:), keeping mentions and review requests.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/delete-github-notification-emails-gmail.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Delete GitHub Notification Emails in Gmail",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Delete GitHub Notification Emails in Gmail",
+    "step": [
+      { "@type": "HowToStep", "name": "Pick a scope", "text": "Choose one search from the recipe table: all GitHub notifications, one repository, or one notification reason, and add an age limit such as older_than:6m." },
+      { "@type": "HowToStep", "name": "Run the search and check samples", "text": "Search in Gmail on a computer, open several results and confirm they are the notifications you meant to remove." },
+      { "@type": "HowToStep", "name": "Test one result", "text": "Move one conversation to Trash and confirm what left your inbox before deleting the rest." },
+      { "@type": "HowToStep", "name": "Select all matching conversations", "text": "Tick the top checkbox, then click the Select all conversations link in Gmail's notification if it appears." },
+      { "@type": "HowToStep", "name": "Delete and re-run", "text": "Click Delete, wait for Gmail's confirmation, then run the search again to see what remains." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does deleting the Gmail copy remove the notification on GitHub?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No source we reviewed says that it does. Treat the Gmail copy and your GitHub notifications inbox as separate and clear or unsubscribe on GitHub if you also want them gone there." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will this delete my GitHub password reset or security emails?",
+        "acceptedAnswer": { "@type": "Answer", "text": "GitHub documents notifications@github.com as the sender of notification emails. The searches here start with that sender, so mail from other GitHub addresses is not included. Dependabot security alerts are notifications, though, and carry the security_alert reason, so exclude that reason if you want to keep them." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does an excluded mention still appear in my results?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Gmail matches messages first and then shows whole conversations. A thread can contain one routine update and one mention, so -cc:mention@noreply.github.com does not guarantee the mention message is absent. Open threads you care about before deleting." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I recover GitHub emails I deleted by mistake?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, for up to 30 days. Open Trash, select the messages and move them back. After 30 days, or after Delete forever or Empty Trash now, Gmail cannot recover them." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="nav-blog-link" href="/blog/">All guides</a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">How to Delete GitHub Notification Emails in Gmail</h1>
+    <p class="blog-meta">Updated November 2026 · 5 min read</p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> To delete GitHub notification emails in Gmail on a computer, search <code>from:notifications@github.com older_than:6m</code>, select all matching conversations and click Delete; they stay in Trash for 30 days. To keep mentions and review requests, narrow the search by repository with <code>list:</code> or by GitHub's notification reason with <code>cc:</code>, then test on one result first.
+      </div>
+
+      <p>GitHub notifications are easy to find in Gmail because they all come from one address. The harder part is deleting the noise without losing the threads where someone asked you for a review or mentioned you. GitHub adds two things to every notification email that help: a reason address in the Cc field and a List-Id naming the repository. This guide turns both into Gmail searches.</p>
+
+      <h2>How do I delete every GitHub notification email at once?</h2>
+      <p>GitHub's <a href="https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers">email notification headers reference</a> says the From address "will always be <code>notifications@github.com</code>". That makes the sender search the widest safe starting point:</p>
+      <ol class="blog-steps">
+        <li><strong>Pick a scope.</strong> Start with <code>from:notifications@github.com older_than:6m</code>, or choose a narrower search from the table below. <code>older_than:</code> accepts <code>d</code>, <code>m</code> or <code>y</code>, per <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail's search operator list</a>.</li>
+        <li><strong>Run the search and check samples.</strong> Open a few results from different repositories and dates. Make sure the results are only the notifications you want to delete.</li>
+        <li><strong>Test one result.</strong> Delete a single conversation and check what left your inbox. This is how you find out whether the search behaves the way you expect in your mailbox before you delete the rest.</li>
+        <li><strong>Select all matching conversations.</strong> Tick the top checkbox. Gmail selects the current page first; click the <em>Select all … conversations</em> link in the notification to extend the selection to every result, as described in <a href="https://support.google.com/mail/answer/7401?hl=en">Gmail's delete and recover help</a>. Our guide on <a href="../blog/how-to-select-all-emails-gmail.html">selecting all emails in Gmail</a> covers the cases where that link doesn't show.</li>
+        <li><strong>Delete and re-run.</strong> Click Delete, wait for Gmail's confirmation, then run the search again to see what remains.</li>
+      </ol>
+
+      <h2>How do I delete only some GitHub notifications?</h2>
+      <p>GitHub Cc's a second address that "matches the notification reason", ending in <code>@noreply.github.com</code>, and sets List-Id to <code>OWNER/REPOSITORY &lt;REPOSITORY.OWNER.github.com&gt;</code> (example from GitHub's docs: <code>grain.grain-lang.github.com</code>). Gmail documents <code>cc:</code> for the Cc field and <code>list:</code> for "emails from a mailing list". Combined, they let you delete by reason or by repository.</p>
+
+      <table>
+        <thead>
+          <tr><th>Goal</th><th>Gmail search</th><th>What can slip through</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>All old GitHub notifications</td><td><code>from:notifications@github.com older_than:6m</code></td><td>Mentions, review requests and security alerts are included</td></tr>
+          <tr><td>One noisy repository</td><td><code>from:notifications@github.com list:REPO.OWNER.github.com</code></td><td>Your own mentions in that repository</td></tr>
+          <tr><td>Updates from repositories you only watch</td><td><code>from:notifications@github.com cc:subscribed@noreply.github.com</code></td><td>A thread that also contains a message with another reason</td></tr>
+          <tr><td>Workflow runs you triggered</td><td><code>from:notifications@github.com cc:ci_activity@noreply.github.com</code></td><td>Failed runs you still need to investigate</td></tr>
+          <tr><td>Commit pushes and opened/closed changes</td><td><code>from:notifications@github.com {cc:push@noreply.github.com cc:state_change@noreply.github.com}</code></td><td>Pull requests you are reviewing</td></tr>
+          <tr><td>Everything except direct asks</td><td><code>from:notifications@github.com -cc:mention@noreply.github.com -cc:review_requested@noreply.github.com -cc:assign@noreply.github.com -cc:security_alert@noreply.github.com</code></td><td>Mixed threads (see below); team mentions unless you add <code>-cc:team_mention@noreply.github.com</code></td></tr>
+        </tbody>
+      </table>
+
+      <p>Replace <code>REPO.OWNER</code> with the values from one real email. To find them, open a notification, click More and choose <em>Show original</em> to read its headers. The reason addresses come from GitHub's headers reference, which also lists <code>author</code>, <code>comment</code>, <code>manual</code> and <code>your_activity</code>. These recipes are built from GitHub's and Google's documentation; we have not run them against a live mailbox, so check the result count and a few samples first.</p>
+
+      <h2>Why does a mention still show up after I excluded it?</h2>
+      <p>Gmail search finds messages but shows conversations. Google's search help warns that with negative operators "conversations with excluded criteria may still appear", because Gmail "identifies matching messages first". A pull request thread can contain a <code>subscribed</code> update and a later <code>mention</code>. A search that excludes mentions still returns the thread because of the routine update. If you then delete the conversation, the mention goes too. Open any thread that involves you before deleting it. To remove one message from a thread, open it, click More next to Reply and choose <em>Delete this message</em>.</p>
+
+      <div class="blog-cta">
+        <h3>Clean up Gmail with the Chrome extension</h3>
+        <p>Install from the Chrome Web Store, then open Gmail and click Inbox Cleaner. Emails go to Trash (30-day recovery window).</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>When does a sender-wide cleanup tool fit?</h2>
+      <p>Inbox Cleaner, the Chrome extension that publishes this guide, ranks the senders in an open Gmail tab by conversation count and moves the senders you pick to Trash. If <code>notifications@github.com</code> is one of several noisy senders and you no longer need any of its history, that works the same way as the manual steps in <a href="../blog/delete-all-emails-from-one-sender-gmail.html">deleting all emails from one sender</a>. It cannot filter by repository, Cc reason or thread, and its counts are conversations, not storage. Starred and important mail are skipped by default, but that does not protect every message in a mixed thread. For a reason-based or per-repo cleanup, use the Gmail searches above.</p>
+
+      <h2>How do I get fewer GitHub emails in the future?</h2>
+      <p>Deleting old mail won't slow new mail. GitHub's settings do that:</p>
+      <ul>
+        <li><strong>Watched repositories.</strong> At <code>github.com/watching</code>, change repositories to participating-and-@mentions only, or use <em>Unwatch all</em> for an organization. GitHub says that button appears only when you watch more than 10 repositories (<a href="https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions">managing your subscriptions</a>).</li>
+        <li><strong>Email vs web.</strong> On <code>github.com/settings/notifications</code>, deselect Email for Watching while keeping it for Participating. GitHub's <a href="https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications">notification settings guide</a> describes both choices.</li>
+        <li><strong>Actions.</strong> Under System → Actions, choose <em>Only notify for failed workflows</em> (<a href="https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications">GitHub Actions notifications</a>).</li>
+        <li><strong>Gmail filter.</strong> If you want to keep the mail but out of your inbox, turn one of the searches above into a filter that labels or archives it. See <a href="../blog/gmail-filters-delete-emails-automatically.html">Gmail filters that delete emails automatically</a> for how filters handle future mail, and <a href="../blog/gmail-archive-vs-delete.html">archive vs delete in Gmail</a> to choose between the two.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does deleting the Gmail copy remove the notification on GitHub?</p>
+          <p class="faq-a">No source we reviewed says that it does. Treat the Gmail copy and your GitHub notifications inbox as separate and clear or unsubscribe on GitHub if you also want them gone there.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Will this delete my GitHub password reset or security emails?</p>
+          <p class="faq-a">GitHub documents notifications@github.com as the sender of notification emails. The searches here start with that sender, so mail from other GitHub addresses is not included. Dependabot security alerts are notifications, though, and carry the security_alert reason, so exclude that reason if you want to keep them.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Why does an excluded mention still appear in my results?</p>
+          <p class="faq-a">Gmail matches messages first and then shows whole conversations. A thread can contain one routine update and one mention, so -cc:mention@noreply.github.com does not guarantee the mention message is absent. Open threads you care about before deleting.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I recover GitHub emails I deleted by mistake?</p>
+          <p class="faq-a">Yes, for up to 30 days. Open Trash, select the messages and move them back. After 30 days, or after Delete forever or Empty Trash now, Gmail cannot recover them.</p>
+        </div>
+      </div>
+
+      <h2>Sources and review</h2>
+      <p>Checked November 27, 2026 against GitHub's <a href="https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers">email notification headers</a>, <a href="https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications">configuring notifications</a>, <a href="https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions">managing subscriptions</a> and <a href="https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications">Actions notifications</a> pages, and Gmail's <a href="https://support.google.com/mail/answer/7190?hl=en">search operators</a> and <a href="https://support.google.com/mail/answer/7401?hl=en">delete and recover</a> help. This is a documentation review. We did not test the searches in a live mailbox and took no screenshots.</p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Emails go to Trash — you have 30 days to restore them.</p>
+</footer>
+
+</body>
+</html>

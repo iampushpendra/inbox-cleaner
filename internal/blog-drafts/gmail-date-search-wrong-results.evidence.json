@@ -1,0 +1,73 @@
+{
+  "slug": "gmail-date-search-wrong-results",
+  "state": "draft",
+  "intent_owner": "gmail-date-search-wrong-results",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "why does gmail date search show unexpected emails",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "after:/before:/older:/newer: row: 'Search for emails received during a certain time period', examples after:2004/04/16, after:04/16/2004, before:2004/04/18, before:04/18/2004 (only YYYY/MM/DD and MM/DD/YYYY formats shown). in:anywhere: 'Find emails across Gmail. This includes emails in Spam and Trash.' Negative-operator tip: 'conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first' with the -is:starred example. AND row: 'Find emails that match all of your search criteria.'",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Supports the documented-format row (day-first dates are not a documented format; the reading of 05/04 as May 4 is inferred from the MM/DD/YYYY example and labelled 'most likely'), the in:anywhere row, the 'received' wording in the FAQ, and the conversation-matching explanation (article extends Google's negative-operator example to date operators, which follows from 'identifies matching messages first' but is not Google's own date example). The page does NOT say whether default search excludes Spam/Trash (article avoids that claim), does NOT state in words that a space means AND (article avoids relying on it), and does not document boundaries or time zones."
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
+      "supports": "'All dates used in the search query are interpreted as midnight on that date in the PST timezone. To specify accurate dates for other timezones pass the value in seconds instead' (example in:sent after:1388552400 before:1391230800). Example in:sent after:2014/01/01 before:2014/02/01 'retrieves all messages sent by the user in January 2014'. q 'supports most of the same advanced search syntax as the Gmail web interface'.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Basis for the before:-excludes-its-date reading and the PST-midnight note; the article labels both as API documentation and says the web search box is undocumented. Google's own epoch example (1388552400) is 2014-01-01 05:00 UTC, i.e. midnight EST not PST, so the article does not reuse it. The IST values 1704047400 / 1706725800 were computed locally with Python (2024-01-01 and 2024-02-01 00:00 UTC+5:30) and are labelled calculated and untested in the search box."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Gmail groups replies into conversations; computer path Settings > See all settings > Conversation View > 'Conversation view off' > Save Changes.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Supports the turn-off path. The page does not state that the list then shows each message separately or which date a conversation row displays; the article marks the conversation-view-off effect as not tested."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Trash: 'Up to 30 days after deletion' recoverable, 'After 30 days' permanently deleted. Search example after:2025/3/29 before:2025/4/5. Select box plus 'Select all ... conversations' notification link on a computer.",
+      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Supports the 30-day Trash statements and the unpadded-date note. The page describes select-all for category views and does not explicitly confirm the banner on search results; the article links to the published select-all guide rather than restating it."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "gmail date search showing wrong emails before after",
+    "results_reviewed": [
+      "missiveapp.com/docs/support/search-gmail-by-date (title)",
+      "mailtrack.email/blog/how-to-search-dates-in-gmail (title)",
+      "clean.email/blog/email-providers/gmail-search-by-date (title)",
+      "mailmeteor.com/blog/search-gmail-by-date (title)",
+      "howtogeek.com/768514/how-to-search-gmail-by-date (title)",
+      "forum.posit.co gm_threads time zone thread (title)",
+      "forum.emclient.com before/after GMT thread (title)"
+    ],
+    "observation": "According to the search tool's summary, results are mostly 'how to search by date' recipes; time zone (PST midnight), before: exclusivity and received-vs-sent date appear as scattered tips or forum anecdotes. None of the reviewed results appeared to start from the symptom, nor to connect conversation matching to date searches, nor to separate documented from undocumented behaviour.",
+    "limitation": "One standard US web search; no competitor page opened in full; observation rests on titles and the search tool's summary. The article does not name or link competitors."
+  },
+  "information_gain": "A symptom-to-cause troubleshooting table for Gmail date searches (newer dates shown, last day missing, wrong month, midnight edge, no results, known email missing). Each row gives a fix and says whether Google documents the behaviour, and if so where. It adds a worked boundary table (whole month, up-to-and-including, single day), applies Google's 'matching messages first' conversation caveat to date searches, and gives a six-step pre-delete check. It also explicitly separates Gmail API-documented behaviour (PST midnight, before: exclusive, seconds values) from undocumented web search box behaviour.",
+  "overlap_check": "Sibling drafts defer to this slug. gmail-older-than-vs-before's evidence says 'pending gmail-date-search-wrong-results owns timezone troubleshooting', and delete-emails-from-specific-date-range-gmail says this slug 'will own date-search troubleshooting in depth'. Light overlap remains. The range draft has a short timezone/edge-day section (the same PST quote and the same two-day edge check). gmail-older-than-vs-before has a mixed-conversation paragraph. Pending gmail-search-exclude-recent-replies will own the mixed-age conversation deletion fixture, so this page keeps conversations to one section plus a decision-table row. gmail-older-than-not-working owns mistyped older_than variants, so this page mentions misspelling in one row only. The reviewer may want to trim the range draft's timezone section to a link here once both publish. Internal links target published posts only.",
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test and no original screenshots.",
+    "The before:-excludes-its-date reading and PST-midnight interpretation come from the Gmail API guide, not Gmail Help for the browser search box; the article says so.",
+    "The IST epoch-second example was calculated locally and not tested in the Gmail search box.",
+    "The reading of a day-first date like 05/04/2024 as May 4 is inferred from Google's MM/DD/YYYY example, not stated by Google.",
+    "The effect of turning conversation view off on search results is inferred from Google's grouping description, not tested.",
+    "Gmail Help does not say whether default search excludes Spam and Trash, or how 'received' compares with the sender's Date header; the article avoids asserting either.",
+    "Only the computer versions of Gmail Help were read; mobile apps not covered.",
+    "Google pages were read via a web-fetch subagent; quotes come from that report.",
+    "Extension paragraph is limited to long-standing behaviour (open Gmail tab in desktop Chrome, groups by sender, moves to Trash, no date cutoff, counts are not storage). No 3.4.0-specific feature claims."
+  ],
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "ecdb9b4fe479d7b70cdd5516067e1a4b7651f18e685009a22e199bfbb02eeca6",
+  "review_needed": "An independent substantive reviewer should re-open each Google source claim by claim, ideally test before: inclusivity, an edge-of-midnight message and conversation-view-off behaviour in a test mailbox (saving assets if it is to count as live_mailbox), decide on trimming the timezone section of delete-emails-from-specific-date-range-gmail, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}

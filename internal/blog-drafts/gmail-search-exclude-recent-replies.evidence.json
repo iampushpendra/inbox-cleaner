@@ -1,0 +1,62 @@
+{
+  "slug": "gmail-search-exclude-recent-replies",
+  "state": "draft",
+  "intent_owner": "gmail-search-exclude-recent-replies",
+  "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+  "target_query": "does deleting an old gmail conversation delete recent replies too",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-25",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Computer delete steps (checkbox + Delete); select-all notification example 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'; 'Delete a message in a conversation': open the message, next to Reply click More > Delete this message, with an Important note about conversation view; Trash recovery up to 30 days, then permanent deletion.",
+      "review_notes": "Fetched 2026-11-25 by the drafting agent. All four points confirmed. The page does NOT state outright that a list delete removes every message in a conversation; that claim rests on source 2 below. Android variant (co=GENIE.Platform=Android) also fetched: it describes touch-and-hold then Delete from the list and does not describe deleting a single message inside a conversation. The FAQ's mobile answer is limited to that."
+    },
+    {
+      "url": "https://support.google.com/answer/2451981",
+      "supports": "Two separate procedures: 'To delete an entire conversation thread: Open the message (or select the checkbox next to it). Click the Delete button.' and 'To delete a single message from a conversation thread: ... Click Delete this message.'",
+      "review_notes": "Fetched 2026-11-25. Title 'Delete your messages - Google Help'. It is in the general Google Help center and never names Gmail, and its menu wording (down arrow next to Reply) is older than current Gmail Help's 'More'. It is the only Google page found that says a list checkbox delete acts on the entire thread. Reviewer should decide whether this is strong enough or whether the table's first row needs softening. The Gmail API users.threads.delete reference (thread delete removes all messages) was seen in search results but not cited because it covers the API, not the web UI."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Negative-operator caveat: 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.' with the -is:starred example; older_than:/newer_than: (older_than:1y) and before:/after: rows.",
+      "review_notes": "Fetched 2026-11-25. Quotes confirmed verbatim. The page does not say how age operators relate to conversations; the article explicitly labels applying the caveat to older_than as its own reading."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en",
+      "supports": "Turning conversation view on or off on a computer: Settings > See all settings > Conversation View > Conversation view on/off > Save Changes; 'or if each email shows up in your inbox separately'.",
+      "review_notes": "Fetched 2026-11-25. Steps confirmed. The page says nothing about deletion scope with conversation view off; the article says this is undocumented and untested and adds a test-one-first step."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-25",
+    "query": "does deleting an old gmail conversation delete recent replies too",
+    "observation": "A standard web search returned Google Help pages (answer/2451981 'Delete your messages', answer/7401), the Gmail API threads.delete reference, Fastmail's conversations help, Apple/Mozilla/HubSpot community threads and an old Gmail community thread. None answered the question directly with a scope comparison of list delete, Delete this message and conversation-view-off deletion, or showed a mixed-age thread against an age search.",
+    "limitation": "One standard search, US results only; not a full Google SERP capture."
+  },
+  "overlap_check": "Published hub how-to-delete-emails-older-than-a-year-gmail flags mixed-age threads as a review step but never mentions conversation view or per-message deletion. Published inbox-cleaner-vs-native-gmail has a starred-reply worked example but no keep-the-reply procedure; this draft links to it. Unpublished drafts gmail-delete-from-sender-keep-recent, gmail-date-search-wrong-results and gmail-older-than-vs-before mention the thread issue in a paragraph each; the gmail-delete-from-sender-keep-recent evidence explicitly assigns the thread/recent-reply question to this slug.",
+  "information_gain": "A four-row deletion-scope table (list checkbox delete, select-all link, More > Delete this message, conversation view off) with a Google source for each row, plus a dated mixed-age thread fixture showing exactly which messages older_than:1y matches and what each action sends to Trash. Also a conversation-view-off cleanup procedure with an explicit test-one-first step, because Google does not document bulk scope in that mode.",
+  "limitations": [
+    "Source review only. No live Gmail mailbox test was run and no screenshots were produced.",
+    "The 'list delete removes the entire thread' claim cites a general Google Help page that does not name Gmail and uses older menu wording. Current Gmail Help implies it (separate per-message option) but does not state it.",
+    "Applying the negative-operator caveat to age operators is the article's reading, labelled as such.",
+    "Bulk deletion scope with conversation view off is undocumented and untested. The article tells readers to test on one email first.",
+    "The lease thread is an illustrative example, not a mailbox observation. Its dates assume a 25 November 2026 reading date.",
+    "Computer only. The mobile app's per-message deletion was not verified."
+  ],
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/inbox-cleaner-vs-native-gmail.html"
+  ],
+  "assets": [],
+  "content_gate_basic": "check_post() on the draft path returned no problems on 2026-11-25; JSON-LD blocks parse. --ready was not run because the draft is not in docs/blog.",
+  "review_needed": "An independent substantive reviewer should re-read the four cited pages claim by claim. Decide whether answer/2451981 is enough support for the whole-thread claim, or test it on a throwaway thread. Ideally confirm conversation-view-off bulk deletion on a test mailbox before relying on step 3's caveat alone. Then record evidence_checked or publish_ready, with real identity, verified_on and post_sha256, in scripts/content-records.json during a separate promotion."
+}

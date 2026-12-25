@@ -1,0 +1,77 @@
+{
+  "slug": "gmail-storage-full-cant-send-emails",
+  "state": "draft",
+  "intent_owner": "gmail-storage-full-cant-send-emails",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "gmail storage full cant send emails what to do",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-26",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/drive/answer/6374270?hl=en",
+      "supports": "At the storage limit you can't send or receive emails in Gmail; messages sent to you go back to the sender; short-term fix: empty Trash and Spam (count until permanently cleared), delete one or two emails with very large attachments; space updates 'after a short period', advanced cleanup if still full after 30 minutes; up to 48-72 hours after deleting many files; has:attachment larger:10M example.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Manage your storage in Drive, Gmail & Photos - Google Drive Help'); extracted text read. The 'Short-term solution' section is the basis for steps 2-5 and the storage-banner row of the table. The FAQ's strict wording ('can't send or receive') is quoted from this page."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Up to 15 GB shared across Gmail, Drive and Photos; over quota 'Your ability to send and receive email in Gmail can be impacted'; 48-72 hour update; storage plan upgrade can take up to 24 hours to become active.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'How your Google storage works - Google One Help'). Confirmed the softer 'can be impacted' wording the FAQ contrasts with the Drive page, and the 24-hour upgrade activation used in the upgrade paragraph."
+    },
+    {
+      "url": "https://support.google.com/a/answer/3726730?hl=en",
+      "supports": "452 4.2.2 'The recipient's inbox is out of storage space'; 552 5.2.2 'The recipient's inbox is out of storage space and inactive'; 552 5.3.4 message exceeded Google's message size limits.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Gmail SMTP errors and codes | Google Workspace Help'). Confirmed both quota codes refer to the recipient, which supports the table row and FAQ distinguishing recipient-side quota from the sender's. The article quotes the shared phrase 'out of storage space' and does not reproduce the 'and inactive' qualifier in the table cell; a reviewer may want it added. This is a Workspace Help page; applying the codes to bounces seen by personal accounts is an inference from Google's own Gmail SMTP reference."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/22839?hl=en",
+      "supports": "'You have reached a limit for sending mail' when sending to more than 500 recipients in one email or more than 500 emails in a day; sending resumes within 1 to 24 hours; 'Messages you sent couldn't be delivered' when many sent messages bounce or hit invalid addresses, may send again after 24 hours; work/school accounts have separate limits.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Limits for sending & getting mail - Gmail Help'); both table rows matched to the page's quoted messages and timings."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6584?hl=en",
+      "supports": "Personal account attachment limit 25 MB; larger attachments automatically become Drive links; attachments count toward shared storage and at the storage limit you can't send or receive attachments; 'Couldn't send message' error when one or more files didn't upload to Drive, possibly due to not enough space or slow internet; fix by removing or re-adding the attachment.",
+      "review_notes": "Fetched 2026-11-26 via curl (title 'Send attachments with your Gmail message - Computer - Gmail Help'). Supports the attachment section, the Drive-link FAQ and the 'Couldn't send message' table row."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted messages move to Trash; recoverable up to 30 days; permanent deletion from Trash can't be recovered.",
+      "review_notes": "Fetched 2026-11-26 via curl; supports the warning that emptying Trash is irreversible."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "larger:/smaller: find emails by size; larger:10M example.",
+      "review_notes": "Fetched 2026-11-26 via curl. Confirms operator syntax only. The article's statements that results are not sorted by size and can miss messages just under the threshold are reasoning, not Google text."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-26",
+    "query": "gmail storage full cant send emails what to do",
+    "observation": "Standard web search: Google help 6374270 (several hosts) dominates; also AARP, clean.email (two pages), an Apple discussions thread, MacPaw, TechPP, Mailbird (two), Mailmeteor, a Gmail community thread and Appuals. The summary covered generic storage cleanup (empty Trash/Spam, storage manager, large attachments, unsubscribe, upgrade). None of the surfaced material separated an own-quota send block from recipient-side quota bounces (452 4.2.2 / 552 5.2.2), the daily sending limit, delivery-failure throttling or attachment/Drive-upload failures.",
+    "limitation": "One standard US web search summary; third-party result pages were not opened individually. Not a Google ranking capture."
+  },
+  "information_gain": "A 'is it actually your storage?' diagnosis table that maps the exact message a sender sees (storage banner, 'Couldn't send message' Drive upload failure, 452 4.2.2 / 552 5.2.2 recipient-out-of-storage bounces, 'You have reached a limit for sending mail', 'Messages you sent couldn't be delivered', 552 5.3.4 size) to whose problem it is and the fix, each sourced to a Google page. Plus the send-specific point that a Drive link does not bypass a full quota, and a minimal 'get back under quota to send' path rather than a full cleanup.",
+  "overlap_check": "Hub gmail-mailbox-full-cant-receive-emails owns the receive side and general recovery; this draft links to it in the opening paragraph and keeps cleanup to a short, send-focused path. Unpublished draft what-happens-when-gmail-storage-full overlaps on the shared-quota and Gmail send/receive wording ('can be impacted' vs 'can't send or receive'); this draft repeats that contrast in one FAQ. The diagnosis table (recipient quota codes, sending limits, attachment/Drive failures) is not covered by the hub or sibling drafts checked. A reviewer should confirm cluster consolidation before publishing several storage-cluster posts.",
+  "limitations": [
+    "Source and documentation review only. No account was taken over quota and no send failure, bounce or error message was reproduced; no screenshots exist.",
+    "Exact in-product error wording when sending from an over-quota personal account was not observed; the table's first row describes the storage banner generically rather than quoting a specific send error.",
+    "SMTP codes come from a Google Workspace Help reference; their appearance in bounces received by personal accounts is inferred, not tested.",
+    "Google's two storage pages word the Gmail effect differently ('can be impacted' vs 'can't send or receive'); the article reports both.",
+    "Statements that larger: results are not sorted by size and can miss messages just under the threshold are reasoning, not quoted Google text.",
+    "Covers personal Google Accounts; Workspace sending and attachment limits are set by administrators and are out of scope.",
+    "Inbox Cleaner statements are limited to sender grouping, counts not bytes, desktop Chrome in an open Gmail tab, and moving to Trash; the published store version is 3.2.1 while the repository manifest is 3.4.0."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/gmail-storage-upgrade-vs-cleanup.html"
+  ],
+  "assets": [],
+  "review_needed": "An independent substantive reviewer should re-read the seven Google pages claim by claim against the diagnosis table, steps and FAQ, decide whether to add the 'and inactive' qualifier to the 552 5.2.2 row, confirm overlap with the hub and the what-happens-when-gmail-storage-full draft, and only then promote a record into scripts/content-records.json with real identity, verified_on and post_sha256."
+}

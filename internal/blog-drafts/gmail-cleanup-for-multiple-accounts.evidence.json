@@ -1,0 +1,96 @@
+{
+  "slug": "gmail-cleanup-for-multiple-accounts",
+  "state": "draft",
+  "intent_owner": "gmail-cleanup-for-multiple-accounts",
+  "hub_slug": "delete-all-emails-from-one-sender-gmail",
+  "target_query": "how to clean up multiple gmail accounts at once",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-11-28",
+  "drafted_by": { "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "verified_on": null,
+  "reviewer": null,
+  "post_sha256": null,
+  "sources": [
+    {
+      "url": "https://support.google.com/accounts/answer/1721977?hl=en",
+      "supports": "'Sign in to multiple accounts at once - Computer': 'you can switch between accounts without signing out and back in again' via the profile image or initial at the top right; 'Your accounts have separate settings, but in some cases, settings from your default account might apply'; 'If you're signed in to multiple accounts at the same time, sometimes we can't tell which account you're using'; 'In many cases, your default account is the one you signed in with first.' Supports the first H2, step 2 and the settings bullet.",
+      "review_notes": "Fetched 2026-11-28 via web-fetch subagent, HTTP 200, no redirect; no last-updated date visible. The page gives no limit on the number of signed-in accounts, so the article states none. The default-account warning in the source is about Web & App Activity, Ads and Play country; the article only says Google 'may apply settings from your default account', without claiming Gmail filters or deletes follow the default account. The originally tried URL mail/answer/8158 is a name-change article and was not used."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "'Each Google Account includes up to 15 GB of storage, which is shared across Gmail, Google Drive, and Google Photos.' Supports the per-account storage paragraph, the 'one account is full' table row and FAQ 1.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200, no redirect. 'Each Google Account' wording is the basis for 'each account has its own quota'; paid plans and Workspace limits are not discussed in the article."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/16604719?hl=en",
+      "supports": "'Gmail will no longer support checking emails from third-party accounts through POP'; 'Check mail from other accounts' will no longer be available on the computer. Timeline FAQ: 'After the first quarter of 2026, this feature no longer supports new users. Existing users can still use the feature until January 2027.' 'All messages synced before the deprecation stay in Gmail.' Alternatives: automatic forwarding with the other provider; adding the account in the Gmail app, 'which uses a standard IMAP connection'. Supports table row 3 and FAQ 2.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. The timeline FAQ says 'this feature' without separating Gmailify from POP; the article applies the dates to POP fetching only. Third-party reports from early 2026 (The Register, 9to5Google) gave 'later in 2026' for existing users; the official page now says January 2027 and was preferred. Reviewer should recheck this date at promotion time because it is time-sensitive."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/21289?hl=en",
+      "supports": "'Add another email account on your computer' carries the notice 'We're making changes to Gmailify and POP support' linking to 16604719. Corroborates that the feature is being changed.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. Not cited in the article body; recorded as corroboration only. The page does not mention IMAP."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/10957?hl=en",
+      "supports": "'We forward all new messages to the account, except for spam.' Copy options: keep Gmail's copy in the inbox or automatically archive it. Supports table row 2 and FAQ 3.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. The page does not explicitly say older messages are excluded; 'Mail already in the old account stays there' is an inference from 'all new messages'. The page lists keep and archive copy options only, so the article does not mention a delete-copy option."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/138350?hl=en",
+      "supports": "'A delegate is someone who can read, send, and delete emails in your account for you.' Personal @gmail.com: 'Add up to 10 delegates'; work or school: up to 1,000. 'A delegate can't chat with anyone or change your password.' Supports table row 4 and FAQ 4.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. Workspace admins can restrict delegation; the article doesn't claim delegation is available in every work account."
+    },
+    {
+      "url": "https://support.google.com/chrome/answer/2364824?hl=en",
+      "supports": "'With profiles, you can keep all your Chrome info separate, like bookmarks, history, passwords, and other settings.' Supports the Chrome-profile bullet.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. The page does NOT mention extensions, and the Chrome Web Store help page (chrome_webstore/answer/2664769) does not state that extensions are per profile either. The article therefore only advises checking Manage extensions in the profile in use, without claiming extensions are per profile."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "'Up to 30 days after deletion: You can find the message in Trash.' 'After 30 days: The message is permanently deleted.' Recovery from Trash. Supports the Trash paragraph.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. 'Each account's Trash is separate' is an inference from accounts being separate mailboxes, not a quoted Google statement."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "Operators from:, older_than: (d/m/y), category: ('If you use inbox categories'), larger: (example larger:10M), - exclusion. Caveat: 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.' Supports step 1 and the conversation caveat.",
+      "review_notes": "Fetched 2026-11-28, HTTP 200. Example searches combine documented operators but were not run in a live mailbox."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-11-28",
+    "query": "how to clean up multiple gmail accounts at once",
+    "results_reviewed": [
+      "Clean Email guides (Android delete-all, delete all on Gmail) and plans page offering 1 or 10 connected accounts (snippets)",
+      "Zapier 'manage multiple Gmail accounts' and 'mass delete emails Gmail' (snippets)",
+      "Proton blog 'how to mass delete emails in Gmail' (localized, snippet)",
+      "Google Groups gmail-power-users thread 'Delete numerous emails from multiple mailboxes' (snippet: no single action affects multiple accounts)",
+      "Google Cloud architecture doc 'sanitizing Gmail accounts' (consumer-account migration, not cleanup; snippet)",
+      "Envato Tuts+ delete-all-Gmail tutorial and a GitHub Apps Script gist (snippets)"
+    ],
+    "observation": "Results are single-account mass-delete tutorials or paid multi-mailbox apps. None reviewed combines the per-account routine with the decision of when to use forwarding, delegation or neither, and none reflects Google's 2026 POP/Gmailify change or the per-account storage point.",
+    "limitation": "One standard US web search; competitor pages judged from snippets only."
+  },
+  "information_gain": "A situation-to-tool decision table for multi-account cleanup (several active accounts, an old Gmail address, a POP-fetched third-party account, a delegated account, one full account) with what each option will not do, sourced to current Google help including the January 2027 existing-user POP cutoff; plus a write-once, run-per-account search routine and a list of multi-account failure modes (wrong tab, default-account settings, reused sender lists, Chrome profiles).",
+  "overlap_check": "Hub delete-all-emails-from-one-sender-gmail owns sender deletion; linked, not repeated. how-to-select-all-emails-gmail, gmail-archive-vs-delete, gmail-search-operators-to-find-old-emails and how-to-free-up-gmail-storage are linked for their jobs. The unpublished draft gmail-storage-warning-wrong-account covers identifying which account a storage warning belongs to; this draft only touches that in one sentence and a table row and does not link the unpublished draft. A reviewer should confirm the two remain distinct.",
+  "limitations": [
+    "Documentation and source review only. No live mailbox testing with multiple accounts and no screenshots.",
+    "Example searches were not run against real mail; expected matches are inferred from Google's operator documentation.",
+    "'Old mail is not forwarded' and 'each account's Trash is separate' are inferences from Google's wording ('all new messages'; separate accounts), not explicit Google statements.",
+    "The POP/Gmailify timeline is time-sensitive; Google's FAQ applies the dates to 'this feature' without separating POP from Gmailify.",
+    "No source confirms Chrome extensions are per profile, so the article only advises checking Manage extensions in the profile in use.",
+    "Extension guidance is deliberately version-neutral. The repository manifest is 3.4.0 (unreleased; adds account binding and a multi-account tab chooser per CHANGELOG), while earlier records say the Chrome Web Store build is 3.2.1. Code inspection of the 3.2.1 zip shows the popup acts on the active Gmail tab (or the first one) and keeps one stored sender list not tied to an account, which is why the article tells readers to keep one Gmail tab open and rescan after switching. The article claims none of the 3.4.0-only features (tab chooser, Archive action, starred protection).",
+    "SERP review was one standard search judged largely from snippets."
+  ],
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/gmail-search-operators-to-find-old-emails.html",
+    "/blog/how-to-free-up-gmail-storage.html"
+  ],
+  "assets": [],
+  "draft_fingerprint_at_drafting": "65f087e20c606a4af075e56b382dbfa26d6209a511047f6f446a98f780b5651e",
+  "review_needed": "An independent reviewer should re-open the sources, recheck the POP/Gmailify timeline on 16604719, confirm the extension paragraph against whichever build is live on the Chrome Web Store (if 3.4.0 has shipped, the per-account tab chooser could be described and the 'rescan after switching' advice revisited), confirm no collision with the pending gmail-storage-warning-wrong-account draft, then record evidence_checked or publish_ready with a real reviewer identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+}
