@@ -2051,7 +2051,7 @@
     "slug": "how-to-bulk-delete-emails-gmail-iphone",
     "target_query": "how to bulk delete emails in gmail app on iphone",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
@@ -2074,7 +2074,8 @@
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail",
       "gmail-archive-vs-delete"
-    ]
+    ],
+    "deferred_reason": "The published how-to-select-multiple-emails-gmail-app guide already answers how to bulk delete in the Gmail iPhone app, and this draft adds too little to justify a separate page."
   },
   {
     "slug": "how-to-bulk-delete-emails-gmail-android",
