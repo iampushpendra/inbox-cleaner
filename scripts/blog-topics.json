@@ -2283,7 +2283,7 @@
     "slug": "gmail-select-all-greyed-out",
     "target_query": "why is select all greyed out in gmail",
     "eyebrow": "Gmail Selection",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "answer_angle": "Diagnose disabled controls separately from a missing all-results banner; record the exact view and tested browser.",
     "priority": 1,
@@ -2306,7 +2306,8 @@
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail",
       "gmail-archive-vs-delete"
-    ]
+    ],
+    "deferred_reason": "The article cannot verify any cause of a greyed-out select all from Google's help pages or a live test, and most of its usable advice already appears in the published selection guides."
   },
   {
     "slug": "gmail-selected-emails-count-wrong",
