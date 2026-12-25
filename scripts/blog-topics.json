@@ -2488,7 +2488,7 @@
     "slug": "gmail-apps-script-delete-old-emails",
     "target_query": "how to use gmail apps script to delete old emails",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "age",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
@@ -2511,7 +2511,8 @@
       "how-to-delete-emails-older-than-a-year-gmail",
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail"
-    ]
+    ],
+    "deferred_reason": "The article's core procedure is a script that moves mail to Trash and has never been run against a live Gmail account, while the brief requires procedural claims to be tested before publication."
   },
   {
     "slug": "gmail-filter-delete-emails-older-than",
