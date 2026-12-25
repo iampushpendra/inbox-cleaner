@@ -2520,7 +2520,7 @@
     "slug": "gmail-filter-delete-emails-older-than",
     "target_query": "gmail filter to delete emails older than a certain date",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "age",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
@@ -2543,7 +2543,8 @@
       "how-to-delete-emails-older-than-a-year-gmail",
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail"
-    ]
+    ],
+    "deferred_reason": "Published guides already answer whether a filter can delete old mail and give the same before: cleanup, and the one distinct angle, applying a filter to existing mail, is untested and not described on the Google filter help page checked."
   },
   {
     "slug": "delete-emails-from-specific-date-range-gmail",
