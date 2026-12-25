@@ -2081,7 +2081,7 @@
     "slug": "how-to-bulk-delete-emails-gmail-android",
     "target_query": "how to bulk delete emails in gmail app on android",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
@@ -2104,7 +2104,8 @@
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail",
       "gmail-archive-vs-delete"
-    ]
+    ],
+    "deferred_reason": "The published guide to selecting multiple emails in the Gmail app, together with the phone section of the bulk-delete guide, already answers this question, and the draft's extra material is too slight to justify a separate page."
   },
   {
     "slug": "gmail-advanced-search-cheat-sheet",
