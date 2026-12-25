@@ -208,3 +208,8 @@ test('tool manifest rejects path traversal, duplicate routes and absent pages', 
   fs.writeFileSync(manifest, JSON.stringify([{ slug: 'missing-tool', title: 'Missing', description: 'Missing', modified: '2026-10-17', assets: [] }]));
   assert.throws(() => buildSite(root), /missing|ENOENT/);
 });
+
+test('the real docs/ directory passes the publish manifest, so Vercel can build it', async () => {
+  const { assertPublishableOutput } = await import('../scripts/build_site.mjs');
+  assert.doesNotThrow(() => assertPublishableOutput());
+});

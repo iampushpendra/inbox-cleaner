@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // fails the build if one reappears. Deny by default: name every publishable
 // top-level file, and allow only .html under blog/.
 const PUBLISHABLE = new Set([
-  'app.js', 'blog', 'favicon.ico', 'google846fa3a21a23b5fc.html', 'index.html',
+  'app.js', 'blog', 'favicon.ico', 'google846fa3a21a23b5fc.html', '7691c3af62d46f68bb0b0fc91e4bc20e.txt', 'index.html',
   'llms.txt', 'og-image.png', 'privacy.html', 'robots.txt', 'sitemap.xml', 'style.css',
 ]);
 
