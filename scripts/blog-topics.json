@@ -2721,7 +2721,7 @@
     "slug": "gmail-delete-old-sent-mail",
     "target_query": "how to delete old sent emails in gmail",
     "eyebrow": "Gmail Search",
-    "status": "pending",
+    "status": "published",
     "cluster": "age",
     "answer_angle": "Explain sent-mail scope, age matching and the consequence for retained correspondence.",
     "priority": 1,

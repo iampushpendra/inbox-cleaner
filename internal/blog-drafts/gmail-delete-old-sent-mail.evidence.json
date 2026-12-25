@@ -14,57 +14,57 @@
   "sources": [
     {
       "url": "https://support.google.com/mail/answer/7190?hl=en",
-      "supports": "from: row ('Find emails sent from a specific person', example from:me); older_than:/newer_than: with d, m, y units; before:/after: dates; '-' exclusion; Tips caveat: 'When you use negative search operators, conversations with excluded criteria may still appear. This occurs because Gmail identifies matching messages first.'",
-      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. The table does NOT list in:sent (only in:anywhere, in:archive, in:snoozed); the article therefore attributes in:sent to the API guide and offers from:me as the documented cross-check. has:attachment and to: rows and the 'space means both must match' combination rule were not quoted in this fetch; reviewer should re-confirm them against the page."
+      "supports": "from: (example from:me), to:, has:attachment, older_than: with d, m, y units, before: dates, '-' exclusion, and the caveat that conversations with excluded criteria may still appear with negative operators.",
+      "review_notes": "Fetched 2026-12-25 through WebFetch: confirmed these rows and the from:me example. in:sent is not listed. Removed the draft's wider claim that this page says any search can show partly matching conversations; the caveat is about negative operators."
     },
     {
       "url": "https://support.google.com/mail/answer/7401?hl=en",
-      "supports": "Select all via notification link ('Select all 2,000 conversations in Inbox' example); Trash recovery 'Up to 30 days after deletion', 'After 30 days: The message is permanently deleted'; Delete forever and Empty Trash now; 'Delete a message in a conversation' section: open message, More, 'Delete this message'.",
-      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. The page does not mention recipients' copies; the article says so rather than asserting a Google statement. The 'Move to' restore wording in step 3 and FAQ was not quoted in this fetch and should be re-confirmed. The inference that toolbar Delete on a selected conversation acts on the whole conversation is drawn from the separate single-message path and is labelled as needing a mailbox check."
+      "supports": "Check the Select box, 'Delete this message' for one message in a conversation, Move to for restoring from Trash, recovery for up to 30 days then permanent deletion, Delete forever.",
+      "review_notes": "Fetched 2026-12-25 through WebFetch: confirmed these points. The page does not discuss recipients, storage, or whether toolbar Delete removes a whole conversation."
     },
     {
       "url": "https://support.google.com/mail/answer/5900?hl=en",
-      "supports": "'When people reply to an email, Gmail groups their responses together in conversations.' Turn off: Settings, See all settings, Conversation View, Conversation view off, Save Changes.",
-      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Page does not state whether actions on a conversation apply to every message in it."
+      "supports": "Replies are grouped into conversations; turn off via Settings, See all settings, Conversation View, Conversation view off, Save Changes.",
+      "review_notes": "Fetched 2026-12-25 through WebFetch: grouping sentence and settings path confirmed. The page does not say how Delete treats a conversation."
     },
     {
       "url": "https://support.google.com/mail/answer/2819488?hl=en",
       "supports": "Send cancellation period of 5, 10, 20 or 30 seconds.",
-      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. Page does not say mail cannot be recalled later; the article only states the documented window and says a later deletion does not take mail back, presented as 'treat it as no' rather than a Google quote."
+      "review_notes": "Fetched 2026-12-25 through WebFetch: the four periods confirmed, for retracting right after sending."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "Items in Trash count against storage until permanently cleared.",
+      "review_notes": "Fetched 2026-12-25 through WebFetch: confirmed the Trash and Spam storage statement."
     },
     {
       "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
-      "supports": "Example q=in:sent after:2014/01/01 before:2014/02/01 'retrieves all messages sent by the user in January 2014'.",
-      "review_notes": "Fetched 2026-11-25 via web-fetch subagent. API documentation, not Gmail web Help; the article labels it as the Gmail API guide."
+      "supports": "in:sent used in a query for messages sent by the user.",
+      "review_notes": "Fetched 2026-12-25 through WebFetch: confirmed the in:sent example. This is API documentation, and the article labels it as such."
+    },
+    {
+      "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/ArticleDet?ID=13663",
+      "supports": "With conversation view on, deleting a thread from the Inbox also removes replies or forwards from Sent; turning conversation view off prevents it; a single message can be deleted from its own menu.",
+      "review_notes": "Fetched 2026-12-25 through WebFetch: confirmed. A university IT help article, not Google documentation; it describes deletion from the Inbox, and the article applies it to in:sent results as an expectation to test."
     }
   ],
   "serp_review": {
-    "checked_on": "2026-11-25",
-    "query": "how to delete old sent emails in gmail",
-    "results_reviewed": [
-      "macpaw.com/how-to/delete-old-emails-gmail (title)",
-      "teamdynamix.umich.edu Google bulk delete by date range KB (title)",
-      "pcworld.com how to clean up your gmail inbox by quickly deleting old email (title)",
-      "knowledge.workspace.google.com delete messages in Gmail (title)",
-      "labnol.org gmail-auto-purge (title)",
-      "androidauthority.com how-to-delete-old-emails-in-gmail (title)",
-      "clean.email delete-old-emails-in-gmail (title)",
-      "mailtrack.email how-to-delete-sent-emails-in-gmail, streak.com how-to-delete-sent-emails (titles, from a second search on recipient copies)"
-    ],
-    "observation": "According to the search tool's summary, top results are general old-mail guides; none targets old sent mail specifically, and none in the summary addresses conversation view causing received replies to be deleted with sent threads.",
-    "limitation": "Two standard US web searches; no competitor page opened in full; observation rests on titles and the search tool's summary. No competitor named or linked in the article."
+    "checked_on": "2026-12-25",
+    "query": "Gmail delete sent email also deletes replies in conversation; how to delete old sent emails",
+    "results_reviewed": ["teamdynamix.umich.edu KB 13663 (opened)", "Mozilla support and Google Groups threads (search summary only)"],
+    "observation": "The search summary reported no result describing a bulk cleanup of old sent mail.",
+    "limitation": "One standard web search; not a full ranking review of the target query."
   },
-  "information_gain": "A sent-mail-specific recipe table (rolling, fixed date, attachments, one recipient, from:me cross-check), a conversation-view decision table explaining when a bulk delete of in:sent results can also remove received replies and how to avoid it, a one-result Trash test before bulk deletion, and a list of what is irrecoverable once sent copies leave Trash (your record only, sent-only attachments, proof of agreements).",
-  "overlap_check": "Hub how-to-delete-emails-older-than-a-year-gmail and how-to-delete-old-emails-gmail cover age searches for all mail with no sent-mail or conversation-view section. how-to-find-biggest-emails-gmail and gmail-delete-emails-by-size mention in:sent larger:5M only. Unpublished draft gmail-delete-old-attachments-keep-recent has one in:sent has:attachment row; pending topic gmail-find-large-sent-attachments owns large sent attachments, so this draft keeps attachments to one table row and one bullet. gmail-older-than-vs-before draft owns rolling vs fixed cutoffs; this draft links the hub instead of repeating it.",
+  "information_gain": "Shows how to clear old sent mail without unintentionally losing received replies: an in:sent age search, a conversation view on/off decision table, a one-result Trash test, and what to keep before sent copies are permanently removed.",
+  "overlap_check": "Read how-to-delete-old-emails-gmail and how-to-delete-emails-older-than-a-year-gmail on 2026-12-25: both cover age searches and mixed conversations, neither covers sent mail or losing replies. A search of docs/blog for sent-mail terms found only incidental mentions in size and storage guides.",
   "limitations": [
     "Documentation and source review only. No live Gmail mailbox test and no screenshots.",
-    "Whether toolbar Delete on a selected conversation in in:sent results trashes received replies, and whether conversation view off restricts deletion to sent messages, is inferred from Google's separate 'Delete this message' path and conversation grouping, not stated by Google; the article tells readers to test one result first. A reviewer should verify in a test mailbox.",
-    "in:sent is documented only in the Gmail API guide, not in Gmail Help's operator table; equivalence of in:sent and from:me counts is not claimed.",
-    "No Google source reviewed states that recipients keep their copies; the article frames this as 'treat it as no' using the Undo Send window and the absence of any recipient effect in deletion help.",
-    "The FAQ statement that Trash keeps counting toward storage until removed was not checked against a Google storage page in this run; reviewer should confirm or remove it.",
-    "Only computer versions of Gmail Help were read; mobile apps not covered.",
-    "Google pages were read through a web-fetch subagent; quotes come from its report.",
-    "Extension paragraph is limited to long-standing behaviour from scripts/product-facts.json (open Gmail tab in desktop Chrome, groups received mail by sender, moves to Trash, counts are conversations not storage); no 3.4.0-specific claims. Store listing is 3.2.1."
+    "Deleting in:sent results with conversation view on or off was not tested. The effect on received replies rests on a University of Michigan IT article and Gmail's conversation grouping, not a Google statement.",
+    "in:sent appears in the Gmail API guide, not in Gmail Help's operator table; equal results for in:sent and from:me are not claimed.",
+    "No Google page reviewed states what happens to recipients' copies; the article only says deleting is not unsending.",
+    "Computer version of Gmail only; mobile apps not covered.",
+    "Source pages were read through WebFetch, which returns extracts.",
+    "Extension statements were checked against scripts/product-facts.json only; the note that sent replies can go to Trash with a conversation is an inference, not tested."
   ],
   "related_links": [
     "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
@@ -75,5 +75,6 @@
   ],
   "assets": [],
   "draft_fingerprint_at_drafting": "c93864cc81cb196f6db2f5e50b685f5b011d830ef543f22d993dac0bea30761a",
-  "review_needed": "An independent reviewer should re-open each Google source (especially has:attachment/to: rows, the Move to restore wording and the Trash-storage statement), ideally test in:sent deletion with conversation view on and off in a test mailbox (saving assets if it is to count as live_mailbox), then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+  "verdict": "publish",
+  "verdict_reason": "The article answers a sent-mail question the published age guides do not, and its claims were narrowed to what the sources checked today support, with the untested deletion behavior disclosed."
 }
