@@ -13,59 +13,58 @@
   "post_sha256": null,
   "sources": [
     {
-      "url": "https://support.google.com/a/answer/3726730?hl=en",
-      "supports": "Gmail SMTP error reference: '452 4.2.2 The recipient's inbox is out of storage space. Please direct the recipient to Manage files in your Google Drive storage.' and '552 5.2.2 The recipient's inbox is out of storage space and inactive.' Basis for the temporary (4xx) vs permanent (5xx) split and the decision-table rows.",
-      "review_notes": "Fetched 2026-11-27 via web-fetch subagent; URL 301-redirects to knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes. Only verbatim rows were relied on (the subagent flagged that the fetch tool's summary of the page tail misquoted codes). No row uses the words 'over quota' or 'mailbox full'. The page does not say when Gmail chooses 552 vs 452 beyond the 'and inactive' wording; the article does not elaborate further."
+      "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes?hl=en",
+      "supports": "452 4.2.2 'The recipient's inbox is out of storage space.' and 552 5.2.2 'The recipient's inbox is out of storage space and inactive.'",
+      "review_notes": "Fetched 2026-12-25 (the old support.google.com/a/answer/3726730 URL 301-redirects here). Confirmed both rows and their codes through the fetch tool's extraction. No explanation of when Gmail picks one over the other was returned."
     },
     {
       "url": "https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1",
-      "supports": "4.5.4.1: 'In general, the retry interval SHOULD be at least 30 minutes'; 'the give-up time generally needs to be at least 4-5 days.' 4.2.1: 4yz 'the error condition is temporary, and the action may be requested again'; 5yz 'The SMTP client SHOULD NOT repeat the exact request'.",
-      "review_notes": "Fetched 2026-11-27 via web-fetch subagent at several offsets. These are recommendations to implementers, not guarantees; the article says each sender's server sets its own retry period and that late arrival is possible, not promised."
+      "supports": "Retry interval SHOULD be at least 30 minutes; give-up time generally needs to be at least 4-5 days; 4yz replies are temporary, 5yz should not be repeated as-is.",
+      "review_notes": "Fetched 2026-12-25 and confirmed the quoted sentences in 4.5.4.1 and 4.2.1. These are recommendations to mail software, not guarantees, and the article says so."
     },
     {
       "url": "https://support.google.com/mail/answer/6558?hl=en",
-      "supports": "'If your account reaches its storage limit, critical services like Gmail stop and: You can't send or receive emails. Messages sent to you go back to the sender.' Also 'If your account is still full after 30 minutes, you can perform advanced cleanup.'",
-      "review_notes": "Fetched 2026-11-27 via web-fetch subagent (page title 'Manage your storage in Drive, Gmail & Photos'). Supports the opening of the first H2, the FAQ on seeing bounced mail and the 30-minute mention. The article reconciles 'go back to the sender' with the 452 temporary code by explaining that return happens when the sender's server gives up; that reconciliation is inference from the SMTP reference plus RFC 5321, not a Google statement."
+      "supports": "Full account cannot send or receive and messages go back to the sender; Trash and Spam count until permanently cleared; space updates shortly after deleting and emptying trash, with advanced cleanup if still full after 30 minutes.",
+      "review_notes": "Fetched 2026-12-25 and confirmed each sentence. The page as extracted gave no timing for the return to sender. Added the Trash and Spam point, which the draft omitted, and restored the empty-trash condition on the 30-minute sentence."
     },
     {
       "url": "https://support.google.com/googleone/answer/9776477?hl=en",
-      "supports": "'it normally takes up to 48–72 hours for Google's systems to accurately update the storage space'; 'It may take up to 24 hours for your new storage to become available after you purchase a new storage plan'; 'Gmail: You can't send or receive messages. Messages sent to you are returned to the sender.'",
-      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. Supports step 1, the storage-display section and the buying-storage FAQ. The article explicitly says Google does not state that delivery stays blocked for the whole 48–72 hours, and recommends a test message instead of waiting for the meter."
+      "supports": "Storage totals normally take up to 48-72 hours to update after deletions; a new plan can take up to 24 hours; messages are returned to the sender when out of space.",
+      "review_notes": "Fetched 2026-12-25 and confirmed all three statements. The page does not say delivery stays blocked for the display delay."
     },
     {
       "url": "https://support.google.com/googleone/answer/9312312?hl=en",
-      "supports": "Over quota: 'Your ability to send and receive email in Gmail can be impacted.' 'Your content will be eligible for deletion when you have been over your storage quota for 2 years.' 'We will contact you at least 3 months before content is eligible for deletion.'",
-      "review_notes": "Fetched 2026-11-27 via web-fetch subagent. Supports the over-quota-deletion FAQ only."
+      "supports": "Content becomes eligible for deletion after 2 years over quota, with contact at least 3 months beforehand.",
+      "review_notes": "Fetched 2026-12-25 and confirmed the 2-year and 3-month statements; the page also says Spam and Trash count toward storage."
     },
     {
       "url": "https://support.google.com/mail/answer/7190?hl=en",
-      "supports": "in:anywhere 'Find emails across Gmail. This includes emails in Spam and Trash.'; newer_than:/older_than: with d/m/y units (example newer_than:2d); from: 'Find emails sent from a specific person.'",
-      "review_notes": "Fetched 2026-11-27 via web-fetch subagent (Computer version). Supports steps 3 and 4 search recipes (in:anywhere newer_than:7d; from:name@example.com newer_than:7d). Recipes were not run in a live mailbox."
+      "supports": "in:anywhere includes Spam and Trash; newer_than: takes d, m or y; from: finds mail from a sender.",
+      "review_notes": "Fetched 2026-12-25 and confirmed the three operator descriptions. The searches were not run in a mailbox."
     }
   ],
   "serp_review": {
-    "checked_on": "2026-11-27",
+    "checked_on": "2026-12-25",
     "query": "will missed emails arrive after i free up gmail storage",
     "results_reviewed": [
-      "clean.email what-happens-to-emails-when-gmail-is-full (title/snippet)",
-      "aarp.org tech-guru-email-storage-space (title)",
-      "getmailbird.com gmail-storage-full-how-to-free-up-space (title)",
-      "suped.com 'Why does a Gmail address report being over quota and then start receiving mail again?' (title)",
-      "multcloud.com gmail-storage-full-lost-emails, yamm.com how-do-i-retrieve-emails-not-received-due-to-storage-full (titles/snippets)"
+      "https://yamm.com/blog/how-do-i-retrieve-emails-not-received-due-to-storage-full (opened)",
+      "https://multcloud.com/tutorials/gmail-storage-full-lost-emails-2223.amp.html (opened)",
+      "https://unanswered.io/guide/what-happens-emails-full-google-storage (opened)",
+      "clean.email results (two URLs returned HTTP 404 to the fetch tool; not read)"
     ],
-    "observation": "Per the search tool's summary, results already describe soft vs hard bounces and advise asking senders to resend; one guide puts the sender retry window at about 48–72 hours, which coincides with Google's storage-display update figure rather than any cited retry standard. None of the snippets cited Google's own 452 4.2.2 / 552 5.2.2 codes or RFC 5321's retry guidance.",
-    "limitation": "One standard US web search; no competitor page was opened in full. Observations rest on titles, snippets and the search tool's summary. The article does not name or link any competitor."
+    "observation": "The three pages opened say returned mail will not arrive by itself and to ask for a resend; none gave SMTP codes or a sender retry period. The search tool's summary also reported a claim of a 48-72 hour retry window from a result that was not identified or opened.",
+    "limitation": "One US web search and three opened pages."
   },
-  "information_gain": "Grounds the 'will it still arrive' answer in Google's own SMTP codes (452 4.2.2 temporary for a full inbox vs 552 5.2.2 permanent for full and inactive) and RFC 5321's retry guidance (≥30 min interval, give-up generally ≥4–5 days), then turns that into a sender-side decision table (what the sender sees → likely outcome → action), including automated senders with no one to ask. Separates Google's 48–72 h storage-display lag from delivery, recommending a test message instead of waiting, and gives a post-cleanup in:anywhere newer_than: search recipe for late arrivals across Spam and Trash.",
-  "overlap_check": "The published hub gmail-mailbox-full-cant-receive-emails has a single short section 'Will emails that bounced arrive after I free space?' saying 'Do not rely on it ... ask the sender to resend'. This draft is the brief's intent_owner and deepens that section with mechanics and a decision table; it links to the hub for the cleanup procedure instead of repeating it. Pending gmail-storage-not-updating-after-deleting owns the 48–72 h display lag in depth (here it is one short section), pending what-happens-when-gmail-storage-full owns the general consequences, and pending gmail-spam-trash-storage-quota owns Trash/Spam quota counting; claims about Trash counting toward quota were deliberately removed from this draft. Reviewer may want the hub's bounced-mail paragraph to link here after publication (that is a refresh, tracked separately).",
+  "information_gain": "Unlike the hub's short 'do not rely on it' section and the opened search results, the guide explains why late arrival is possible (Gmail's 452 temporary vs 552 permanent storage errors plus RFC 5321 retry guidance), maps what the sender sees to what to do, covers automated senders, and gives a post-cleanup in:anywhere search to find late arrivals and list what still needs resending.",
+  "overlap_check": "Compared with docs/blog/gmail-mailbox-full-cant-receive-emails.html on 2026-12-25: the hub covers cleanup and answers the bounce question in three sentences; this guide covers the delivery mechanics and follow-up and links to the hub for cleanup.",
   "limitations": [
-    "Documentation and source review only. No live full-mailbox test, no observed bounce or retry, and no original screenshots.",
-    "Whether a particular message arrives late depends on the sending server's retry policy, which varies; RFC 5321 figures are recommendations. The article says so.",
-    "Google does not document when it returns 552 5.2.2 versus 452 4.2.2 beyond the 'and inactive' wording, nor how long Gmail itself keeps returning 452 before Gmail Help's 'go back to the sender' applies; the article's reconciliation is inference.",
-    "Decision-table wording of sender-side delay/failure notices is generic; actual text depends on the sender's provider.",
-    "Search recipes (in:anywhere newer_than:7d, from: ... newer_than:7d) are from Gmail Help operator docs and were not run in a mailbox; mobile versions of help pages were not reviewed.",
-    "Google pages and the RFC were read via web-fetch subagents; quotes come from those reports.",
-    "Extension paragraph is limited to long-standing behaviour (open Gmail tab in desktop Chrome, groups by sender count, moves to Trash, counts are not bytes, no date/size/category/starred exclusions); no 3.4.0-specific claims."
+    "Documentation and source review only; no full-mailbox test, observed bounce or retry, or screenshots.",
+    "That a temporarily rejected message can arrive late is an inference from Google's SMTP reference and RFC 5321; Gmail Help says only that messages go back to the sender.",
+    "Retry periods vary by sending server, and Google does not document here when it returns 552 rather than 452.",
+    "Sender-side notice wording in the table is generic and depends on the sender's provider.",
+    "Search recipes were not run in a mailbox, and mobile help pages were not reviewed.",
+    "Source text was read through a fetch tool that extracts and summarises pages.",
+    "Extension statements were checked against scripts/product-facts.json, not against an installed Chrome Web Store package."
   ],
   "related_links": [
     "/blog/gmail-mailbox-full-cant-receive-emails.html",
@@ -77,6 +76,6 @@
     "/blog/delete-all-emails-from-one-sender-gmail.html"
   ],
   "assets": [],
-  "draft_fingerprint_at_drafting": "3da527cefa06bb61ce6cce18b6f856095a142e6fcb95ea3ab297d1f64fa03e8a",
-  "review_needed": "An independent substantive reviewer should re-open each source claim by claim (especially the SMTP reference rows after the Workspace redirect), judge whether the 452-retry vs 'go back to the sender' reconciliation is stated cautiously enough, confirm the 48–72 h section does not pre-empt pending gmail-storage-not-updating-after-deleting, then record evidence_checked or publish_ready with real identity, verified_on and a freshly computed post_sha256 in scripts/content-records.json during a separate promotion."
+  "verdict": "publish",
+  "verdict_reason": "The sources were rechecked, the missing Trash-and-Spam quota step was added, and the guide offers delivery mechanics and follow-up steps that the published hub does not."
 }

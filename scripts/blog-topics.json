@@ -3179,7 +3179,7 @@
     "slug": "gmail-storage-full-missing-emails-after-cleanup",
     "target_query": "will missed emails arrive after i free up gmail storage",
     "eyebrow": "Gmail Storage",
-    "status": "pending",
+    "status": "published",
     "cluster": "storage",
     "answer_angle": "Explain what to verify and when to ask the sender to resend; avoid promising automatic redelivery.",
     "priority": 1,

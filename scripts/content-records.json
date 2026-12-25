@@ -2888,24 +2888,89 @@
     "post_sha256": null
   },
   "gmail-storage-full-missing-emails-after-cleanup": {
-    "state": "draft",
+    "slug": "gmail-storage-full-missing-emails-after-cleanup",
+    "state": "publish_ready",
     "intent_owner": "gmail-storage-full-missing-emails-after-cleanup",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+    "target_query": "will missed emails arrive after i free up gmail storage",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-27",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2026-12-25",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "b5899bbd8a01560a5dc90d4b912e45fe1afcd3585bef4ce269e7769bcc5ec676",
+    "sources": [
+      {
+        "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes?hl=en",
+        "supports": "452 4.2.2 'The recipient's inbox is out of storage space.' and 552 5.2.2 'The recipient's inbox is out of storage space and inactive.'",
+        "review_notes": "Fetched 2026-12-25 (the old support.google.com/a/answer/3726730 URL 301-redirects here). Confirmed both rows and their codes through the fetch tool's extraction. No explanation of when Gmail picks one over the other was returned."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1",
+        "supports": "Retry interval SHOULD be at least 30 minutes; give-up time generally needs to be at least 4-5 days; 4yz replies are temporary, 5yz should not be repeated as-is.",
+        "review_notes": "Fetched 2026-12-25 and confirmed the quoted sentences in 4.5.4.1 and 4.2.1. These are recommendations to mail software, not guarantees, and the article says so."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6558?hl=en",
+        "supports": "Full account cannot send or receive and messages go back to the sender; Trash and Spam count until permanently cleared; space updates shortly after deleting and emptying trash, with advanced cleanup if still full after 30 minutes.",
+        "review_notes": "Fetched 2026-12-25 and confirmed each sentence. The page as extracted gave no timing for the return to sender. Added the Trash and Spam point, which the draft omitted, and restored the empty-trash condition on the 30-minute sentence."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9776477?hl=en",
+        "supports": "Storage totals normally take up to 48-72 hours to update after deletions; a new plan can take up to 24 hours; messages are returned to the sender when out of space.",
+        "review_notes": "Fetched 2026-12-25 and confirmed all three statements. The page does not say delivery stays blocked for the display delay."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Content becomes eligible for deletion after 2 years over quota, with contact at least 3 months beforehand.",
+        "review_notes": "Fetched 2026-12-25 and confirmed the 2-year and 3-month statements; the page also says Spam and Trash count toward storage."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "in:anywhere includes Spam and Trash; newer_than: takes d, m or y; from: finds mail from a sender.",
+        "review_notes": "Fetched 2026-12-25 and confirmed the three operator descriptions. The searches were not run in a mailbox."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2026-12-25",
+      "query": "will missed emails arrive after i free up gmail storage",
+      "results_reviewed": [
+        "https://yamm.com/blog/how-do-i-retrieve-emails-not-received-due-to-storage-full (opened)",
+        "https://multcloud.com/tutorials/gmail-storage-full-lost-emails-2223.amp.html (opened)",
+        "https://unanswered.io/guide/what-happens-emails-full-google-storage (opened)",
+        "clean.email results (two URLs returned HTTP 404 to the fetch tool; not read)"
+      ],
+      "observation": "The three pages opened say returned mail will not arrive by itself and to ask for a resend; none gave SMTP codes or a sender retry period. The search tool's summary also reported a claim of a 48-72 hour retry window from a result that was not identified or opened.",
+      "limitation": "One US web search and three opened pages."
+    },
+    "information_gain": "Unlike the hub's short 'do not rely on it' section and the opened search results, the guide explains why late arrival is possible (Gmail's 452 temporary vs 552 permanent storage errors plus RFC 5321 retry guidance), maps what the sender sees to what to do, covers automated senders, and gives a post-cleanup in:anywhere search to find late arrivals and list what still needs resending.",
+    "overlap_check": "Compared with docs/blog/gmail-mailbox-full-cant-receive-emails.html on 2026-12-25: the hub covers cleanup and answers the bounce question in three sentences; this guide covers the delivery mechanics and follow-up and links to the hub for cleanup.",
+    "limitations": [
+      "Documentation and source review only; no full-mailbox test, observed bounce or retry, or screenshots.",
+      "That a temporarily rejected message can arrive late is an inference from Google's SMTP reference and RFC 5321; Gmail Help says only that messages go back to the sender.",
+      "Retry periods vary by sending server, and Google does not document here when it returns 552 rather than 452.",
+      "Sender-side notice wording in the table is generic and depends on the sender's provider.",
+      "Search recipes were not run in a mailbox, and mobile help pages were not reviewed.",
+      "Source text was read through a fetch tool that extracts and summarises pages.",
+      "Extension statements were checked against scripts/product-facts.json, not against an installed Chrome Web Store package."
+    ],
     "related_links": [
       "/blog/gmail-mailbox-full-cant-receive-emails.html",
+      "/blog/how-to-free-up-gmail-storage.html",
+      "/blog/how-to-find-biggest-emails-gmail.html",
+      "/blog/gmail-storage-upgrade-vs-cleanup.html",
+      "/blog/how-to-permanently-delete-gmail-emails.html",
       "/blog/how-to-select-all-emails-gmail.html",
       "/blog/delete-all-emails-from-one-sender-gmail.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-spam-trash-storage-quota": {
     "state": "draft",
