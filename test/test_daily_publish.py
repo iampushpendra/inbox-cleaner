@@ -45,7 +45,7 @@ class DailyPublishTest(unittest.TestCase):
             notify = root / "bin/osascript"
             notify.write_text('#!/bin/bash\nexit 0\n')
             notify.chmod(0o755)
-            env = dict(os.environ, PATH=f'{root / "bin"}:/usr/bin:/bin', PROBE=str(root / "probe"))
+            env = dict(os.environ, PATH=f'{root / "bin"}:/usr/bin:/bin', PROBE=str(root / "probe"), FETCH_RETRY_WAIT="0")
             result = subprocess.run(["bash", str(root / "scripts/daily_publish.sh")], env=env, capture_output=True, text=True, timeout=10)
             self.assertEqual(result.returncode, 1)
             self.assertIn("FAILED: git fetch failed", result.stdout)

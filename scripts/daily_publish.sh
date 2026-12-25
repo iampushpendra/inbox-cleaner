@@ -16,7 +16,7 @@ fail() {
 
 # This script resets the tree, so it must never run in a working checkout.
 [ -f .git/publisher-clone ] || fail "not the dedicated publisher clone"
-git fetch -q origin main || fail "git fetch failed"
+git fetch -q origin main || { sleep "${FETCH_RETRY_WAIT:-30}"; git fetch -q origin main; } || fail "git fetch failed"
 git reset -q --hard origin/main || fail "git reset failed"
 
 # caffeinate: this Mac idle-sleeps after a minute and would cut the run short.

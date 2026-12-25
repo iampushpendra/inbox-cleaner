@@ -58,7 +58,11 @@ def notify(message):
 
 
 def git(*args, check=True):
-    done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    for wait in (20, 60, 0) if args[0] in ("fetch", "push") else (0,):  # ride out short network drops
+        done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=300)
+        if not done.returncode:
+            break
+        time.sleep(wait)
     if check and done.returncode:
         raise Stop(f"git {args[0]} failed: {done.stderr.strip()[-300:]}")
     return done.stdout
@@ -162,13 +166,17 @@ def indexnow(slugs):
     key = next(p.stem for p in (ROOT / "docs").glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem))
     body = dict(host=host, key=key, keyLocation=f"{growth.SITE}{key}.txt",
                 urlList=[growth.SITE + path for path in slugs])
-    request = urllib.request.Request("https://api.indexnow.org/indexnow", json.dumps(body).encode(),
-                                     {"Content-Type": "application/json; charset=utf-8"})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as reply:
-            log(f"indexnow: {len(slugs)} URLs, HTTP {reply.status}")
-    except OSError as error:
-        log(f"indexnow failed: {error}")
+    # Engines share what they receive, so one acceptance is enough. Naver is the
+    # fallback because the main endpoint can go on refusing a key it once failed to read.
+    for endpoint in ("api.indexnow.org", "searchadvisor.naver.com"):
+        request = urllib.request.Request(f"https://{endpoint}/indexnow", json.dumps(body).encode(),
+                                         {"Content-Type": "application/json; charset=utf-8"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as reply:
+                log(f"indexnow: {len(slugs)} URLs to {endpoint}, HTTP {reply.status}")
+                return
+        except OSError as error:
+            log(f"indexnow {endpoint} failed: {error}")
 
 
 def article(slug, kind, gsc, ledger):
