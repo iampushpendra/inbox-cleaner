@@ -83,7 +83,7 @@ def claude(section, **values):
         done = subprocess.run(
             ["claude", "-p", "--model", MODEL, "--setting-sources", "project", "--strict-mcp-config",
              "--no-session-persistence", "--tools", TOOLS, "--allowedTools", TOOLS, "--output-format", "json"],
-            input=text, cwd=ROOT, capture_output=True, text=True, timeout=1800)
+            input=text, cwd=ROOT, capture_output=True, text=True, timeout=600)  # normally ~2 min; a session cut off by sleep hangs
     except subprocess.TimeoutExpired:
         raise Skip(f"{section}: Claude timed out")
     try:
