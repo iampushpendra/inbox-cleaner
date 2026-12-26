@@ -6198,5 +6198,183 @@
     "related_published_slugs": [
       "gmail-archive-vs-delete"
     ]
+  },
+  {
+    "slug": "gmail-we-moved-some-conversations-to-trash",
+    "target_query": "we moved some conversations to the trash. we'll do the same for any remaining conversations in a few minutes",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "selection",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-we-moved-some-conversations-to-trash",
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "answer_angle": "Quote the message exactly and explain what it says: part of a large delete is done and the rest is still pending. Show how to check progress by rerunning the same search and looking in Trash before repeating the action, and what to try if the remainder has not moved. No Google source for the timing was found, so do not promise one.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "gmail-bulk-delete-not-working",
+      "how-to-select-all-emails-gmail",
+      "gmail-storage-not-updating-after-deleting"
+    ]
+  },
+  {
+    "slug": "gmail-no-conversations-selected",
+    "target_query": "gmail no conversations selected",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "selection",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-no-conversations-selected",
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "answer_angle": "Separate two cases: the empty reading-pane box that says 'No conversations selected' (check the split-pane setting), and the same text where a list or action was expected (empty view, nothing ticked). Show how to turn the reading pane off and select with checkboxes. Verify both in a live Gmail account before publishing.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "how-to-select-all-emails-gmail",
+      "gmail-select-all-conversations-not-showing",
+      "gmail-bulk-delete-not-working"
+    ]
+  },
+  {
+    "slug": "gmail-deleting-emails-number-not-going-down",
+    "target_query": "deleting emails but number not going down gmail",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "selection",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-deleting-emails-number-not-going-down",
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "answer_angle": "Identify which number is stuck: the unread badge, the '1\u201350 of N' total, or the storage meter. For each, give the check: conversations versus messages, only one page selected, archived rather than trashed, or a phone app that has not synced. Send storage cases to the storage article.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "how-to-select-all-emails-gmail",
+      "gmail-archive-vs-delete",
+      "gmail-storage-not-updating-after-deleting"
+    ]
+  },
+  {
+    "slug": "how-long-does-gmail-keep-emails",
+    "target_query": "how long do emails stay in gmail",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "age",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "how-long-does-gmail-keep-emails",
+    "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+    "answer_angle": "Answer first: age alone does not remove inbox or archived mail, while Trash and Spam clear after about 30 days. Cover the exceptions (inactive accounts, work or school retention rules, filters, other mail apps) and how to find your oldest message. Confirm current policy against Google Help.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "how-to-delete-old-emails-gmail",
+      "how-to-permanently-delete-gmail-emails",
+      "gmail-empty-trash-automatically"
+    ]
+  },
+  {
+    "slug": "gmail-sort-by-oldest-first",
+    "target_query": "how to sort gmail by oldest first",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "age",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-sort-by-oldest-first",
+    "hub_slug": "how-to-delete-emails-older-than-a-year-gmail",
+    "answer_angle": "Show the desktop route through the message count (1\u201350 of N) to Oldest, say where it is unavailable, and give before: and older_than: searches as the fallback for mobile and for bulk deleting old mail.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "how-to-delete-old-emails-gmail",
+      "how-to-delete-emails-older-than-a-year-gmail",
+      "gmail-older-than-not-working"
+    ]
+  },
+  {
+    "slug": "gmail-recipient-inbox-full-bounce",
+    "target_query": "recipient inbox full gmail",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "storage",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-recipient-inbox-full-bounce",
+    "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+    "answer_angle": "Written for the sender: what the bounce and the 452 4.2.2 over-quota code mean, whether Gmail will retry, what you can and cannot do, and a short note to send the recipient through another channel. Link to the fix for people whose own mailbox is full.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "gmail-mailbox-full-cant-receive-emails",
+      "gmail-storage-full-missing-emails-after-cleanup"
+    ]
+  },
+  {
+    "slug": "gmail-delete-one-email-not-whole-conversation",
+    "target_query": "delete one email in gmail without deleting the whole conversation",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "selection",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-delete-one-email-not-whole-conversation",
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "answer_angle": "Use the three-dot menu on the individual message to delete only that one, or turn off conversation view. Explain why the toolbar trash button and search-result selection act on the whole thread.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "how-to-select-all-emails-gmail",
+      "gmail-archive-vs-delete",
+      "gmail-delete-emails-by-size"
+    ]
+  },
+  {
+    "slug": "gmail-deleted-emails-still-showing-on-phone",
+    "target_query": "deleted emails still showing in gmail on phone",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "recovery",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-deleted-emails-still-showing-on-phone",
+    "hub_slug": "how-to-permanently-delete-gmail-emails",
+    "answer_angle": "Check gmail.com first to see whether the server copy is gone. Then cover refresh and sync settings, Apple Mail archiving instead of deleting, POP clients, and removing and re-adding the account as a last step.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "gmail-archive-vs-delete",
+      "how-to-permanently-delete-gmail-emails",
+      "gmail-bulk-delete-not-working"
+    ]
+  },
+  {
+    "slug": "gmail-empty-trash-now-not-working",
+    "target_query": "gmail empty trash now not working",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "recovery",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-empty-trash-now-not-working",
+    "hub_slug": "how-to-permanently-delete-gmail-emails",
+    "answer_angle": "Cover a missing Empty Trash now link or button, trash that refills, and large trash that only partly empties. Give the web route, mobile app differences, and the mail-client sync cause. Keep storage-meter delay as a link, not the topic.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "gmail-empty-trash-automatically",
+      "how-to-permanently-delete-gmail-emails",
+      "gmail-storage-not-updating-after-deleting"
+    ]
+  },
+  {
+    "slug": "gmail-oops-system-encountered-a-problem-deleting",
+    "target_query": "gmail oops the system encountered a problem when deleting emails",
+    "eyebrow": "Gmail Tips",
+    "status": "pending",
+    "cluster": "selection",
+    "priority": 1,
+    "evidence_basis": "observed_query",
+    "intent_owner": "gmail-oops-system-encountered-a-problem-deleting",
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "answer_angle": "Check what actually moved to Trash, then retry in smaller batches split by before: and after: dates, with extensions disabled or in another browser. State that Google publishes no cause or delete limit for this error that we found.",
+    "required_review": "Compare current top results; record one specific information gain and verify current official sources.",
+    "related_published_slugs": [
+      "gmail-bulk-delete-not-working",
+      "how-to-bulk-delete-gmail-emails"
+    ]
   }
 ]
