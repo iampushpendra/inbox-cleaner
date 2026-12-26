@@ -3497,24 +3497,60 @@
     "post_sha256": null
   },
   "delete-verification-code-emails-gmail": {
-    "state": "draft",
+    "slug": "delete-verification-code-emails-gmail",
+    "state": "publish_ready",
     "intent_owner": "delete-verification-code-emails-gmail",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
-    "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "Quotes search for an exact word or phrase; OR or braces match one or more criteria; parentheses group terms; subject:, from:, older_than: with d/m/y, is: with Starred as an option, minus exclusion; conversations with excluded criteria may still appear.",
+        "review_notes": "Reviewer opened 2026-12-26 through a web-fetch summary and confirmed each operator and the conversation caveat. The page's operators are documented individually; the article's combined query, including quoted multi-word exclusions, was not run."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Select box, link in the notification to select all conversations, Delete; deleted messages go to Trash and can be recovered for up to 30 days, with permanent deletion possible sooner.",
+        "review_notes": "Reviewer opened 2026-12-26 through web-fetch summaries. Select-all steps are worded for a category such as Inbox; applying them to search results was not tested, and the article makes the link conditional."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en",
+        "supports": "Conversation view groups replies into conversations and can be turned off in Settings.",
+        "review_notes": "Reviewer opened 2026-12-26 and confirmed the grouping description and the Conversation view off setting."
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/1187538?hl=en",
+        "supports": "Store Google backup codes somewhere safe.",
+        "review_notes": "Reviewer opened 2026-12-26 and confirmed the storage advice. It covers Google backup codes only; the article now says so and presents the advice for other services as its own."
+      },
+      {
+        "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it",
+        "supports": "Never give a verification code to someone else; anyone who asks for your account verification code is a scammer; do not use a number the caller gave you.",
+        "review_notes": "Reviewer opened 2026-12-26 and confirmed the wording. The advice to check through the service's own app or website adapts the page's advice to use a number you trust, such as one in your app."
+      }
     ],
-    "information_gain": null,
+    "limitations": [
+      "Documentation review only. No live mailbox test and no screenshots; none of the searches was run, so the brief's request for a tested example is not met. The article discloses this.",
+      "The phrase list is editorial, English only, and will miss differently worded code emails.",
+      "Exclusion terms and -is:starred are a partial screen and do not guarantee that needed mail is left out.",
+      "The keep-or-delete table is editorial judgment, apart from the Google backup code storage advice.",
+      "The advice against an arrival filter is editorial reasoning from how filters act on incoming mail.",
+      "Only computer instructions are covered.",
+      "Current top results were sampled through two web searches; only two competing guides were opened (clean.email and Proton), and they were read as summaries."
+    ],
+    "information_gain": "A code-specific phrase search with a seven-day buffer, a keep-or-delete table separating used sign-in codes from recovery codes, security alerts, pickup or ticket codes and gift card codes, an exclusion screen for some of those, and why an arrival filter is a poor fit for codes. The two competing guides opened cover general deletion and give no guidance on verification codes. A text search of docs/blog found no published guide on code emails, and the sender hub covers removing one sender's mail instead.",
     "related_links": [
       "/blog/delete-all-emails-from-one-sender-gmail.html",
       "/blog/how-to-select-all-emails-gmail.html",
       "/blog/gmail-archive-vs-delete.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": [],
+    "verified_on": "2026-12-26",
+    "verification_kind": "source_review",
+    "product_manifest_version": "3.4.0",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "57700fb8dafcf03d4de79a773ff1caa570c26669bf172425b893e7e2eef02942"
   },
   "delete-out-of-office-emails-gmail": {
     "state": "draft",

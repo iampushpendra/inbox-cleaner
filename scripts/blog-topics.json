@@ -3873,7 +3873,7 @@
     "slug": "delete-verification-code-emails-gmail",
     "target_query": "how to delete old verification code emails in gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "sender",
     "priority": 2,
     "evidence_basis": "adjacent_cluster",
