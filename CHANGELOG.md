@@ -6,6 +6,11 @@ Versioning: see `VERSION` file (semver, no `package.json` — this isn't a Node/
 
 ## [Unreleased]
 
+### Added
+
+- Gmail filter generator (`/tools/gmail-filter-generator/`): turns a list of senders into a mailFilters.xml file to import into Gmail.
+- The weekly topic search now also looks at questions competing sites rank for.
+
 ### Editorial pipeline
 
 - The daily job had failed every day from 8 to 25 December: uncommitted copies of an already-pushed post blocked its merge. It now runs in a dedicated clone that no working edits can block.

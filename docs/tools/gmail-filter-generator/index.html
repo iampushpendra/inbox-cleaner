@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paste a list of senders and get a mailFilters.xml file to import into Gmail. Archive, label, star or delete future mail from many senders at once. No sign-in.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/tools/gmail-filter-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gmail Filter Generator | Inbox Cleaner">
+  <meta property="og:description" content="Turn a list of senders into one Gmail filter file you can import. No sign-in or mailbox access.">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/tools/gmail-filter-generator/">
+  <meta property="og:image" content="https://inbox-cleaner.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gmail Filter Generator | Inbox Cleaner">
+  <meta name="twitter:description" content="Turn a list of senders into one Gmail filter file you can import. No sign-in or mailbox access.">
+  <meta name="twitter:image" content="https://inbox-cleaner.vercel.app/og-image.png">
+  <title>Gmail Filter Generator | Inbox Cleaner</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gmail Filter Generator",
+    "url": "https://inbox-cleaner.vercel.app/tools/gmail-filter-generator/",
+    "description": "Turn a list of senders into one Gmail filter file you can import. No sign-in or mailbox access.",
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tools/query-builder.css">
+  <script src="/tools/filter-generator.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#builder">Skip to filter generator</a>
+  <nav id="nav" aria-label="Main navigation">
+    <a class="nav-logo" href="/">Inbox<span>Cleaner</span></a>
+    <div class="blog-nav-right"><a class="nav-blog-link" href="/blog/">Gmail guides</a><a class="blog-nav-cta" href="/">Get the extension</a></div>
+  </nav>
+  <main class="query-page">
+    <header class="query-intro">
+      <p class="breadcrumb"><a href="/">Home</a> / Tools</p>
+      <h1>Gmail filter<br>generator</h1>
+      <p class="query-lead">Paste the senders you are tired of and get one file that sets up the filters in Gmail. It saves making them one at a time.</p>
+      <p class="privacy-note"><strong>No sign-in or mailbox access.</strong> The file is made on this page. Nothing you type is saved or sent to us. You import the file into Gmail yourself.</p>
+    </header>
+    <noscript><p class="query-notice">Enable JavaScript to use the generator. The steps below for making a filter by hand work without it.</p></noscript>
+    <div class="query-workspace" id="builder">
+      <section class="criteria-panel" aria-labelledby="criteria-heading">
+        <h2 id="criteria-heading">Which mail, and what to do</h2>
+        <p>Filters act on new mail as it arrives.</p>
+        <form id="filter-form" autocomplete="off">
+          <div class="query-field">
+            <label for="senders">Senders</label>
+            <textarea id="senders" name="senders" rows="6" spellcheck="false" autocapitalize="off" placeholder="newsletter@example.com&#10;example.org" aria-describedby="senders-help"></textarea>
+            <small id="senders-help">One per line, up to 500. A domain such as example.org covers every address there.</small>
+          </div>
+          <div class="query-field">
+            <label for="subject">Subject contains <span>(optional)</span></label>
+            <input id="subject" name="subject" type="text" maxlength="200">
+            <small>If you fill in both, mail must match the sender and the subject.</small>
+          </div>
+          <div class="query-field">
+            <label for="action">Action</label>
+            <select id="action" name="action"><option value="archive">Skip the inbox (archive)</option><option value="read">Skip the inbox and mark as read</option><option value="label">Only add a label</option><option value="star">Star it</option><option value="inbox">Never send to Spam</option><option value="trash">Delete it</option></select>
+            <small>Deleted mail goes to Trash, where Gmail keeps it for 30 days. Archiving is safer.</small>
+          </div>
+          <div class="query-field">
+            <label for="label">Add a label <span>(optional)</span></label>
+            <input id="label" name="label" type="text" maxlength="100" placeholder="Newsletters">
+          </div>
+          <div class="query-actions"><button class="query-primary" type="submit">Create filter file</button></div>
+        </form>
+      </section>
+      <section class="output-panel" aria-labelledby="output-heading">
+        <h2 id="output-heading">Check and download</h2>
+        <div class="query-checks" aria-live="polite" aria-atomic="true"><h3 id="filter-summary">Add senders to begin.</h3><ul id="filter-errors" class="query-errors" hidden></ul></div>
+        <label for="filter-output">mailFilters.xml</label>
+        <textarea id="filter-output" rows="12" readonly spellcheck="false"></textarea>
+        <div class="query-actions"><button class="query-primary" type="button" id="download-filter" disabled>Download file</button><button class="query-secondary" type="button" id="copy-filter" disabled>Copy text</button></div>
+        <p class="small-note">Senders are grouped 20 to a filter, so each one stays easy to edit in Gmail.</p>
+        <p id="action-status" class="action-status" role="status"></p>
+      </section>
+    </div>
+    <section class="query-explainer" aria-labelledby="how-heading">
+      <h2 id="how-heading">How to import the filters into Gmail</h2>
+      <ol><li>On a computer, open Gmail and choose <strong>Settings</strong>, then <strong>See all settings</strong>.</li><li>Open the <strong>Filters and Blocked Addresses</strong> tab.</li><li>At the bottom, choose <strong>Import filters</strong> and pick the mailFilters.xml file.</li><li>Choose <strong>Open file</strong>. Gmail lists each filter, so read them and untick any you do not want.</li><li>Choose <strong>Create filters</strong>.</li></ol>
+      <p>Your existing filters stay as they are. To undo an import, delete the new filters from the same tab. The Gmail phone apps cannot import filters.</p>
+      <h3>Does a filter clean up old mail?</h3>
+      <p>Not by itself. Filters work on mail that arrives after you make them. To clear what is already there, search for the same senders with the <a href="/tools/gmail-cleanup-search-builder/">Gmail cleanup search builder</a>, or see <a href="/blog/delete-all-emails-from-one-sender-gmail.html">how to delete all emails from one sender</a>.</p>
+      <h3>Is it better to unsubscribe?</h3>
+      <p>For newsletters you signed up for, yes, because the mail stops coming. A filter helps when a sender ignores that, or when you want to keep the mail but not see it. See <a href="/blog/how-to-unsubscribe-from-emails-gmail.html">how to unsubscribe in Gmail</a>.</p>
+      <h3>Make one filter by hand</h3>
+      <p>In Gmail’s search box, choose <strong>Show search options</strong>, fill in the sender and choose <strong>Create filter</strong>. For ready-made examples, see <a href="/blog/gmail-filters-delete-emails-automatically.html">Gmail filters that delete emails automatically</a>.</p>
+      <h3>Official reference</h3>
+      <p>The import steps follow <a href="https://support.google.com/mail/answer/6579?hl=en" rel="noreferrer">Gmail Help: Create rules to filter your emails</a>. Gmail’s menus can change, so check each filter before you create it.</p>
+      <p class="return-link"><a href="/blog/">Read the Gmail cleanup guides</a> or <a href="/">learn about the Inbox Cleaner extension</a>.</p>
+    </section>
+  </main>
+  <footer><p>Inbox Cleaner · Independent tool, not affiliated with Google. <a href="/privacy.html">Privacy policy</a></p></footer>
+</body>
+</html>
