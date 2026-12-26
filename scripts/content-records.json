@@ -1408,42 +1408,85 @@
     ]
   },
   "gmail-select-all-conversations-not-showing": {
-    "state": "evidence_checked",
+    "state": "publish_ready",
     "intent_owner": "gmail-select-all-conversations-not-showing",
-    "product_manifest_version": "3.3.1",
-    "verified_on": "2026-10-26",
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-26",
     "verification_kind": "source_review",
     "reviewer": {
-      "identity": "Codex /root/content_refresh source review; /root/content_review independent static and procedural spot review; /root original-five review; 2026-10-26 re-review by DeepSeek V4.1 Flash Free (agent): product claims checked against repository version 3.3.1 and the published 3.2.1 sender query; cited Google Help pages re-fetched; static review, no live mailbox run",
+      "identity": "Claude (sonnet) separate source review session",
       "kind": "agent"
     },
-    "post_sha256": "eacbb127548c578fea74bd6db8accee3cc725d0081b99a1760a802e7f01fa2de",
     "sources": [
       {
-        "url": "https://support.google.com/mail/answer/7190?hl=en",
-        "supports": "Native search syntax and mixed-conversation limits where relevant.",
-        "review_notes": "Substantive source-reviewed rewrite or earlier refresh reviewed in the complete URL disposition inventory; no live semantics guarantee."
+        "url": "https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Search results can be sorted by Most relevant or Most recent, above the results.",
+        "review_notes": "Confirmed both labels and the control's position today. The page says nothing about the sort affecting the select-all link."
       },
       {
-        "url": "https://support.google.com/mail/answer/7401?hl=en",
-        "supports": "Selection, Trash and recovery boundaries where relevant.",
-        "review_notes": "Reader-facing removal scope and recovery caveats checked; article-specific official references remain in visible text."
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "The top checkbox selects the current page, a notification link selects all conversations, and Trash keeps mail up to 30 days.",
+        "review_notes": "Confirmed the two-step selection and 30-day retention today. The fetched text did not contain the search-results link wording or a 2,000 example."
+      },
+      {
+        "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/PrintArticle?ID=11495",
+        "supports": "Change a search from Showing most relevant to Showing most recent before selecting all matches; the link reads Select all [number] conversations in [location].",
+        "review_notes": "Confirmed both points today; page modified 2026-10-05. University help article, not Google."
+      },
+      {
+        "url": "https://note.com/ottaka18/n/nd01f3854510f?hl=en",
+        "supports": "A user found the link missing under relevance sorting and restored it by sorting by newest.",
+        "review_notes": "Confirmed today; dated 2025-10-17. Single user's write-up."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android app: touch and hold, Select all, up to 50 messages by default, scroll up and tap again for more.",
+        "review_notes": "Confirmed today. No all-matching-results link appears in the fetched steps."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone app: Select all, up to 50 messages by default, repeat for more.",
+        "review_notes": "Confirmed today. No all-matching-results link appears in the fetched steps."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "A -is:starred search can return a conversation that also contains starred mail.",
+        "review_notes": "Confirmed the mixed-conversation caveat today."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7074871?hl=en",
+        "supports": "Browser checks for Gmail loading problems: extensions, incognito, another browser, cache and cookies.",
+        "review_notes": "Confirmed today. Zoom reset is not on the page, and the article now says so."
+      },
+      {
+        "url": "https://androidexperto.com/select-all-conversations-missing-in-gmail/",
+        "supports": "Possible causes: results fit one page, rows ticked individually, open message, mobile app, category tab, extensions or zoom.",
+        "review_notes": "Confirmed today; dated 2026-05-19. Third-party and untested."
+      },
+      {
+        "url": "https://it.stonybrook.edu/help/kb/selecting-all-messages-from-search",
+        "supports": "Page size is 50 by default and can be set to 100; a second prompt selects all conversations.",
+        "review_notes": "Confirmed today; last updated 2025-11-17."
       }
     ],
-    "assets": [
-      "internal/superpowers/plans/seo-content-review-report.md"
-    ],
+    "assets": [],
     "limitations": [
-      "Historical URL retained; source/static review only, not a verified live Gmail walkthrough, installed-package certification or competitor test.",
-      "This record is evidence_checked, not permission for future publication or a changed refresh. A fresh matching readiness review is required by the manual publisher.",
-      "Re-reviewed 2026-10-26 against repository version 3.3.1; the published Chrome Web Store build is 3.2.1, whose sender query and Trash behavior match this article's claims."
+      "Source review only: no live Gmail mailbox, phone app or browser test, and no screenshots.",
+      "The sort fix is not documented by Google; it rests on a University of Michigan article and one user's write-up.",
+      "Several causes in the troubleshooting table come from third-party guidance and were not reproduced.",
+      "Extension statements rest on scripts/product-facts.json (repository 3.4.0 unreleased, store 3.2.1), not on the installed package."
     ],
-    "information_gain": "A screenshot-led decision tree separating page selection, search results, view differences and mobile limitations; do not promise a universal fix.",
+    "information_gain": "Unlike the select-all hub guide, it leads with the Most relevant to Most recent sort fix for a missing link, and adds a symptom-by-symptom table, browser checks and a page-by-page fallback.",
     "related_links": [
       "/blog/how-to-select-all-emails-gmail.html",
       "/blog/delete-all-emails-from-one-sender-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
-    ]
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/gmail-bulk-delete-not-working.html",
+      "/blog/how-to-select-multiple-emails-gmail-app.html",
+      "/blog/how-to-bulk-delete-gmail-emails.html",
+      "/blog/inbox-cleaner-setup-permissions-recovery.html"
+    ],
+    "post_sha256": "a615ba098e62fa6b3541a7b786b2b693835fdb385465c7511cd0dfaa2d4139f6"
   },
   "gmail-bulk-delete-not-working": {
     "state": "evidence_checked",
