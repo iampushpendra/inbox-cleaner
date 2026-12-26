@@ -46,6 +46,23 @@ class Skip(Exception):
     """This article failed; try the next one."""
 
 
+def run_awake(cmd, text, cwd, limit):
+    """subprocess.run with a wall-clock limit. The normal timeout stands still while
+    the Mac sleeps, and a session cut off by sleep never answers."""
+    proc = subprocess.Popen(cmd, cwd=cwd, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    end = time.time() + limit
+    while True:
+        try:
+            out, err = proc.communicate(text, timeout=20)
+            return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
+        except subprocess.TimeoutExpired:
+            text = None  # already handed over on the first call
+            if time.time() > end:
+                proc.kill()
+                proc.communicate()
+                raise
+
+
 def log(message):
     print(f"=== {datetime.now():%Y-%m-%d %H:%M:%S} {message}", flush=True)
 
@@ -80,10 +97,10 @@ def claude(section, **values):
     for key, value in values.items():
         text = text.replace("{" + key + "}", value if isinstance(value, str) else json.dumps(value, indent=1))
     try:
-        done = subprocess.run(
+        done = run_awake(
             ["claude", "-p", "--model", MODEL, "--setting-sources", "project", "--strict-mcp-config",
              "--no-session-persistence", "--tools", TOOLS, "--allowedTools", TOOLS, "--output-format", "json"],
-            input=text, cwd=ROOT, capture_output=True, text=True, timeout=600)  # normally ~2 min; a session cut off by sleep hangs
+            text, ROOT, 600)  # normally ~2 min
     except subprocess.TimeoutExpired:
         raise Skip(f"{section}: Claude timed out")
     try:
@@ -318,7 +335,8 @@ def run():
         try:
             return article(slug, kind, gsc, ledger)
         except Skip as error:
-            failures[slug] = failures.get(slug, 0) + 1
+            if "timed out" not in str(error):  # sleep or network, not the article
+                failures[slug] = failures.get(slug, 0) + 1
             growth.save("failures.json", failures)
             log(f"skipped {slug}: {error}")
 
