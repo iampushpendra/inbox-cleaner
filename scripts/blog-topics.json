@@ -6203,7 +6203,7 @@
     "slug": "gmail-we-moved-some-conversations-to-trash",
     "target_query": "we moved some conversations to the trash. we'll do the same for any remaining conversations in a few minutes",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "selection",
     "priority": 1,
     "evidence_basis": "observed_query",

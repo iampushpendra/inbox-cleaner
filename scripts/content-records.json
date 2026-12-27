@@ -5381,5 +5381,69 @@
       "kind": "agent"
     },
     "post_sha256": "481ac89fd30db555284b83f0eda8d548a2e3847ab28d3adf9f636af507e9c939"
+  },
+  "gmail-we-moved-some-conversations-to-trash": {
+    "slug": "gmail-we-moved-some-conversations-to-trash",
+    "state": "publish_ready",
+    "intent_owner": "gmail-we-moved-some-conversations-to-trash",
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "target_query": "we moved some conversations to the trash. we'll do the same for any remaining conversations in a few minutes",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-12-27",
+    "drafted_by": {
+      "identity": "Claude Sonnet 5.6 (Claude Agent SDK)",
+      "kind": "agent"
+    },
+    "verification_kind": "source_review",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Page selection plus a notification link that selects all conversations; deleted messages stay recoverable in Trash for up to 30 days; Delete forever is permanent.",
+        "review_notes": "Fetched 2026-12-27: confirmed the Select box and select-all-conversations notification, 30-day Trash recovery and no recovery after Delete forever. The fetched text mentions no processing time and not this message."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "before: searches by the time period in which mail was received; from: searches by sender.",
+        "review_notes": "Fetched 2026-12-27: confirmed both operators. The page says nothing about time zones, and the worked example was not run."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6558?hl=en",
+        "supports": "Trash counts against storage until permanently cleared; allow up to 48-72 hours for storage to update after deleting multiple files.",
+        "review_notes": "Fetched 2026-12-27: confirmed both sentences."
+      }
+    ],
+    "serp_review": {
+      "checked_on": "2026-12-27",
+      "query": "we moved some conversations to the trash. we'll do the same for any remaining conversations in a few minutes",
+      "results_reviewed": [
+        "https://support.google.com/mail/answer/7401?hl=en (desktop version opened)",
+        "https://nvda.groups.io/g/chat/messages?expanded=1&msgnum=13047 (HTTP 402, not read; search summary only)"
+      ],
+      "observation": "The search tool's summary of a user's mailing-list post reports this message; no Google page explaining it appeared in the two searches run.",
+      "limitation": "US web search. No third-party page about the exact message could be opened, so the comparison with competing results is incomplete."
+    },
+    "information_gain": "Explains this specific message, which no guide in docs/blog quotes, with a four-row table that reads two runs of the same search plus Trash to decide between done, wait, retry and new arrivals, and a before: example that keeps newly received mail from looking like unmoved leftovers.",
+    "overlap_check": "On 2026-12-27 read docs/blog/gmail-bulk-delete-not-working.html, which gives general scope and completion checks, and searched docs/blog for the message wording, which found no match.",
+    "limitations": [
+      "Documentation and source review only; the message was not reproduced and no live mailbox delete, timing test or screenshot was made.",
+      "The exact message wording comes from the topic brief and a search summary of a user report, not from a Google page or an observed screen.",
+      "No Google source for the timing or for behavior when the tab is closed was found.",
+      "The table interpretations, date-limit check and smaller-date-range fallback are reasoned suggestions, not tested or Google-documented.",
+      "Current top results could not be fully reviewed because the third-party page about the exact message refused access.",
+      "Extension statements were checked against scripts/product-facts.json, not an installed Chrome Web Store package."
+    ],
+    "related_links": [
+      "/blog/how-to-select-all-emails-gmail.html",
+      "/blog/gmail-select-all-conversations-not-showing.html",
+      "/blog/gmail-bulk-delete-not-working.html",
+      "/blog/gmail-storage-not-updating-after-deleting.html"
+    ],
+    "assets": [],
+    "verified_on": "2026-12-27",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "89b5b127cdfe7f2884ddf95d93a55c540d22a5b104aeba4dacd43de1b5e79b92"
   }
 }
