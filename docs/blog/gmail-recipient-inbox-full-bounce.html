@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://inbox-cleaner.vercel.app/blog/gmail-recipient-inbox-full-bounce.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipient Inbox Full in Gmail: What It Means and What to Do | Inbox Cleaner</title>
+  <meta name="description" content="Got a &quot;recipient inbox full&quot; bounce in Gmail? Their storage is full, not yours. See when to wait, when to resend and what to tell them.">
+  <meta property="og:title" content="Recipient Inbox Full in Gmail: What It Means and What to Do | Inbox Cleaner">
+  <meta property="og:description" content="Got a &quot;recipient inbox full&quot; bounce in Gmail? Their storage is full, not yours. See when to wait, when to resend and what to tell them.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inbox-cleaner.vercel.app/blog/gmail-recipient-inbox-full-bounce.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Recipient Inbox Full in Gmail: What It Means and What to Do",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "author": { "@type": "Organization", "name": "Inbox Cleaner" },
+    "publisher": { "@type": "Organization", "name": "Inbox Cleaner", "url": "https://inbox-cleaner.vercel.app" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does a full inbox bounce mean I have the wrong address or I am blocked?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. A 4.2.2 or 5.2.2 storage error is about the recipient's storage space. It is not the error for a mistyped address or a block." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will a smaller email or a Google Drive link get through?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Do not count on it. The error says the recipient's inbox is out of storage space, not that your message is too large. Use another channel to tell them." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will the recipient see my bounced email after they free space?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not if your mail server has already reported a failure; you need to send it again. If delivery is only delayed, a later retry may get through." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+<!-- AUTO:social:start -->
+<meta property="og:image" content="https://inbox-cleaner.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recipient Inbox Full in Gmail: What It Means and What to Do | Inbox Cleaner">
+<meta name="twitter:description" content="Got a &quot;recipient inbox full&quot; bounce in Gmail? Their storage is full, not yours. See when to wait, when to resend and what to tell them.">
+<meta name="twitter:image" content="https://inbox-cleaner.vercel.app/og-image.png">
+<!-- AUTO:social:end -->
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="/">📥 Inbox<span>Cleaner</span></a>
+  <a class="blog-nav-cta" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add to Chrome →</a>
+</nav>
+
+<main>
+  <div class="blog-wrap">
+    <span class="blog-eyebrow">Gmail Tips</span>
+    <h1 class="blog-h1">Recipient Inbox Full in Gmail: What It Means and What to Do</h1>
+    <p class="blog-meta">Updated December 2026 · 3 min read · <a href="/blog/">All guides</a></p>
+
+    <div class="blog-body">
+
+      <div class="quick-answer">
+        <strong>Quick answer:</strong> "Recipient inbox full" in Gmail means the person you emailed is out of storage space, and only they (or whoever manages their account) can fix it. If the notice says delivery is delayed, don't resend yet; if it says delivery failed, contact them another way and send the email again after they free space.
+      </div>
+
+      <p>A bounce comes back to you as an automated message. <a href="https://support.google.com/mail/answer/6596?hl=en">Gmail Help</a> says it arrives from "Mail Delivery Subsystem". If it's your own account that is full, this is a different problem: see <a href="../blog/gmail-mailbox-full-cant-receive-emails.html">Gmail mailbox full and cannot receive emails</a>.</p>
+
+      <p>For the error "The recipient's inbox is out of storage space", <a href="https://support.google.com/mail/answer/6596?hl=en">Gmail Help</a> says the recipient must clear space in their account storage before they can receive new email.</p>
+
+      <h2>What do 452 4.2.2 and 552 5.2.2 mean?</h2>
+      <p>Google's <a href="https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes?hl=en">Gmail SMTP error reference</a> lists two recipient storage errors:</p>
+      <ul>
+        <li><strong>452 4.2.2</strong>: "The recipient's inbox is out of storage space." A code starting with 4 means a temporary failure, so the sending server can try again.</li>
+        <li><strong>552 5.2.2</strong>: "The recipient's inbox is out of storage space and inactive." A code starting with 5 means a permanent failure. Don't expect another attempt.</li>
+      </ul>
+      <p>Some notices instead say the account you tried to reach is "over quota". For a Google Account, the space in question is <a href="https://support.google.com/mail/answer/6558?hl=en">shared by Gmail, Drive, Google Photos and WhatsApp backups</a>. An inbox that looks nearly empty can still belong to a full account.</p>
+
+      <h2>Will Gmail retry, or do I need to resend?</h2>
+      <p>Check whether the notice reports a delay or a failure. Don't rely on the code alone: a server that keeps getting 452 4.2.2 can eventually give up and send you a failure notice that still shows that temporary code.</p>
+      <div class="blog-table-scroll" role="region" aria-label="What to do for each bounce notice" tabindex="0"><table class="compare-table">
+        <thead>
+          <tr><th scope="col">What your notice says</th><th scope="col">Is it still trying?</th><th scope="col">What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Delivery delayed or incomplete, will retry</td><td>Yes</td><td>Don't resend yet, or they may get two copies. Tell them now if it's urgent.</td></tr>
+          <tr><td>Delivery failed, with 452 4.2.2</td><td>No</td><td>Tell them another way. Resend once they've freed space.</td></tr>
+          <tr><td>Delivery failed, with 552 5.2.2</td><td>No</td><td>Tell them the account is full and reported as inactive. Use another address if they give you one.</td></tr>
+        </tbody>
+      </table></div>
+      <p>How long the retries last depends on the server that is sending. The email standard says the give-up time <a href="https://www.rfc-editor.org/rfc/rfc5321.txt">"generally needs to be at least 4-5 days"</a>, but that is guidance, not a promise about your message. If your notice states a deadline, go by that.</p>
+      <p>If you can open the attached delivery report, look for <code>Action: delayed</code> or <code>Action: failed</code>. A delayed report may also include <code>Will-Retry-Until</code>, the date the server expects to stop. These are <a href="https://www.rfc-editor.org/rfc/rfc3464.txt">standard delivery report fields</a>, though not every notice shows them.</p>
+
+      <h2>What can I send the recipient?</h2>
+      <p>Use a text, chat app, phone call or a different email address they've given you. Another message to the full address is likely to hit the same error. Copy this and adjust it:</p>
+      <blockquote><p>"Hi, my email to [address] on [date], about [subject], didn't go through. The notice says your account is out of storage. Could you free up some space, or give me another address? Let me know when it's sorted and I'll send it again."</p></blockquote>
+      <p>You can also pass along <a href="../blog/how-to-free-up-gmail-storage.html">how to free up Gmail storage</a>, or <a href="../blog/gmail-storage-upgrade-vs-cleanup.html">when to clean up and when to add storage</a>. Tell them that mail in Trash and Spam still counts until it's permanently cleared, and to check those folders before emptying them, because that removes mail for good. If it's a work or school account, their administrator may need to help.</p>
+
+      <h2>What can't I do as the sender?</h2>
+      <p>You can't free their space, and deleting your own mail won't change their quota. You also can't tell from the code when they'll fix it. If the message has a deadline, don't wait on retries: get the key information to them another way.</p>
+      <p>After they reply, send one new copy and watch for another bounce. If they're wondering about other messages they missed, point them to <a href="../blog/gmail-storage-full-missing-emails-after-cleanup.html">whether missed emails arrive after freeing storage</a>.</p>
+
+      <div class="blog-cta">
+        <h3>Is your own Gmail filling up too?</h3>
+        <p>Inbox Cleaner can't fix a recipient's account. For your own, it groups senders by email count in desktop Chrome and moves mail from the senders you select to Trash, where it still uses storage until Trash is emptied.</p>
+        <a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Does a full inbox bounce mean I have the wrong address or I am blocked?</p>
+          <p class="faq-a">No. A 4.2.2 or 5.2.2 storage error is about the recipient's storage space. It is not the error for a mistyped address or a block.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Will a smaller email or a Google Drive link get through?</p>
+          <p class="faq-a">Do not count on it. The error says the recipient's inbox is out of storage space, not that your message is too large. Use another channel to tell them.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Will the recipient see my bounced email after they free space?</p>
+          <p class="faq-a">Not if your mail server has already reported a failure; you need to send it again. If delivery is only delayed, a later retry may get through.</p>
+        </div>
+      </div>
+      <p>Source review: Gmail Help, Google's Gmail SMTP error reference, RFC 5321 and RFC 3464 checked 27 December 2026. No live bounce test or original screenshot is claimed. Notice wording varies by email provider.</p>
+
+    </div>
+  </div>
+<!-- AUTO:related:start -->
+<section class="blog-wrap related-guides" aria-labelledby="related-heading">
+<h2 id="related-heading">More Gmail cleanup guides</h2>
+<ul><li><a href="/blog/delete-verification-code-emails-gmail.html">How to Delete Old Verification Code Emails in Gmail</a></li>
+<li><a href="/blog/gmail-deleting-emails-number-not-going-down.html">Deleting Emails but the Gmail Number Is Not Going Down?</a></li>
+<li><a href="/blog/gmail-inbox-empty-storage-full.html">Why Is Gmail Storage Full When My Inbox Is Empty?</a></li>
+<li><a href="/blog/clean-up-google-workspace-inbox.html">How to Clean Up a Google Workspace Business Inbox</a></li>
+<li><a href="/blog/gmail-storage-full-missing-emails-after-cleanup.html">Will Missed Emails Arrive After You Free Up Gmail Storage?</a></li></ul>
+<p><a href="/blog/">Browse all 55 guides</a> · <a href="/">About Inbox Cleaner</a></p>
+<div class="blog-cta">
+<h3>Clean up Gmail with the Chrome extension</h3>
+<p>Rank senders, select the ones you want to clear, and move their emails to Trash. Mail in Trash is normally recoverable for up to 30 days unless permanently removed sooner.</p>
+<a class="blog-cta-btn" href="https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep">Add Inbox Cleaner to Chrome →</a>
+</div>
+</section>
+<p class="blog-tool-mention">Manage this with our free tools: <a href="/tools/gmail-storage-troubleshooter/">Gmail storage troubleshooter</a>.</p>
+<!-- AUTO:related:end -->
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/iampushpendra" target="_blank" rel="noopener">@iampushpendra</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="https://github.com/iampushpendra/inbox-cleaner" target="_blank" rel="noopener">GitHub</a> · Mail in Trash is normally recoverable for up to 30 days unless permanently removed sooner.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "slug": "gmail-recipient-inbox-full-bounce",
+  "state": "draft",
+  "intent_owner": "gmail-recipient-inbox-full-bounce",
+  "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+  "target_query": "recipient inbox full gmail",
+  "product_manifest_version": "3.4.0",
+  "drafted_on": "2026-12-27",
+  "drafted_by": { "identity": "Claude Sonnet 5.6 (Claude Agent SDK)", "kind": "agent" },
+  "verification_kind": "source_review",
+  "sources": [
+    {
+      "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes?hl=en",
+      "supports": "452 4.2.2 'The recipient's inbox is out of storage space.' and 552 5.2.2 'The recipient's inbox is out of storage space and inactive.' Mistyped addresses (550 5.1.1, 553 5.1.2) and blocked messages have different codes.",
+      "review_notes": "Opened 2026-12-27 and confirmed both storage entries and the separate typo and block codes. The page does not explain 4xx versus 5xx or give a retry period; that reading comes from RFC 5321."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6596?hl=en",
+      "supports": "Bounce notices come from Mail Delivery Subsystem. For a recipient out of storage space, the recipient must clear space before receiving new email, and storage is shared across Drive, Gmail and Google Photos.",
+      "review_notes": "Opened 2026-12-27 and confirmed the Mail Delivery Subsystem sentence and the section headed 'The recipient's inbox is out of storage space'. No retry duration for a full inbox was found."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6558?hl=en",
+      "supports": "Storage is shared by Drive, Gmail, WhatsApp backups and Google Photos; Trash and Spam count until permanently cleared; mail to a full account goes back to the sender.",
+      "review_notes": "Opened 2026-12-27 and confirmed those sentences. The page does not cover work or school accounts."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc5321.txt",
+      "supports": "4yz replies are temporary and may be retried; 5yz are permanent and should not be repeated; the give-up time generally needs to be at least 4-5 days.",
+      "review_notes": "Opened 2026-12-27 and confirmed sections 4.2.1 and 4.5.4.1. This is guidance to mail software, not a guarantee for any server."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3464.txt",
+      "supports": "Delivery report fields Action: delayed, Action: failed and the optional Will-Retry-Until, which appears only in delayed reports.",
+      "review_notes": "Opened 2026-12-27 and confirmed the definitions. Whether a particular provider's notice exposes these fields was not checked."
+    },
+    {
+      "url": "https://www.suped.com/knowledge/email-deliverability/troubleshooting/what-does-the-gmail-error-452-422-the-email-account-that-you-tried-to-reach-is-over-quota-mean-a",
+      "supports": "Some delivery reports say 'The email account that you tried to reach is over quota'; a failed report can still include 452 4.2.2.",
+      "review_notes": "Third-party page opened 2026-12-27 and confirmed both points. Used for the alternative 'over quota' wording and as a competing result; not linked in the article."
+    }
+  ],
+  "serp_review": {
+    "checked_on": "2026-12-27",
+    "query": "recipient inbox full gmail",
+    "results_reviewed": [
+      "https://twilio.com/en-us/blog/insights/handling-mailbox-full-blocks (opened)",
+      "https://www.suped.com/knowledge/email-deliverability/troubleshooting/what-does-the-gmail-error-452-422-the-email-account-that-you-tried-to-reach-is-over-quota-mean-a (opened)",
+      "https://www.spamresource.com/2026/08/mailbox-full-not-always-inbox-problem.html (opened)",
+      "https://windowsreport.com/recipient-inbox-full-gmail-outlook (HTTP 403, not read)",
+      "https://clean.email/blog/email-providers/what-happens-to-emails-when-gmail-is-full (HTTP 404, not read)"
+    ],
+    "observation": "The Twilio and Spam Resource pages are written for bulk senders (suppression and retry rules). The suped page does distinguish delayed from failed reports, so that distinction alone is not new.",
+    "limitation": "US web search; three result pages could be read and two could not."
+  },
+  "information_gain": "For a person, not a bulk sender: a three-row decision table that turns the notice (delayed, failed with 452, failed with 552) into wait, tell them another way, or resend, plus a copyable note to send the recipient through another channel.",
+  "overlap_check": "Read both related guides on 2026-12-27. gmail-storage-full-missing-emails-after-cleanup also quotes the 452 and 552 codes and RFC 5321 retry guidance, but it is written for the full account's owner looking for missed mail. gmail-mailbox-full-cant-receive-emails is also for the owner. Neither tells a sender when to resend or what to send the recipient.",
+  "limitations": [
+    "Documentation and source review only; no live bounce, retry or delivery test, and no screenshots.",
+    "No Gmail retry period for a full inbox was found in the Google pages opened.",
+    "That a failure notice can carry a 452 4.2.2 code after retries run out is supported by RFC standards and a third-party page, not a Google statement.",
+    "Delay and failure notice wording varies by provider; the table labels are generic.",
+    "The advice that a smaller message or another send is unlikely to get through is inferred from the storage error, not tested.",
+    "That a work or school recipient may need their administrator is hedged general advice not confirmed in the pages opened.",
+    "Extension statements were checked against scripts/product-facts.json, not an installed Chrome Web Store package."
+  ],
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/gmail-storage-full-missing-emails-after-cleanup.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/gmail-storage-upgrade-vs-cleanup.html"
+  ],
+  "assets": [],
+  "verdict": "publish",
+  "verdict_reason": "The draft serves the sender, which the published storage guides do not, and its main claims were confirmed in official Google pages and email standards on 2026-12-27, with inferences listed as limitations."
+}

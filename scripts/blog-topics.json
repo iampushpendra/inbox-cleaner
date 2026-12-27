@@ -6293,7 +6293,7 @@
     "slug": "gmail-recipient-inbox-full-bounce",
     "target_query": "recipient inbox full gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "storage",
     "priority": 1,
     "evidence_basis": "observed_query",
