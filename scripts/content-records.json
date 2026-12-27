@@ -3136,24 +3136,94 @@
     "post_sha256": null
   },
   "clean-up-google-workspace-inbox": {
-    "state": "draft",
+    "slug": "clean-up-google-workspace-inbox",
+    "state": "publish_ready",
     "intent_owner": "clean-up-google-workspace-inbox",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "delete-all-emails-from-one-sender-gmail",
+    "target_query": "how to clean up a google workspace business inbox",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-28",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2026-12-27",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "f58d75a387d533c907f5bebe4ff9cc43d4d80a4f2efa28d2d2b5ea41a9c80241",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Deleted messages go to Trash, are recoverable for up to 30 days, then permanently deleted; Delete forever cannot be undone by the user. Desktop steps: the select box selects the current page, and a notification link selects all conversations.",
+        "review_notes": "Fetched 2026-12-27, including the desktop variant. Confirmed the 30-day wording, Delete forever and the select-all notification link. The page's example is a category view rather than a search; the search case relies on the same banner as described in the published select-all guide."
+      },
+      {
+        "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email",
+        "supports": "Admins with User management privilege have an additional 25 days after the 30-day period; exclusions are spam-folder deletions, drafts, labels and data in the user's Trash; a restore can't be stopped and can take several days; Vault data can't be restored directly to Gmail.",
+        "review_notes": "Fetched 2026-12-27 (page last updated 2026-12-17). Confirmed window, exclusions, privilege, restore duration and Vault limit. The page does not mention Delete forever or Empty Trash, so the article now says it does not spell out early deletions."
+      },
+      {
+        "url": "https://support.google.com/vault/answer/2990828?hl=en",
+        "supports": "Retained data is kept even if users delete messages or empty Trash; holds preserve data until removed; Vault can be scheduled to delete data, removing it from user accounts.",
+        "review_notes": "Fetched 2026-12-27 via 301 to knowledge.workspace.google.com/vault/retention/how-retention-works (last updated 2026-12-17). Confirmed. The statement applies to data covered by rules, so the table, FAQ and quick answer were narrowed to covered mail."
+      },
+      {
+        "url": "https://support.google.com/chrome/a/answer/6177431?hl=en",
+        "supports": "Admins can block an individual extension, or block all Chrome Web Store apps and extensions except an allowlist, for managed users and browsers including Windows, Mac and Linux.",
+        "review_notes": "Fetched 2026-12-27. Confirmed both blocking options and platform coverage. Replaces the Windows-only policy page 7532015 used in the draft."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6579?hl=en",
+        "supports": "Filter creation from Show search options; actions include labeling and archiving.",
+        "review_notes": "Fetched 2026-12-27. Confirmed steps and actions. The draft's advice to reuse an age-limited search as a filter was removed; the advice to omit the age limit is editorial reasoning, not a statement from this page."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6576?hl=en",
+        "supports": "Archived messages leave the inbox, remain under All Mail and searchable, and return to the inbox when someone replies.",
+        "review_notes": "Fetched 2026-12-27. Confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "from: (including from:me), older_than:, larger:, has:attachment, category: with inbox categories, - exclusion and its conversation caveat; search results can be used to set up a filter.",
+        "review_notes": "Fetched 2026-12-27. Confirmed operators and the negative-operator caveat. Recipes were not run in a mailbox."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2026-12-27",
+      "query": "how to clean up a google workspace business inbox",
+      "results_reviewed": [
+        "Clean Email blog on cleaning a Gmail inbox",
+        "VCU university IT cleanup page",
+        "Toast.net KB on large Google Workspace mailboxes",
+        "Google Workspace blog and blog.google Gmail tips",
+        "ClickUp, PCWorld and Fox News Gmail cleanup articles",
+        "NC State university IT cleanup page",
+        "Google Workspace Marketplace add-on listing"
+      ],
+      "observation": "Results seen are mostly generic Gmail tips, university IT pages and tool listings; no official Google page answering this user-side query appeared.",
+      "limitation": "One standard web search judged from titles and the search summary; result pages were not opened."
+    },
+    "information_gain": "A work-account decision table and day 0/30/55 recovery timeline that combine Vault retention and purge, the user Trash window, the admin Restore data window with its exclusions, and admin extension blocking, none of which the published hub, archive-vs-delete or select-all guides were found to cover.",
+    "overlap_check": "Searched published docs/blog pages on 2026-12-27 for Workspace, Vault and work-account terms: only how-to-permanently-delete-gmail-emails (one sentence on organization retention) and gmail-mailbox-full-cant-receive-emails mention them. No published guide answers the Workspace inbox cleanup question. The admin storage and shared mailbox topics remain separate.",
+    "limitations": [
+      "Documentation and source review only; no live Workspace mailbox, Admin console or Vault test, and no screenshots.",
+      "Search recipes and the filter step were not run in a mailbox.",
+      "Google's restore page does not say how Delete forever or Empty Trash affects the admin restore window.",
+      "Vault availability and Admin console menus vary by Workspace edition; edition coverage was not checked.",
+      "Extension statements were checked against scripts/product-facts.json only, not the installed 3.2.1 store build."
+    ],
     "related_links": [
       "/blog/delete-all-emails-from-one-sender-gmail.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/gmail-search-operators-to-find-old-emails.html",
+      "/blog/how-to-permanently-delete-gmail-emails.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": [],
+    "draft_fingerprint_at_drafting": "73f59d1dcc8a5c79d0a9ac72cd050676f67b7c2f6630d549815d14264ffe62c4"
   },
   "gmail-cleanup-for-multiple-accounts": {
     "state": "draft",
