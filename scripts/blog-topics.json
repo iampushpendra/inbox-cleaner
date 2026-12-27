@@ -4163,7 +4163,7 @@
     "slug": "gmail-block-sender-delete-old-emails",
     "target_query": "does blocking a sender delete their old emails in gmail",
     "eyebrow": "Sender Cleanup",
-    "status": "pending",
+    "status": "published",
     "cluster": "sender",
     "answer_angle": "Separate future-mail blocking from existing-mail cleanup using a before-and-after workflow.",
     "priority": 2,

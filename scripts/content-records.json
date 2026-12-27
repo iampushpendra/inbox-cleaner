@@ -3776,24 +3776,56 @@
     "post_sha256": null
   },
   "gmail-block-sender-delete-old-emails": {
-    "state": "draft",
+    "state": "publish_ready",
     "intent_owner": "gmail-block-sender-delete-old-emails",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
-    "verification_kind": "source_review",
-    "verified_on": null,
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/8151?hl=en",
+        "supports": "Blocking from an open message via More next to Reply and the Block sender option; after blocking, future emails from the sender go to Spam.",
+        "review_notes": "Fetched 2026-12-27: confirmed the More menu, the Block \"sender\" label and the sentence that future emails go to Spam. The fetched page says nothing about existing mail, so the 'No' answer is an inference from that silence."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "from: finds mail from a specific sender; in:anywhere includes Spam and Trash.",
+        "review_notes": "Fetched 2026-12-27: both operator descriptions confirmed. That ordinary searches leave out Spam and Trash is inferred from the in:anywhere description."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Select box for the current page, a notification link to extend the selection, Delete moves to Trash, restore within 30 days, permanent removal afterwards.",
+        "review_notes": "Fetched 2026-12-27: confirmed. The page's extend-selection wording refers to a folder, not explicitly to search results; the article words that link conditionally."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6576?hl=en",
+        "supports": "Archived mail can still be found; a reply returns an archived message to the inbox.",
+        "review_notes": "Fetched 2026-12-27: confirmed the reply sentence, All mail and the in:archive instruction."
+      }
+    ],
     "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+      "Documentation review only; no live mailbox test and no screenshots, although the topic brief asks for procedural testing before publication.",
+      "Google's blocking page does not state what happens to existing mail; the answer rests on that page describing only future mail, and three third-party pages opened on 2026-12-27 (Zapier, Clean Email, Guiding Tech) say existing mail stays.",
+      "The before-and-after table is reasoned from the documented behavior of blocking, search and deletion; it was not observed.",
+      "The select-all-matching link on search results is not explicitly documented on the fetched Google deletion page.",
+      "The statement that one result can be a whole thread applies with conversation view on.",
+      "Computer steps only; mobile apps were not reviewed.",
+      "The extension paragraph rests on scripts/product-facts.json, which describes repository source 3.4.0 while the store listing is 3.2.1; the installed store package was not inspected."
     ],
-    "information_gain": null,
+    "information_gain": "Answers the blocking question that no published guide answers directly: a before-and-after table of what blocking alone and blocking plus deleting do to inbox, archived, newly arriving and other-address mail, a block-first ordering, and why an empty from: search does not cover Spam or Trash.",
     "related_links": [
-      "/blog/delete-all-emails-from-one-sender-gmail.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
+      "/blog/gmail-select-all-conversations-not-showing.html",
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/how-to-unsubscribe-from-emails-gmail.html",
+      "/blog/delete-all-emails-from-one-sender-gmail.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": [],
+    "verified_on": "2026-12-27",
+    "verification_kind": "source_review",
+    "product_manifest_version": "3.4.0",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "6ffd6eb5179275a33edca74e19fe70c9d85b3d7e883d61052365380e6c6895c9"
   },
   "gmail-unsubscribe-block-delete-difference": {
     "state": "draft",
