@@ -13,6 +13,7 @@ Versioning: see `VERSION` file (semver, no `package.json` — this isn't a Node/
 
 ### Editorial pipeline
 
+- One Telegram message a day when all 5 new posts are published and live.
 - The daily job had failed every day from 8 to 25 December: uncommitted copies of an already-pushed post blocked its merge. It now runs in a dedicated clone that no working edits can block.
 - Writing and review moved back to Claude Code, in separate sessions with file and web tools only. `scripts/daily_publish.py` does approval, gates, commits and pushes.
 - Added `scripts/growth_loop.py`: Search Console data now ranks new topics, picks one weak page a day to rework, records before/after figures and supplies new topics weekly.

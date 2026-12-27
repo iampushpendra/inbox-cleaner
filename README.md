@@ -94,6 +94,7 @@ The local LaunchAgent runs `scripts/daily_publish.sh` at **9 AM, 2 PM and 8 PM I
 - Conversion: install CTAs point directly to the verified Chrome Web Store listing in `scripts/site-config.json`; the browser app remains a secondary option.
 - Sitemap dates come from article metadata; repeated builds do not pretend content was updated. A sitemap aids discovery but cannot guarantee Google crawling or indexing.
 - Failures trigger a macOS notification.
+- When the day's 5 new posts are live, `scripts/telegram_day.py` sends one Telegram message (credentials stay outside the repo, in `~/.ta-system.env`). No message by the end of the day means the target was missed or the send failed; see `publish.log`.
 - Git uses HTTPS with the signed-in GitHub CLI credential helper. Claude CLI must also remain signed in.
 - Network stalls are bounded, and success requires the selected post to exist on `origin/main`.
 - The analytics-led backlog includes 64 new briefs. Deferred overlaps are skipped; queue counts change as articles publish. `scripts/content-records.json` stores evidence, reviewer identity, scope, limitations and the exact reviewed authored-post fingerprint.

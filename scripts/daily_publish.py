@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import growth_loop as growth
+import telegram_day
 from content_gate import check_post, check_readiness, post_fingerprint
 
 NEW_PER_DAY = 5
@@ -372,9 +373,22 @@ def run():
     return 0
 
 
+def tell(day):
+    """Message the owner once the day's new posts are all live."""
+    if not (ROOT / ".git/publisher-clone").exists():
+        return
+    urls = lambda kind: [f'{growth.SITE}blog/{e["slug"]}.html' for e in growth.load("ledger.json", [])
+                         if e["date"] == day and e["kind"] == kind]
+    telegram_day.report(growth.STATE, log, "Inbox Cleaner", day, urls("new"), NEW_PER_DAY, urls("refresh"),
+                        sum(t["status"] == "pending" for t in json.loads(TOPICS.read_text())))
+
+
 if __name__ == "__main__":
+    started = str(date.today())
     try:
         raise SystemExit(run())
     except Stop as stop:
         notify(str(stop))
         raise SystemExit(1)
+    finally:
+        tell(started)
