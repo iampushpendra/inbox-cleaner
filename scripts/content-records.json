@@ -5223,5 +5223,80 @@
       "/blog/gmail-delete-emails-by-size.html",
       "/blog/how-to-select-all-emails-gmail.html"
     ]
+  },
+  "gmail-deleting-emails-number-not-going-down": {
+    "state": "publish_ready",
+    "intent_owner": "gmail-deleting-emails-number-not-going-down",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Delete moves through the toolbar; the Select box selects the current page; a notification link selects all conversations; example 'Select all 2,000 conversations in Inbox'; a single message in a conversation can be deleted on its own.",
+        "review_notes": "Opened 2026-12-27 (also the Desktop variant). Confirmed the two-stage selection, the quoted example and the delete-one-message steps. Using the same selection before Mark as read is an inference."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android app selects up to 50 messages by default.",
+        "review_notes": "Opened 2026-12-27. Confirmed 'By default, Gmail selects up to 50 messages to delete'."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "is:unread and label: search operators.",
+        "review_notes": "Opened 2026-12-27. Both operators are listed. The page does not list label:inbox or in:inbox specifically, and the combined search was not run in a mailbox."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Select messages with the top-left checkbox and click Mark as read.",
+        "review_notes": "Opened 2026-12-27. Confirmed both steps."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en",
+        "supports": "Conversation view groups replies into one conversation.",
+        "review_notes": "Opened 2026-12-27. Confirmed grouping. The page says nothing about deleting; that a row can remain after deleting one message is inferred."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Archived mail leaves the inbox, is under All Mail and can be searched with in:archive.",
+        "review_notes": "Opened 2026-12-27. Confirmed all three."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Swipe setting named 'Swipe actions' or 'Mail swipe actions' depending on settings experience; a swipe can be set to archive.",
+        "review_notes": "Opened 2026-12-27. Confirmed both names and the Archive option. Android page."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6383854?hl=en",
+        "supports": "Swipe down to refresh the Android app; turn on Sync Gmail.",
+        "review_notes": "Opened 2026-12-27. Confirmed both."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Storage is shared by Gmail, Drive and Photos; Gmail Spam and Trash count; updates normally take up to 48-72 hours.",
+        "review_notes": "Opened 2026-12-27. Confirmed all three."
+      }
+    ],
+    "limitations": [
+      "Documentation and repository source review only. No live Gmail mailbox, phone app or search was tested and there are no screenshots.",
+      "The worked example is illustrative arithmetic assuming one email per conversation and no new mail.",
+      "No Google page was found or relied on that defines how the unread badge or the 'of N' total is calculated or how quickly it refreshes.",
+      "The page-range refill behaviour, category-tab totals and the conditional remark about a total reading 'of many' are not quoted from Google.",
+      "Sync and swipe guidance comes from Android pages; iPhone steps were not checked.",
+      "Third-party mail clients, IMAP and POP are not covered."
+    ],
+    "information_gain": "Separates the four numbers people may mean (unread badge, page range, total after 'of', storage) and gives the check for each, with a worked table showing that deleting read mail leaves unread unchanged and archiving lowers the Inbox total without removing mail. Compared on 2026-12-27 with the published select-all, unread-delete, bulk-delete-not-working, archive-vs-delete and storage guides, each of which covers only part of this. A standard web search for the target query returned mainly storage pages; the Gulf News result that was opened covers storage only (the clean.email result returned HTTP 404). This was not a Google ranking capture.",
+    "related_links": [
+      "/blog/how-to-select-all-emails-gmail.html",
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/gmail-storage-not-updating-after-deleting.html",
+      "/blog/delete-all-emails-from-one-sender-gmail.html"
+    ],
+    "assets": [],
+    "verified_on": "2026-12-27",
+    "verification_kind": "source_review",
+    "product_manifest_version": "3.4.0",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "12ec1512d67152bb7d5efdaaa3a842e739233ecc7ad42324ec545596d8f4ac74"
   }
 }
