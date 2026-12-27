@@ -573,47 +573,70 @@
     ]
   },
   "how-to-find-biggest-emails-gmail": {
-    "state": "evidence_checked",
+    "state": "publish_ready",
     "intent_owner": "how-to-find-biggest-emails-gmail",
-    "product_manifest_version": "3.3.1",
-    "verified_on": "2026-10-26",
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-27",
     "verification_kind": "source_review",
     "reviewer": {
-      "identity": "Codex /root/content_refresh source review; /root/content_review independent static and procedural spot review; /root original-five review; OpenCode Space Bunny mobile-handoff source review 2026-10-18; OpenCode SEO completion re-review 2026-10-26",
+      "identity": "Claude (sonnet) separate source review session",
       "kind": "agent"
     },
-    "post_sha256": "db065552b932394812b0b81aee16d0eec1fc2c6772f81eb1be9f74a0972b09fb",
     "sources": [
       {
+        "url": "https://support.google.com/mail/answer/6593?hl=en",
+        "supports": "Size field in search options; sorting by Most relevant or Most recent; searches with no results show related results; Spam and Trash excluded from a standard search.",
+        "review_notes": "Opened 2026-12-27 and confirmed all four. The page mentions no on-screen notice for related results, so the draft's reference to a 'no matches' notice was removed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "Search operators in the Gmail app on iPhone and iPad.",
+        "review_notes": "Opened 2026-12-27: operators and relevance/recent sorting confirmed. The fetched content did not mention size operators."
+      },
+      {
         "url": "https://support.google.com/mail/answer/7190?hl=en",
-        "supports": "Native search syntax and mixed-conversation limits where relevant.",
-        "review_notes": "Substantive source-reviewed rewrite or earlier refresh reviewed in the complete URL disposition inventory; no live semantics guarantee."
+        "supports": "size:, larger:, smaller:, larger:10M, has:attachment, older_than:1y, in:anywhere including Spam and Trash, and the negative-operator conversation caveat.",
+        "review_notes": "Opened 2026-12-27 and confirmed, including the -is:starred example. in:sent was not found in the fetched content."
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
+        "supports": "in:sent as a Gmail search query for sent mail.",
+        "review_notes": "Opened 2026-12-27: two API query examples use in:sent. This is developer documentation, not Gmail Help."
       },
       {
         "url": "https://support.google.com/mail/answer/7401?hl=en",
-        "supports": "Selection, Trash and recovery boundaries where relevant.",
-        "review_notes": "Reader-facing removal scope and recovery caveats checked; article-specific official references remain in visible text."
+        "supports": "Desktop selection, select all conversations, Delete to Trash, Empty Trash now, permanent deletion after 30 days, and Delete this message within a conversation.",
+        "review_notes": "Opened 2026-12-27 and confirmed each."
       },
       {
         "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
-        "supports": "In-app deletion controls on Android: touch and hold, the box next to 'Select all', up to 50 messages selected by default with further batches added by scrolling to the top and tapping it again, search operators usable in the search bar including From:, after:/before: and has:attachment, Trash emptied from Menu, and a configurable swipe-to-delete action.",
-        "review_notes": "Fetched 2026-10-18 by the drafting agent and re-read for this mobile-handoff addition. Confirmed the 50-message default and the scroll-to-top repeat step verbatim, the operator examples, and the 30-day Trash recovery statement. The page is explicitly the Android phone and tablet variant. It says nothing about the iPhone or iPad apps, about how large a batch the desktop interface can select, or about any timing, so the articles state those limits as undocumented rather than tested."
+        "supports": "Android touch and hold, Select all with 50 by default, search operators in the search bar.",
+        "review_notes": "Opened 2026-12-27 and confirmed each."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6374270?hl=en",
+        "supports": "Trash and Spam count against storage; Gmail shares storage with Drive and Photos; storage can take 48-72 hours to update after deleting many files.",
+        "review_notes": "Opened 2026-12-27 and confirmed each; the page also shows has:attachment larger:10M."
       }
     ],
-    "assets": [
-      "internal/superpowers/plans/seo-content-review-report.md"
-    ],
+    "assets": [],
     "limitations": [
-      "Historical URL retained; source/static review only, not a verified live Gmail walkthrough, installed-package certification or competitor test.",
-      "This record is evidence_checked, not permission for future publication or a changed refresh. A fresh matching readiness review is required by the manual publisher.",
-      "Mobile section added 2026-10-18 from Google's Android documentation only. No physical Android or iOS device was used, no in-app selection was performed, and iPhone/iPad controls remain unreviewed."
+      "Source review only. No search, selection or deletion was run in a live Gmail account, on desktop or phone, and there is no original screenshot.",
+      "How related results appear for a larger: search with no matches was not tested.",
+      "Lowercase forms such as larger:20m were not verified; Google's example uses a capital M.",
+      "Extension wording was checked against scripts/product-facts.json only. The Store release recorded there (3.2.1) differs from repository version 3.4.0, and no installed package was tested.",
+      "Comparison of current results was one web search plus one opened third-party page (Stony Brook IT); clean.email and supportbee pages returned 404. It is not a ranking audit."
     ],
-    "information_gain": "Answer the specific job in the target query using a tested native Gmail example; distinguish it from the cluster hub before drafting.",
+    "information_gain": "Warns, citing Google Help, that a search with no results shows related results, so mail listed after a high larger: threshold should be size-checked before deletion; pairs this with a table of size searches, removal of a single message from a conversation, and a review-then-empty-Trash sequence.",
     "related_links": [
       "/blog/gmail-delete-emails-by-size.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
-    ]
+      "/blog/gmail-storage-not-updating-after-deleting.html",
+      "/blog/how-to-free-up-gmail-storage.html",
+      "/blog/gmail-mailbox-full-cant-receive-emails.html",
+      "/blog/gmail-counts-vs-storage-by-sender.html"
+    ],
+    "post_sha256": "91835817b8bfe1bd1d7b902f29500c9922732bf9721d4d4f3b0dea94b1d35c72"
   },
   "gmail-delete-emails-by-size": {
     "state": "evidence_checked",
