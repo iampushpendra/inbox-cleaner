@@ -82,9 +82,10 @@ Group by sender → ranked list (chrome.storage.local, per account)
 
 ## Blog publishing
 
-The local LaunchAgent runs `scripts/daily_publish.sh` at **9 AM, 2 PM and 8 PM IST**. The day's target is **5 new posts and 1 reworked page**; later runs only finish what an earlier one could not (usage limit, network, sleep). It is a target, not a guarantee: a draft that fails review is deferred, never forced through. Vercel deploys pushes to `main`.
+The local LaunchAgent runs `scripts/daily_publish.sh` at **9 AM, 2 PM and 8 PM IST**. The day's target is **3 new posts and 1 reworked page**; later runs only finish what an earlier one could not (usage limit, network, sleep). It is a target, not a guarantee: a draft that fails review is deferred, never forced through. Vercel deploys pushes to `main`.
 
 - **Writer:** Claude Code (`claude -p`, Sonnet, signed-in account). One session drafts, a separate session reviews. They get file and web tools only; `scripts/daily_publish.py` alone approves, runs the gates, commits and pushes.
+- **Wording check:** `scripts/prose_check.py` rejects stock AI phrasing with [Vale](https://vale.sh) (`brew install vale`). Flagged sentences go back to the reviewer, then every gate runs again; a post that still fails is skipped. Without Vale nothing is published.
 - **Feedback loop:** `scripts/growth_loop.py` pulls 28 days of Search Console data each run. New topics are ranked by matching query demand and by which kinds of published posts earned impressions. Pages with impressions but few clicks are reworked, at most once per 28 days each, and before/after figures feed later rewrites. New topics are added weekly from queries no topic covers.
 - **Look inside:** `python3 scripts/growth_loop.py rank` shows what is next and why; `report` shows the trend and the effect of past changes.
 - **Dedicated clone:** runs happen in `~/.local/share/inbox-cleaner-publisher`, so edits in a working checkout cannot block publishing. It is hard-reset to `origin/main` on every run: never edit there.
@@ -94,7 +95,7 @@ The local LaunchAgent runs `scripts/daily_publish.sh` at **9 AM, 2 PM and 8 PM I
 - Conversion: install CTAs point directly to the verified Chrome Web Store listing in `scripts/site-config.json`; the browser app remains a secondary option.
 - Sitemap dates come from article metadata; repeated builds do not pretend content was updated. A sitemap aids discovery but cannot guarantee Google crawling or indexing.
 - Failures trigger a macOS notification.
-- When the day's 5 new posts are live, `scripts/telegram_day.py` sends one Telegram message (credentials stay outside the repo, in `~/.ta-system.env`). No message by the end of the day means the target was missed or the send failed; see `publish.log`.
+- When the day's 3 new posts are live, `scripts/telegram_day.py` sends one Telegram message (credentials stay outside the repo, in `~/.ta-system.env`). No message by the end of the day means the target was missed or the send failed; see `publish.log`.
 - Git uses HTTPS with the signed-in GitHub CLI credential helper. Claude CLI must also remain signed in.
 - Network stalls are bounded, and success requires the selected post to exist on `origin/main`.
 - The analytics-led backlog includes 64 new briefs. Deferred overlaps are skipped; queue counts change as articles publish. `scripts/content-records.json` stores evidence, reviewer identity, scope, limitations and the exact reviewed authored-post fingerprint.

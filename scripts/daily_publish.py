@@ -18,12 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import growth_loop as growth
+import prose_check
 import telegram_day
 from content_gate import check_post, check_readiness, post_fingerprint
 
-NEW_PER_DAY = 5
+NEW_PER_DAY = 3
 REFRESH_PER_DAY = 1
-MAX_ATTEMPTS = 10  # per run, so a bad day cannot drain the Claude allowance
+MAX_ATTEMPTS = 6  # per run, so a bad day cannot drain the Claude allowance
 MIN_QUEUE = 30
 MODEL = "sonnet"
 TOOLS = "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch"
@@ -226,7 +227,7 @@ def article(slug, kind, gsc, ledger):
             raise Skip("draft or evidence file missing")
 
     problems = []
-    for _ in range(2):
+    for _ in range(3):
         claude("REVIEW", **context, problems="\n".join(problems) or "none yet")
         only_changed(files)
         try:
@@ -249,7 +250,7 @@ def article(slug, kind, gsc, ledger):
             continue
         stamp(draft, new=kind == "new")
         approve(slug, topic, sidecar)
-        problems = check_post(draft) + check_readiness(draft)
+        problems = check_post(draft) + check_readiness(draft) + prose_check.problems(draft.read_text())
         if not problems:
             break
         git("checkout", "-q", "--", str(RECORDS.relative_to(ROOT)))
@@ -319,6 +320,10 @@ def run():
         return 0
     if not (ROOT / ".git/publisher-clone").exists():
         raise Stop("not the dedicated publisher clone; refusing to reset this checkout")
+    try:
+        prose_check.problems("Ready.")
+    except RuntimeError as error:  # find out before spending Claude usage
+        raise Stop(str(error))
     try:
         growth.sync()
     except Exception as error:  # stale search data is better than no post

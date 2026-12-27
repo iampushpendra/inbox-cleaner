@@ -62,7 +62,7 @@ def message(name, day, urls, target, refreshed=(), queued=None):
     return "\n".join(lines)
 
 
-def report(state, log, name, day, urls, target=5, refreshed=(), queued=None):
+def report(state, log, name, day, urls, target=3, refreshed=(), queued=None):
     """Send the day's message once. Never raises: publishing must not depend on
     Telegram. An unsent message is tried again by the day's next run."""
     marker = Path(state) / "telegram-sent.txt"

@@ -1,0 +1,12 @@
+# Words about how the page was made. Readers want the fact, not our process.
+extends: existence
+message: "'%s' talks about our own process. State the fact, or leave the point out."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\(?\bcomputed\b'
+  - '\b(?:data )?snapshots?\b(?= (?:shows?|has|lists?|does|contains?))'
+  - '\b(?:in|from) the snapshot\b'
+  - '\bevidence file\b'
+  - '\{calc'

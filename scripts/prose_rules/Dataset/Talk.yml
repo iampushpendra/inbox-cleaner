@@ -1,0 +1,10 @@
+# Only for sector-delta. Elsewhere "not in our data" is an honest limit, and
+# rewording it could turn into a false claim about the maker.
+extends: existence
+message: "'%s' talks about our data source. State the fact, or leave the point out."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:the|our|this) (?:data|dataset) (?:\w+ )?(?:shows?|has|lists?|does|do|cannot|covers?|includes?|contains?)\b'
+  - '\b(?:in|from) (?:the|our|this) (?:data|dataset)\b'

@@ -31,7 +31,7 @@ class Report(unittest.TestCase):
         self.assertEqual(tg.send.call_count, 2)
 
     def test_silent_below_target(self):
-        self.assertFalse(self.report(URLS[:4]))
+        self.assertFalse(self.report(URLS[:2]))
         tg.send.assert_not_called()
 
     def test_page_not_live_is_not_reported_as_success(self):
