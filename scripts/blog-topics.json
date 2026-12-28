@@ -6221,7 +6221,7 @@
     "slug": "gmail-no-conversations-selected",
     "target_query": "gmail no conversations selected",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "priority": 1,
     "evidence_basis": "observed_query",
@@ -6233,7 +6233,8 @@
       "how-to-select-all-emails-gmail",
       "gmail-select-all-conversations-not-showing",
       "gmail-bulk-delete-not-working"
-    ]
+    ],
+    "deferred_reason": "The topic brief requires both cases to be verified in a live Gmail account before publishing, this was not done, and the identification of the message in each case remains an inference from indirect sources."
   },
   {
     "slug": "gmail-deleting-emails-number-not-going-down",
