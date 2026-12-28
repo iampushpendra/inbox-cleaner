@@ -1,0 +1,70 @@
+{
+  "slug": "how-long-does-gmail-keep-emails",
+  "state": "draft",
+  "intent_owner": "how-long-does-gmail-keep-emails",
+  "sources": [
+    {
+      "url": "https://support.google.com/accounts/answer/12418290?hl=en",
+      "supports": "Personal accounts inactive for at least 2 years can be deleted; data in a single product can be deleted after at least 2 years of inactivity in that product; reading or sending email counts as activity; work and school accounts are excluded; current or ongoing subscription and gift card exceptions.",
+      "review_notes": "Opened by the reviewer on 2026-12-28 and confirmed all these points. The per-product rule was missing from the draft and was added."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/9312312?hl=en",
+      "supports": "Content including Gmail is eligible for deletion after 2 years over quota; at least 3 months' notice; sending and receiving can be impacted.",
+      "review_notes": "Opened 2026-12-28: confirmed all three."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Deleted mail can be recovered from Trash for up to 30 days, then is permanently deleted.",
+      "review_notes": "Opened 2026-12-28: confirmed for Trash. The page extract did not mention Spam."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7015314?hl=en",
+      "supports": "Trash and Spam permanently deleted after 30 days; filters (Delete it, Skip Inbox), POP, forwarding, unfamiliar forwarding address, synced devices and other mail apps as causes of missing mail.",
+      "review_notes": "Opened 2026-12-28: confirmed the 30-day statement, filter wording, POP and forwarding settings, unauthorized-access warning and other-app deletion."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/manage-email-storage-with-auto-delete-settings?hl=en",
+      "supports": "Workspace auto-delete covers inbox and archived mail, minimum 30 days, counted from receipt, Trash for 30 more days or permanent deletion.",
+      "review_notes": "Opened 2026-12-28: confirmed. The page also allows label exemptions."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/9259955?hl=en",
+      "supports": "Gmail offers Oldest and Newest ordering.",
+      "review_notes": "Opened 2026-12-28: confirmed both options."
+    },
+    {
+      "url": "https://it.fitnyc.edu/kb/how-do-i-find-the-oldest-email-in-gmail/",
+      "supports": "Open All Mail (possibly under More), point at the message count and click Oldest.",
+      "review_notes": "Opened 2026-12-28: confirmed the three steps. University IT page, not Google."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "before: date search and in:anywhere including Spam and Trash.",
+      "review_notes": "Opened 2026-12-28: confirmed."
+    },
+    {
+      "url": "https://blog.superhuman.com/how-long-does-gmail-keep-emails-2/",
+      "supports": "Current-results comparison only; not used as support for any article fact.",
+      "review_notes": "Opened 2026-12-28: it gives about 9 months for inactivity, calls Trash and Spam the only automatic deletion, and does not mention over-quota deletion."
+    }
+  ],
+  "limitations": [
+    "Documentation review only. No live Gmail mailbox test and no screenshots.",
+    "That inbox and archived mail has no age limit is inferred from the deletion rules Google documents; no opened page states it in one sentence.",
+    "The oldest-first steps rest on a brief Google mention and a university IT page; mobile apps are not covered.",
+    "The over-quota and inactivity rules are Google policy that can change; Google Vault retention and legal holds are not covered.",
+    "The results comparison is one web search plus one opened competitor article.",
+    "Source pages were read through WebFetch, which returns extracts."
+  ],
+  "information_gain": "One table puts each way mail can leave Gmail beside its clock, separating account inactivity, Gmail-only inactivity and over-quota storage, the last of which applies even to an account in daily use. It adds an oldest-first check of the reader's own account. The opened competitor article gave a 9-month inactivity figure and omitted over-quota deletion, and no published guide found by search answers how long mail is kept.",
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/gmail-empty-trash-automatically.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html"
+  ],
+  "assets": [],
+  "verdict": "publish",
+  "verdict_reason": "The article answers a distinct question that no published guide covers, and its policy claims were checked against the cited Google pages today, with the missing Gmail-specific inactivity rule added."
+}
