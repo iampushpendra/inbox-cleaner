@@ -1,0 +1,85 @@
+{
+  "state": "draft",
+  "intent_owner": "gmail-delete-emails-by-size",
+  "product_manifest_version": "3.4.0",
+  "verified_on": "2026-12-28",
+  "verification_kind": "source_review",
+  "reviewer": {
+    "identity": "Claude Sonnet 5.6 separate source review session, 2026-12-28",
+    "kind": "agent"
+  },
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "size:, larger: and smaller: operators, has:attachment, older_than:, the size:1000000 and larger:10M examples, and the caveat that -is:starred can return a conversation containing starred mail.",
+      "review_notes": "Opened 2026-12-28. Confirmed the operator row lists size:, larger: and smaller: together and quotes the -is:starred conversation example. in:sent did not appear in the rows returned."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6593?hl=en",
+      "supports": "Search results can be sorted by relevance or chronologically, and searches with no results show related results instead.",
+      "review_notes": "Opened 2026-12-28 (desktop variant) and confirmed both statements."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "The Android Gmail app accepts search operators such as larger:10M.",
+      "review_notes": "Opened 2026-12-28; the page says search operators can filter results in the app."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "The iPhone and iPad Gmail app accepts search operators such as larger:10M.",
+      "review_notes": "Opened 2026-12-28; confirmed operator support and relevance or date ordering."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Desktop checkbox selection, select all conversations, Delete, Delete this message, the 30-day Trash period and Delete forever.",
+      "review_notes": "Opened the desktop variant (co=GENIE.Platform=Desktop) 2026-12-28 and compared each step. It does not state what the toolbar Delete does to replies."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android touch-and-hold, Select all, Delete and the default of up to 50 messages.",
+      "review_notes": "Opened 2026-12-28 and confirmed each."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "iPhone and iPad touch-and-hold, Select all, Delete and the default of up to 50 messages.",
+      "review_notes": "Opened 2026-12-28 and confirmed each."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Storage is shared by Gmail, Drive and Photos; Spam and Trash count; storage figures can take 48-72 hours to update.",
+      "review_notes": "Opened 2026-12-28 and confirmed all three."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "Cross-check of has:attachment larger:10M and of Trash and Spam counting until cleared; not linked in the page.",
+      "review_notes": "Opened 2026-12-28 and confirmed the example and the storage statement."
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
+      "supports": "in:sent as a Gmail search term.",
+      "review_notes": "Opened 2026-12-28; the guide uses in:sent in its query examples. Named in the page's source note."
+    },
+    {
+      "url": "https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep",
+      "supports": "Published version 3.3.1: desktop Chrome, open Gmail tab, sender ranking by count, confirmation, move to Trash, and no age or size filtering.",
+      "review_notes": "Opened 2026-12-28. Listing showed version 3.3.1, last updated 2026-10-27."
+    }
+  ],
+  "assets": [],
+  "limitations": [
+    "Source review only: no size search, deletion or phone step was run on a live mailbox, and no screenshot was taken.",
+    "The advice to avoid the toolbar Delete button when keeping replies is an inference from Google's conversation selection and separate Delete this message option; no official page read states it outright.",
+    "Reading size:1000000 as a byte count is an interpretation of Google's example; the page does not name the unit.",
+    "The store listing shows 3.3.1 while scripts/product-facts.json records 3.2.1 as published and the repository manifest is 3.4.0; the sender-cleanup wording was written to hold with or without 3.4.0 protections.",
+    "content_gate.py was not run and post_sha256 is left for the publisher to compute."
+  ],
+  "information_gain": "Compared with the live version of this slug and the biggest-emails guide: a delete-focused workflow with stepped size passes in place of a sort-by-size option, a warning at the select-all point that no-result searches show related mail, size bands with what to check before deleting each, and single-message deletion within a conversation.",
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/how-to-find-biggest-emails-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/gmail-mailbox-full-cant-receive-emails.html"
+  ],
+  "verdict": "publish",
+  "verdict_reason": "The refresh of this published guide answers the delete-by-size question more directly than the live version, and its procedures and extension statements matched the sources checked today, with the remaining inferences listed under limitations."
+}
