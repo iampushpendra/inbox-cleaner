@@ -2,8 +2,14 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
+from unittest import mock
+import urllib.error
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import daily_publish
 
 
 class DailyPublishTest(unittest.TestCase):
@@ -23,6 +29,19 @@ class DailyPublishTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("not the dedicated publisher clone", result.stdout)
             self.assertFalse((root / "git-was-called").exists())
+
+    def test_blocked_network_uses_vercels_build_result(self):
+        """A firewall hiding the site must not stop the day; a missing page still must."""
+        blocked = urllib.error.URLError("certificate verify failed")
+        missing = urllib.error.HTTPError("u", 404, "Not Found", None, None)
+        for error, built, expected in ((blocked, True, True), (blocked, False, False), (missing, True, False)):
+            with self.subTest(error=error, built=built), \
+                    mock.patch.object(daily_publish.growth, "modified_dates", return_value={"a": "2026-12-28"}), \
+                    mock.patch.object(daily_publish.urllib.request, "urlopen", side_effect=error), \
+                    mock.patch.object(daily_publish, "vercel_built", return_value=built), \
+                    mock.patch.object(daily_publish, "log"), \
+                    mock.patch.object(daily_publish.time, "sleep"):
+                self.assertEqual(daily_publish.wait_live("a", minutes=1), expected)
 
     def test_failed_fetch_is_noninteractive_and_bounded(self):
         """A scheduled network failure must fail promptly without generating a post."""

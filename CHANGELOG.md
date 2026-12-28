@@ -13,6 +13,7 @@ Versioning: see `VERSION` file (semver, no `package.json` — this isn't a Node/
 
 ### Editorial pipeline
 
+- The daily run no longer stops when the Mac's network blocks the site: it then relies on Vercel's build result, as recorded on GitHub.
 - Target is now 3 new posts and 1 refresh a day (was 5 and 1).
 - Posts with stock AI phrasing are sent back for rewording, and skipped if they still fail.
 - One Telegram message a day when all new posts are published and live.

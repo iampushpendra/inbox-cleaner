@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -165,6 +166,14 @@ def push(message, paths):
     git("fetch", "-q", "origin", "main")
 
 
+def vercel_built():
+    """GitHub's record of whether Vercel deployed the commit we just pushed."""
+    done = subprocess.run(["gh", "api", "repos/{owner}/{repo}/commits/" + git("rev-parse", "HEAD").strip() + "/status",
+                           "--jq", '.statuses[] | select(.context == "Vercel") | .state'],
+                          cwd=ROOT, capture_output=True, text=True, timeout=30)
+    return done.returncode == 0 and done.stdout.split()[:1] == ["success"]
+
+
 def wait_live(slug, minutes=6):
     url = f"{growth.SITE}blog/{slug}.html"
     modified = growth.modified_dates(ROOT)[slug]
@@ -173,8 +182,13 @@ def wait_live(slug, minutes=6):
             with urllib.request.urlopen(f"{url}?v={int(time.time())}", timeout=15) as reply:
                 if re.search(rf'"dateModified":\s*"{modified}"', reply.read().decode()):
                     return True
+        except urllib.error.HTTPError:
+            pass  # the site answered: the page is just not there yet
         except OSError:
-            pass
+            # Some networks block vercel.app (an office firewall did on 28 December).
+            if vercel_built():
+                log("site unreachable from this network; Vercel reports the build succeeded")
+                return True
         time.sleep(15)
     return False
 
