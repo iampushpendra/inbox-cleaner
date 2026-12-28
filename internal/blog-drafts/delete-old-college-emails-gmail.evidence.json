@@ -1,0 +1,60 @@
+{
+  "state": "draft",
+  "intent_owner": "delete-old-college-emails-gmail",
+  "sources": [
+    {
+      "url": "https://support.google.com/accounts/answer/6386856?hl=en",
+      "supports": "School-account transfer copies Gmail except contacts, chats and tasks, and labels the copied content with the school account name and the copy start date.",
+      "review_notes": "Fetched 2026-12-28: confirmed the label wording, the Gmail exclusions, that originals stay in the school account and that the school must have the feature turned on."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "from:, to:, cc:, deliveredto:, braces for matching any term, older_than: with d/m/y, and has:attachment.",
+      "review_notes": "Fetched 2026-12-28: confirmed each operator. The page's from: examples use a name or full address and it has no note on domain searches."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Select box covers the current page, a link extends the selection, Delete icon, recovery from Trash for up to 30 days, permanent deletion cannot be recovered.",
+      "review_notes": "Fetched 2026-12-28: confirmed the computer selection steps (partly paraphrased by the fetch tool) and Trash recovery. The warning about newer replies in a conversation is an inference from conversation grouping."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/118708?hl=en",
+      "supports": "Deleting an email removes it from every label and the inbox.",
+      "review_notes": "Fetched 2026-12-28: confirmed that sentence. The page says nothing about removing a label, so the earlier label-removal FAQ was replaced."
+    },
+    {
+      "url": "https://knowledge.workspace.google.com/admin/billing/let-graduating-students-transfer-data?hl=en",
+      "supports": "Takeout Transfer copies email, deletes no originals, excludes contacts, chats and tasks, and can be turned off by administrators.",
+      "review_notes": "Fetched 2026-12-28: confirmed all four points."
+    },
+    {
+      "url": "https://services.northwestern.edu/TDClient/30/Portal/KB/Article/2658/Google-Workspace-FAQ-for-Alumni",
+      "supports": "Northwestern deletes class of 2026 and later accounts about 300 days after graduation; some earlier classes keep Gmail.",
+      "review_notes": "Fetched 2026-12-28: confirmed both points. The article presents it as one school's example."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/16604719?hl=en",
+      "supports": "Existing users can use POP fetching until January 2027; previously synced messages stay in Gmail.",
+      "review_notes": "Fetched 2026-12-28: confirmed the date and that synced messages stay. Time-sensitive."
+    }
+  ],
+  "limitations": [
+    "No search or deletion was run in a live mailbox.",
+    "Domain-only from: searches are not documented on the operator page; results need review.",
+    "That forwarded or list mail may not match to:, cc: or deliveredto: is a caution, not something tested or documented in the sources.",
+    "School account retention and transfer settings vary; Northwestern is only an example.",
+    "The POP fetching paragraph needs revising once the January 2027 change takes effect.",
+    "Sources were read through a fetch tool that summarizes some passages.",
+    "Only part of the current search results was opened for comparison."
+  ],
+  "information_gain": "A table that picks the search by how college mail reached Gmail (school transfer label, forwarding, direct college senders, or the school account itself) and states what each misses or over-matches; no published guide on the site covers this.",
+  "related_links": [
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/gmail-select-all-conversations-not-showing.html",
+    "/blog/gmail-search-operator-older-than.html"
+  ],
+  "assets": [],
+  "verdict": "publish",
+  "verdict_reason": "The article answers a school-mail cleanup job that no published guide covers, and its main Google and Northwestern claims were confirmed against the sources today, with untested points stated as limitations."
+}
