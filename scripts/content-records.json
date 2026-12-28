@@ -3961,24 +3961,96 @@
     "post_sha256": null
   },
   "gmail-search-by-label-and-delete": {
-    "state": "draft",
+    "slug": "gmail-search-by-label-and-delete",
+    "state": "publish_ready",
     "intent_owner": "gmail-search-by-label-and-delete",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
-    "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/118708?hl=en",
+        "supports": "Deleting an email removes it from every label and the inbox; Remove label is reached by pointing at the label and clicking More.",
+        "review_notes": "Reviewer opened 2026-12-28 through WebFetch: the deletion sentence and Remove label steps were returned verbatim. The page does not say what removing a label does to messages."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "label:, in:, is:starred, older_than:, before:, has:attachment, has:nouserlabels, '-' exclusion, the -is:starred mixed-conversation caveat, and that labels are added to messages.",
+        "review_notes": "Reviewer opened 2026-12-28: all listed operators and both caveats were returned. Spaces and nested label syntax are not covered."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Check boxes and Delete, the select-all-conversations link, 'Delete this message', Trash for up to 30 days, recovery with Move to.",
+        "review_notes": "Reviewer opened 2026-12-28: these points were returned. The select-all link is described for categories, not search results."
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/guides/labels",
+        "supports": "Labels exist on messages; a label may not be on every message in a thread.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed. API documentation, not a description of the web interface."
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels/delete",
+        "supports": "Deleting a label removes it from any messages and threads it is applied to.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed. That the messages remain is read from the wording; API documentation."
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/guides/filter_settings",
+        "supports": "Archiving is removing the INBOX label, which leaves the message in the mailbox.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed that removing INBOX archives the mail."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6576?hl=en",
+        "supports": "Archiving removes mail from the inbox and it remains findable in All Mail.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed. The extract does not mention user labels."
+      },
+      {
+        "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/ArticleDet?ID=13663",
+        "supports": "With conversation view on, deleting a thread from the Inbox also removes replies from Sent.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed. Applying it to unlabeled replies in a label search is an inference."
+      },
+      {
+        "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/ArticleDet?ID=11495",
+        "supports": "Select the page, then 'Select all conversations' (including for searches), then the trash icon and OK.",
+        "review_notes": "Reviewer opened 2026-12-28: steps confirmed. It does not discuss labels."
+      },
+      {
+        "url": "https://groups.google.com/g/gmail-users/c/D2dYInfxKis",
+        "supports": "A user report that a nested-label search returned nothing, and a reply that a conversation can appear to have two labels when no single message has both.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed; the thread is dated June 2015 and is anecdotal."
+      },
+      {
+        "url": "https://zapier.com/blog/how-to-mass-delete-emails-gmail/",
+        "supports": "Current-results comparison: delete-by-label section has three steps and no overlap warning.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed."
+      },
+      {
+        "url": "https://proton.me/blog/how-to-mass-delete-emails-in-gmail",
+        "supports": "Current-results comparison: open the label, select all, trash, with no label-specific warning.",
+        "review_notes": "Reviewer opened 2026-12-28: confirmed."
+      }
     ],
-    "information_gain": null,
+    "limitations": [
+      "Documentation and source review only. No live Gmail mailbox test and no screenshots, so the brief's tested native example was not produced.",
+      "The label: searches and overlap checks have not been run in a mailbox.",
+      "Handling of label names with spaces and of sublabels is not documented by Google in the pages reviewed; the advice rests on an old user thread and caution.",
+      "That deleting a labeled conversation can take unlabeled replies, and that a two-label search can miss a split thread, are inferred from message-level labels, a university IT article and a user thread.",
+      "Computer version of Gmail only; mobile apps not covered.",
+      "The results comparison is one standard web search plus two opened articles, not a full ranking review.",
+      "Source pages were read through WebFetch, which returns extracts."
+    ],
+    "information_gain": "Treats a label as a tag, not a folder: trashing a label's mail also removes it from the inbox and every other label. Gives an overlap check (second label, inbox, starred, attachments) before the bulk delete, warns that an empty two-label search can still miss a split thread, and compares delete, archive and remove label. The two opened competitor articles did not include this.",
     "related_links": [
+      "/blog/gmail-select-all-conversations-not-showing.html",
       "/blog/gmail-archive-vs-delete.html",
-      "/blog/how-to-select-all-emails-gmail.html",
+      "/blog/how-to-delete-old-emails-gmail.html",
       "/blog/delete-all-emails-from-one-sender-gmail.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": [],
+    "verified_on": "2026-12-28",
+    "verification_kind": "source_review",
+    "product_manifest_version": "3.4.0",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "a5befe212632ebf72ee3d62ef4632a88ec45bad1e23c0534e617a1ada40b60ef"
   },
   "gmail-label-cleanup-too-many-labels": {
     "state": "draft",
