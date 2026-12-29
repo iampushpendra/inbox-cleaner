@@ -4191,24 +4191,81 @@
     "post_sha256": "a5befe212632ebf72ee3d62ef4632a88ec45bad1e23c0534e617a1ada40b60ef"
   },
   "gmail-label-cleanup-too-many-labels": {
-    "state": "draft",
+    "slug": "gmail-label-cleanup-too-many-labels",
+    "state": "publish_ready",
     "intent_owner": "gmail-label-cleanup-too-many-labels",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
-    "verification_kind": "source_review",
-    "verified_on": null,
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/118708?hl=en",
+        "supports": "5,000-label limit, Remove label via More, Show/Hide in the Settings Labels tab, applying labels with the Labels button, conversation view behavior for new replies.",
+        "review_notes": "Confirmed today (2026-12-29) from WebFetch extracts of the desktop view: all listed points are present. The extract shows nothing about sublabels when a parent is removed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6579?hl=en",
+        "supports": "Filters are edited or deleted under Settings, Filters and Blocked Addresses; filters can send mail to a label.",
+        "review_notes": "Confirmed today. The extract does not say what happens to a filter whose label is removed, so the article only advises fixing filters first."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "has:nouserlabels, from: and the minus exclusion operator.",
+        "review_notes": "Confirmed today that these operators are documented. The combination has:nouserlabels -in:inbox was not run in a mailbox."
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels/delete",
+        "supports": "Deleting a label removes it from the messages and threads it is applied to.",
+        "review_notes": "Confirmed today from the method description. This is API documentation and the article calls it developer documentation."
+      },
+      {
+        "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/10854/Google-Recover-Deleted-Labels-in-Gmail",
+        "supports": "Removing a label keeps the emails, cannot be undone, and unlabeled mail remains in All Mail.",
+        "review_notes": "Confirmed today from a WebFetch summary. University IT article, not Google documentation."
+      },
+      {
+        "url": "https://blocksender.io/how-to-delete-labels-in-gmail/",
+        "supports": "Removing a parent label also removes its nested labels.",
+        "review_notes": "Confirmed today. Third-party vendor article; the draft attributes the claim and says Google's label help does not settle it."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6374270?hl=en",
+        "supports": "Mail in Trash counts against storage until permanently cleared.",
+        "review_notes": "Confirmed today from a WebFetch extract; added to the storage FAQ."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Deleted mail can be recovered from Trash for up to 30 days.",
+        "review_notes": "Confirmed today. Supports the recovery wording in the call to action and footer; not linked in the article."
+      },
+      {
+        "url": "https://mailmeteor.com/blog/how-to-delete-labels-in-gmail",
+        "supports": "Comparison only: covers removing and hiding labels and says sublabels are removed with the parent; no merge method.",
+        "review_notes": "Confirmed today. It offers only brief remove-if-unused advice and states a 10,000-label limit; the draft keeps Google's 5,000. Not cited in the article."
+      }
+    ],
     "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+      "Documentation and source review only. No live Gmail mailbox test and no screenshots.",
+      "The example sidebar is invented to show the decision method.",
+      "Removal of sublabels with a parent rests on third-party sources, not Google Help.",
+      "The merge method (select all in the old label, apply the kept label) was not tested.",
+      "Google Help was read through WebFetch extracts; button wording was not checked on screen.",
+      "Computer version of Gmail only; mobile apps not covered.",
+      "Result comparison used one standard web search and two competitor pages (Mailmeteor, Block Sender); the clean.email result returned 404. Not a full ranking review."
     ],
-    "information_gain": null,
+    "information_gain": "A keep, hide, merge or remove decision table with a worked example, plus an order of operations (fix filters, move mail, handle sublabels, then remove) that the published guides do not set out: the label-search guide covers deleting mail and the organizing guide covers building a small label set, not pruning an existing one.",
     "related_links": [
+      "/blog/gmail-search-by-label-and-delete.html",
+      "/blog/gmail-select-all-conversations-not-showing.html",
       "/blog/gmail-archive-vs-delete.html",
-      "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
+      "/blog/how-to-organize-cluttered-gmail-inbox.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": [],
+    "verified_on": "2026-12-29",
+    "verification_kind": "source_review",
+    "product_manifest_version": "3.4.0",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "c642f4f24d68a2f9f6cc5ab308a352b05209e1ec4c896577dee04a77f35af43f"
   },
   "gmail-delete-label-vs-emails": {
     "state": "draft",

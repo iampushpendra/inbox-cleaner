@@ -4280,7 +4280,7 @@
     "slug": "gmail-label-cleanup-too-many-labels",
     "target_query": "how to clean up too many labels in gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "archive",
     "priority": 2,
     "evidence_basis": "adjacent_cluster",
