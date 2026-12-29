@@ -5382,7 +5382,7 @@
     "slug": "gmail-trash-retention-period-explained",
     "target_query": "how long does gmail keep deleted emails in trash",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "recovery",
     "priority": 2,
     "evidence_basis": "adjacent_cluster",
@@ -5405,7 +5405,8 @@
       "how-to-permanently-delete-gmail-emails",
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail"
-    ]
+    ],
+    "deferred_reason": "The target question is already answered by gmail-empty-trash-automatically and how-long-does-gmail-keep-emails, with the work-account recovery window covered in clean-up-google-workspace-inbox, so a dated example and a combined table do not justify a separate URL."
   },
   {
     "slug": "can-you-recover-permanently-deleted-gmail-emails",
