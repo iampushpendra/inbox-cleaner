@@ -1,0 +1,59 @@
+{
+  "state": "draft",
+  "intent_owner": "delete-chain-emails-gmail",
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "Desktop selection, select all conversations, Delete, Delete this message, the 30-day Trash period and restoring with Move to.",
+      "review_notes": "Fetched 2026-12-29; confirmed the checkbox and Select box steps, the select-all link, Delete, More > Delete this message, the 30-day Trash period and the Move to steps. It does not say that deleting a conversation row removes every reply."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android touch and hold, select, and tap Delete.",
+      "review_notes": "Fetched 2026-12-29; confirmed touch and hold, then tap Delete. The page speaks of messages, not conversations."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "Conversation view grouping, the split on subject change or past 100 emails, and the desktop steps to turn the view off.",
+      "review_notes": "Fetched 2026-12-29; confirmed grouping, both split conditions and Settings > See all settings > Conversation View > Save Changes."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android steps to turn off 'Group emails with the same topic together'.",
+      "review_notes": "Fetched 2026-12-29; confirmed Menu > Settings > Inbox customizations > the toggle. The 'may take some time to apply' note was not in today's fetched summary; it rests on the drafter's read."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "older_than:, from: and subject: operators.",
+      "review_notes": "Fetched 2026-12-29; confirmed all three, with d, m and y units for older_than."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Search operators, including older_than:, can be entered in the Gmail Android app.",
+      "review_notes": "Fetched 2026-12-29; confirmed the Android operator steps and older_than:1y example."
+    },
+    {
+      "url": "https://www.sc.itc.keio.ac.jp/en/gmail_user_manual_basic_operation_organize_delete.html",
+      "supports": "Selecting a thread for deletion deletes all emails in that thread.",
+      "review_notes": "Fetched 2026-12-29; the page states that all emails included in a selected thread will be deleted. University manual, not a Google source."
+    }
+  ],
+  "limitations": [
+    "Source review only: no search, deletion or setting change was run on a live mailbox, and no screenshot was taken.",
+    "That turning conversation view off lets an age search list only the old messages of a thread is an inference; the article says it is untested.",
+    "The notes that a reply may not carry an earlier attachment and that your own replies can match the search are general email behaviour, not confirmed by a cited Google page.",
+    "The Kitchen quote thread is a made-up illustration.",
+    "iPhone and iPad steps were not checked; the app section is limited to Android.",
+    "content_gate.py was not run and no post_sha256 was computed."
+  ],
+  "information_gain": "Published guides cover age searches, one sender's mail with recent messages kept, and old sent mail; none is about clearing whole chains. This article adds a worked mixed-date thread, a table choosing between deleting the thread, deleting single messages, turning conversation view off or archiving, why one chain can show as several threads, and the Android conversation view setting.",
+  "related_links": [
+    "/blog/how-to-delete-old-emails-gmail.html",
+    "/blog/gmail-delete-old-sent-mail.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html"
+  ],
+  "assets": [],
+  "verdict": "publish",
+  "verdict_reason": "The procedures match the sources fetched today, the untested inference is labelled, and the thread-focused decision is not the main subject of any published guide compared."
+}

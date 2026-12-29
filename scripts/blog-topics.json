@@ -3931,7 +3931,7 @@
     "slug": "delete-chain-emails-gmail",
     "target_query": "how to delete old email threads and chains in gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "sender",
     "priority": 2,
     "evidence_basis": "adjacent_cluster",
