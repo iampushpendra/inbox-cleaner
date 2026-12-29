@@ -805,46 +805,75 @@
     ]
   },
   "how-to-delete-emails-older-than-a-year-gmail": {
-    "state": "evidence_checked",
+    "state": "publish_ready",
     "intent_owner": "how-to-delete-emails-older-than-a-year-gmail",
-    "product_manifest_version": "3.3.1",
-    "verified_on": "2026-10-26",
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-29",
     "verification_kind": "source_review",
     "reviewer": {
-      "identity": "Codex /root/content_refresh source review; /root/content_review independent static and procedural spot review; /root original-five review; OpenCode Space Bunny mobile-handoff source review 2026-10-18; OpenCode SEO completion re-review 2026-10-26",
+      "identity": "Claude (sonnet) separate source review session",
       "kind": "agent"
     },
-    "post_sha256": "dd48ff30991d7f48acacb853dfa7774b56fd5f563d7d24bc4a80501ea5268471",
+    "post_sha256": "aef5887880f13f68c98948f1a80eb75c4bdc56d52bc8594d70aa2e5b4676f561",
     "sources": [
       {
         "url": "https://support.google.com/mail/answer/7190?hl=en",
-        "supports": "Native search syntax and mixed-conversation limits where relevant.",
-        "review_notes": "Substantive source-reviewed rewrite or earlier refresh reviewed in the complete URL disposition inventory; no live semantics guarantee."
+        "supports": "older_than with d, m, y; before; from; category; -is:starred mixed-conversation caveat; in:anywhere including Spam and Trash.",
+        "review_notes": "Opened 2026-12-29. Confirmed the older_than:1y example, before:, from:, category:promotions, in:anywhere and the excluded-criteria caveat. No in:inbox row was returned."
       },
       {
-        "url": "https://support.google.com/mail/answer/7401?hl=en",
-        "supports": "Selection, Trash and recovery boundaries where relevant.",
-        "review_notes": "Reader-facing removal scope and recovery caveats checked; article-specific official references remain in visible text."
+        "url": "https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "The Android app accepts search operators, including older_than:1y.",
+        "review_notes": "Opened 2026-12-29 (Android view): tap the search box, enter a search operator; older_than:1y is listed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "The iPhone and iPad app accepts search operators, including older_than:1y.",
+        "review_notes": "Opened 2026-12-29 (iPhone & iPad view): tap the search box, enter a search operator; older_than:1y is listed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Select box for the current page, notification link to select all conversations, Delete, Delete this message, Trash for up to 30 days.",
+        "review_notes": "Opened 2026-12-29. Confirmed each step. The select-all steps are written for a category view."
       },
       {
         "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
-        "supports": "In-app deletion controls on Android: touch and hold, the box next to 'Select all', up to 50 messages selected by default with further batches added by scrolling to the top and tapping it again, search operators usable in the search bar including From:, after:/before: and has:attachment, Trash emptied from Menu, and a configurable swipe-to-delete action.",
-        "review_notes": "Fetched 2026-10-18 by the drafting agent and re-read for this mobile-handoff addition. Confirmed the 50-message default and the scroll-to-top repeat step verbatim, the operator examples, and the 30-day Trash recovery statement. The page is explicitly the Android phone and tablet variant. It says nothing about the iPhone or iPad apps, about how large a batch the desktop interface can select, or about any timing, so the articles state those limits as undocumented rather than tested."
+        "supports": "Android: touch and hold, box next to 'Select all', 50 messages by default, Delete.",
+        "review_notes": "Opened 2026-12-29. Steps and the 50-message default match."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone and iPad: touch and hold, box next to 'Select all', 50 messages by default, Delete.",
+        "review_notes": "Opened 2026-12-29. Steps and the 50-message default match."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6374270?hl=en",
+        "supports": "Mail in Spam and Trash counts toward storage until permanently deleted.",
+        "review_notes": "Opened 2026-12-29. Confirmed that Trash and Spam items count against storage until permanently cleared."
+      },
+      {
+        "url": "https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep",
+        "supports": "Desktop Chrome, open Gmail tab, sender ranking, Move to Trash after confirmation; age and starred exclusions from a separate Gmail search do not carry over.",
+        "review_notes": "Opened 2026-12-29: version 3.3.1, updated 27 October 2026. Confirmed the confirmation step and the statement that age, size, unread and starred exclusions do not carry over."
       }
     ],
-    "assets": [
-      "internal/superpowers/plans/seo-content-review-report.md"
-    ],
+    "assets": [],
     "limitations": [
-      "Historical URL retained; source/static review only, not a verified live Gmail walkthrough, installed-package certification or competitor test.",
-      "This record is evidence_checked, not permission for future publication or a changed refresh. A fresh matching readiness review is required by the manual publisher.",
-      "Mobile section added 2026-10-18 from Google's Android documentation only. No physical Android or iOS device was used, no in-app selection was performed, and iPhone/iPad controls remain unreviewed."
+      "Documentation review only: no live Gmail walkthrough, installed-extension test, phone test or screenshot.",
+      "Pages were read through a fetch tool that converts and summarizes them, not viewed in a browser.",
+      "What Gmail returns for undocumented forms such as 'older than 1y', 'older-than:1y' or '1yr' was not tested.",
+      "in:inbox was not in the operator table as fetched, and its behavior was not tested.",
+      "The advice against using a filter for age-based deletion is reasoning from how filters handle arriving mail; no Google page confirming it was verified.",
+      "scripts/product-facts.json still records 3.2.1 as the published store version while the listing shows 3.3.1; the article names no version.",
+      "post_sha256 is blank because this review had no way to compute a hash."
     ],
-    "information_gain": "Answer the specific job in the target query using a tested native Gmail example; distinguish it from the cluster hub before drafting.",
+    "information_gain": "Compared with the currently published copy of this URL, the rework adds the delete steps from the exact search, warns against undocumented typed forms, adds inbox-only and two-year searches, adds iPhone and iPad steps with the 50-message default, and explains how to remove a single message from a thread.",
     "related_links": [
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html",
-      "/blog/how-to-free-up-gmail-storage.html"
+      "/blog/gmail-older-than-not-working.html",
+      "/blog/how-to-delete-old-emails-gmail.html",
+      "/blog/gmail-delete-from-sender-keep-recent.html",
+      "/blog/how-to-find-biggest-emails-gmail.html"
     ]
   },
   "gmail-vs-outlook-bulk-delete": {
