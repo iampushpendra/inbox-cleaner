@@ -3356,24 +3356,101 @@
     "post_sha256": null
   },
   "family-gmail-account-cleanup-kids": {
-    "state": "draft",
+    "slug": "family-gmail-account-cleanup-kids",
+    "state": "publish_ready",
     "intent_owner": "family-gmail-account-cleanup-kids",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "delete-all-emails-from-one-sender-gmail",
+    "target_query": "how to clean up a family or kids gmail account",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-28",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2026-12-29",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "5b6ad4cd2fc2bd32f24b69861f7463f22c51bdc6a04145984e6445c89bfb0c92",
+    "sources": [
+      {
+        "url": "https://support.google.com/families/answer/7100427?hl=en",
+        "supports": "Parents can access a child's emails by signing in to the child's account; password reset only for accounts created in Family Link for a child under 13 or the applicable age; no automatic forwarding or delegation for those children; restrictions don't apply over that age or where supervision was added to an existing account.",
+        "review_notes": "Fetched 2026-12-29. Confirmed the sign-in, forwarding and delegation quotes, both password-reset conditions, and the 'won't apply' note."
+      },
+      {
+        "url": "https://support.google.com/families/answer/7103262?hl=en",
+        "supports": "Changing a child's password signs them out of devices and turns off 2-Step Verification if it was on.",
+        "review_notes": "Fetched 2026-12-29. Confirmed both effects."
+      },
+      {
+        "url": "https://support.google.com/families/answer/7087030?hl=en",
+        "supports": "A parent can decide whether the child can add Chrome Web Store extensions; the device list shows this control under Chromebook.",
+        "review_notes": "Fetched 2026-12-29. Confirmed the sentence and that the device subsections list extension blocking for Chromebook, not Windows, Mac or Linux; the article now says so."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9004014?hl=en",
+        "supports": "Every Google Account includes up to 15 GB at no charge, shared across Gmail, Drive and Photos.",
+        "review_notes": "Fetched 2026-12-29. Confirmed."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9004015?hl=en",
+        "supports": "Sharing with up to 5 family members; personal space of up to 15 GB fills first, then shared storage; members can only free space from their own usage; members can see usage per person but not each other's items unless shared.",
+        "review_notes": "Fetched 2026-12-29. Confirmed each statement by quoted sentence."
+      },
+      {
+        "url": "https://support.google.com/families/answer/9182020?hl=en",
+        "supports": "Deleting a child's account (under 13 or applicable age) loses its data and access to Play purchases; download data first; remove from signed-in devices first or the device may lock and need a factory reset.",
+        "review_notes": "Fetched 2026-12-29. Confirmed eligibility, data and Play loss, the download link and the device-lock warning."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Deleted messages move to Trash, are recoverable for up to 30 days unless permanently deleted sooner, and a notification link selects all matching conversations.",
+        "review_notes": "Fetched 2026-12-29. Confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "from:, older_than:, category: (with inbox categories), has:attachment, larger:, and the negative-operator conversation caveat including -is:starred.",
+        "review_notes": "Fetched 2026-12-29. Confirmed. Example searches were not run in a mailbox."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6374270?hl=en",
+        "supports": "Items in Trash and Spam count against storage until permanently cleared.",
+        "review_notes": "Added and fetched 2026-12-29. Confirmed."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2026-12-29",
+      "query": "how to clean up a family or kids gmail account",
+      "results_reviewed": [
+        "Google help: Restore, remove, or delete your child's Google Account (several URL variants)",
+        "Google help: Manage your family on Google",
+        "Google help: families/answer/7103262 (manage a child's account)",
+        "Microsoft Learn Q&A result (unrelated)"
+      ],
+      "observation": "The results shown were about managing, removing or deleting a child account; the search summary reported no inbox or storage cleanup guidance.",
+      "limitation": "One standard US web search, judged from titles and the search summary; competitor pages were not read in full."
+    },
+    "information_gain": "A table by account type (Family-Link-created child under 13, existing account with supervision added, self-managed teen, shared family address, Google One family member) showing who can clean each and which shortcut fails, plus password-reset side effects and when a child's cleanup affects shared family storage. The published guides linked here cover search, selection, archive and storage mechanics, not child or family account access.",
+    "overlap_check": "Checked 2026-12-29: a text search of docs/blog found no published guide about child or family accounts beyond incidental matches. The hub and the other three linked guides keep their own jobs. The unpublished draft gmail-cleanup-for-multiple-accounts was read; it covers switching between one person's accounts and mentions delegation in one table row and FAQ, so the two are distinct.",
+    "limitations": [
+      "Documentation and source review only; no live test with a supervised child account, Family Link, a Google One family plan or a shared mailbox, and no screenshots.",
+      "Example searches were not run against real mail.",
+      "Family Link rules vary by country and by how the account was created.",
+      "Whether a supervised child's Chrome profile can install Inbox Cleaner depends on device and parent settings; not tested.",
+      "Extension guidance is version-neutral; product-facts.json records the store build as 3.2.1 and the repository as 3.4.0 (unreleased). The installed store package was not tested.",
+      "The search-result review was a single standard search."
+    ],
     "related_links": [
       "/blog/delete-all-emails-from-one-sender-gmail.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/gmail-storage-upgrade-vs-cleanup.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": [],
+    "draft_fingerprint_at_drafting": "c64a2377b199e65e8a73b7320135031a8e4507786c258d0e3b4bdfd887847f9c"
   },
   "small-business-gmail-inbox-organization": {
     "state": "draft",
