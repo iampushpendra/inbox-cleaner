@@ -2550,7 +2550,7 @@
     "slug": "delete-emails-from-specific-date-range-gmail",
     "target_query": "how to delete gmail emails from a specific date range",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "age",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
