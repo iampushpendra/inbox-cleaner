@@ -1588,41 +1588,84 @@
     "post_sha256": "a615ba098e62fa6b3541a7b786b2b693835fdb385465c7511cd0dfaa2d4139f6"
   },
   "gmail-bulk-delete-not-working": {
-    "state": "evidence_checked",
+    "state": "publish_ready",
     "intent_owner": "gmail-bulk-delete-not-working",
-    "product_manifest_version": "3.3.1",
-    "verified_on": "2026-10-26",
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-30",
     "verification_kind": "source_review",
     "reviewer": {
-      "identity": "Codex /root/content_refresh source review; /root/content_review independent static and procedural spot review; /root original-five review; 2026-10-26 re-review by DeepSeek V4.1 Flash Free (agent): product claims checked against repository version 3.3.1 and the published 3.2.1 sender query; cited Google Help pages re-fetched; static review, no live mailbox run",
+      "identity": "Claude (sonnet) separate source review session",
       "kind": "agent"
     },
-    "post_sha256": "aafdaf70593473f0ad5ebd46b4dc55003f793f6eba1d65e9cce954e750ee6f32",
+    "post_sha256": "7ecc4cdbb8dd8862067ab53d69308b4bd7f0a3a6bd968f9c07465207ecbc296d",
     "sources": [
       {
-        "url": "https://support.google.com/mail/answer/7190?hl=en",
-        "supports": "Native search syntax and mixed-conversation limits where relevant.",
-        "review_notes": "Substantive source-reviewed rewrite or earlier refresh reviewed in the complete URL disposition inventory; no live semantics guarantee."
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Top checkbox selects the current page, the notification link selects all conversations, Delete moves mail to Trash, recovery for up to 30 days, no stated maximum.",
+        "review_notes": "Opened 2026-12-30. Confirmed both selection steps and the example notice 'Select all 2,000 conversations in Inbox'. The fetched text states no maximum and no processing delay."
       },
       {
-        "url": "https://support.google.com/mail/answer/7401?hl=en",
-        "supports": "Selection, Trash and recovery boundaries where relevant.",
-        "review_notes": "Reader-facing removal scope and recovery caveats checked; article-specific official references remain in visible text."
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android app selects up to 50 messages by default; scroll to the top and tap again for more.",
+        "review_notes": "Opened 2026-12-30; wording confirmed. No all-results link appears in the fetched instructions."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone app selects up to 50 messages by default; scroll to the top and tap again for more.",
+        "review_notes": "Opened 2026-12-30; same wording as the Android page confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Search results can be sorted by Most relevant or Most recent.",
+        "review_notes": "Opened 2026-12-30; both options confirmed. It does not say sorting affects the select-all link."
+      },
+      {
+        "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/PrintArticle?ID=11495",
+        "supports": "Change the sort to most recent to select all matching emails; confirm with OK.",
+        "review_notes": "Opened 2026-12-30; both steps confirmed, page shows a 10/5/26 modification date. University guidance, not Google documentation."
+      },
+      {
+        "url": "https://it.stonybrook.edu/help/kb/selecting-all-messages-from-search",
+        "supports": "Default page size is 50, with a setting to extend it to 100.",
+        "review_notes": "Opened 2026-12-30; both figures confirmed. University guidance, not Google documentation."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "Negative operators such as -is:starred can return conversations containing excluded mail; after: and before: date operators.",
+        "review_notes": "Opened 2026-12-30; caveat and date-operator format confirmed. The date-range example was not run in a mailbox."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6558?hl=en",
+        "supports": "Trash counts against storage; allow up to 48-72 hours for storage to update after deleting many files.",
+        "review_notes": "Opened 2026-12-30; both statements confirmed verbatim."
+      },
+      {
+        "url": "https://support.google.com/mail/thread/457074430/i-am-trying-to-a-bulk-delete-from-my-primary-inbox-however-its-only-deleting-about-500-emails?hl=en",
+        "supports": "One person reported a bulk delete only deleting about 500 emails.",
+        "review_notes": "Opened 2026-12-30; only the question was retrievable, with no replies. Cited as a single anecdote, not evidence of a limit."
+      },
+      {
+        "url": "https://bluebones.net/2024/02/gmail-conversations-archiving-has-gotten-worse/",
+        "supports": "Gmail shows a 'We archived some conversations... remaining conversations in a few minutes' notice for large archive actions.",
+        "review_notes": "Opened 2026-12-30; quoted notice confirmed for archiving only. The Trash wording was not found verbatim on a fetched page."
       }
     ],
-    "assets": [
-      "internal/superpowers/plans/seo-content-review-report.md"
-    ],
+    "assets": [],
     "limitations": [
-      "Historical URL retained; source/static review only, not a verified live Gmail walkthrough, installed-package certification or competitor test.",
-      "This record is evidence_checked, not permission for future publication or a changed refresh. A fresh matching readiness review is required by the manual publisher.",
-      "Re-reviewed 2026-10-26 against repository version 3.3.1; the published Chrome Web Store build is 3.2.1, whose sender query and Trash behavior match this article's claims."
+      "Source review only: no live Gmail walkthrough, reproduction of the failures, screenshots or extension run.",
+      "No Google help page found that states a bulk-delete maximum, confirms a threshold bug or explains the 'remaining conversations' notice; not finding one does not prove there is none.",
+      "The Trash version of the notice is as commonly quoted and was not observed in Gmail or retrieved verbatim; only the archive version was seen on a fetched page.",
+      "Extension statements were compared with scripts/product-facts.json (repository 3.4.0, published store 3.2.1), not with the installed package.",
+      "One competing third-party troubleshooting article returned HTTP 403, so comparison with current top results is partial."
     ],
-    "information_gain": "Separate wrong selection scope, stale results and interrupted actions; verify a small disposable batch before retrying.",
+    "information_gain": "One symptom table that separates page-only selection, a missing select-all link, the 'remaining conversations' notice, the app's 50-message default, errors and unchanged storage, with a plain statement that no Google maximum was found and a date-range fallback.",
     "related_links": [
       "/blog/how-to-select-all-emails-gmail.html",
       "/blog/delete-all-emails-from-one-sender-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/gmail-select-all-conversations-not-showing.html",
+      "/blog/gmail-we-moved-some-conversations-to-trash.html",
+      "/blog/inbox-cleaner-setup-permissions-recovery.html"
     ]
   },
   "gmail-older-than-not-working": {
