@@ -2900,7 +2900,7 @@
     "slug": "gmail-find-large-sent-attachments",
     "target_query": "how to find large attachments in sent gmail emails",
     "eyebrow": "Gmail Storage",
-    "status": "pending",
+    "status": "published",
     "cluster": "size",
     "answer_angle": "Combine Sent scope and size thresholds and explain what deleting the sent copy affects.",
     "priority": 1,

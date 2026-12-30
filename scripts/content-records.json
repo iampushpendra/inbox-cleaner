@@ -2830,24 +2830,97 @@
     "post_sha256": null
   },
   "gmail-find-large-sent-attachments": {
-    "state": "draft",
+    "slug": "gmail-find-large-sent-attachments",
+    "state": "publish_ready",
     "intent_owner": "gmail-find-large-sent-attachments",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "gmail-delete-emails-by-size",
+    "target_query": "how to find large attachments in sent gmail emails",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-25",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2026-12-30",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "549e5ed9a3a81a97fd7b35d3e3c7ff35bf89cd9057a23d5d0e9ce108def916e3",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "from: (example from:me), to:, has:attachment, has:drive, filename: (example filename:pdf), size:, larger: (example larger:10M).",
+        "review_notes": "Fetched 2026-12-30: confirmed these operators. in:sent did not appear in the visible text (in:anywhere, in:archive, in:snoozed did); the article says it is not listed and cites the API guide. The earlier 'entire conversation' quote concerns unstarred/negative searches, so it was removed from the article."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6593?hl=en",
+        "supports": "Searches with no results show related results; results can be sorted by relevance or chronological order.",
+        "review_notes": "Fetched 2026-12-30: confirmed both statements."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6584?hl=en",
+        "supports": "25 MB attachment limit for personal accounts; administrator sets work and school limits; over the limit Gmail removes the attachment and adds a Google Drive link.",
+        "review_notes": "Fetched 2026-12-30: confirmed. It says nothing about how larger: measures size, so the claim that searches above 25M rarely find anything was removed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Deleted messages go to Trash, are permanently deleted after 30 days, and cannot be recovered after permanent deletion; single message: More next to Reply, Delete this message.",
+        "review_notes": "Fetched 2026-12-30 (general and desktop views): confirmed, including the per-message path with conversation view on. The page does not address recipients' copies."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en",
+        "supports": "Replies are grouped into conversations; steps to turn conversation view off.",
+        "review_notes": "Fetched 2026-12-30: confirmed the quoted sentence and the Settings, See all settings, Conversation View, Save Changes path."
+      },
+      {
+        "url": "https://teamdynamix.umich.edu/TDClient/30/Portal/KB/ArticleDet?ID=13663",
+        "supports": "With conversation view on, deleting a thread from the Inbox also deletes your replies from Sent.",
+        "review_notes": "Fetched 2026-12-30: confirmed. The reverse direction (sent search removing received replies) is worded as an expectation in the article."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Gmail messages and attachments, including Spam and Trash, and Drive files count toward storage.",
+        "review_notes": "Fetched 2026-12-30: confirmed."
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/guides/filtering",
+        "supports": "Uses q=in:sent in an example for messages sent by the user; q supports most of the Gmail web search syntax.",
+        "review_notes": "Fetched 2026-12-30: confirmed the in:sent query example and the syntax statement. It is API documentation, not Gmail web Help."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2026-12-30",
+      "query": "how to find large attachments in sent gmail emails",
+      "results_reviewed": [
+        "https://labnol.org/internet/gmail-size-search/26669 (opened)",
+        "https://it.stonybrook.edu/help/kb/finding-large-emails-gmail (opened)",
+        "Other results from the same search: titles and search summary only"
+      ],
+      "observation": "Neither opened page mentions in:sent or sent mail. The search summary said the results did not specifically cover limiting a search to sent mail.",
+      "limitation": "One standard web search; two competitor pages opened."
+    },
+    "information_gain": "A sent-scoped size workflow with a threshold ladder, file-type and recipient recipes, and a separate has:drive check for files that went as Drive links and are not attached to the email; published guides how-to-find-biggest-emails-gmail and gmail-delete-emails-by-size give in:sent size search only as a brief example and do not cover the Drive-link gap.",
+    "overlap_check": "Checked 2026-12-30. how-to-find-biggest-emails-gmail and gmail-delete-emails-by-size mention in:sent larger:5M briefly. gmail-delete-old-sent-mail (published) covers age-based sent cleanup, conversation view and recipient copies; the draft overlaps it on deletion effects and links to it, but that guide has no size search or Drive-link step.",
+    "limitations": [
+      "Documentation and source review only. No live Gmail mailbox test and no screenshots.",
+      "Whether in:sent with larger: can surface a thread because a received reply is large was not tested.",
+      "Google does not document how larger: measures email size.",
+      "That has:drive finds sends Gmail converted to Drive links is inferred from the two help pages and was not tested.",
+      "Workspace accounts may have attachment limits set by an administrator.",
+      "Mobile app behaviour was not reviewed; the steps are for Gmail on a computer."
+    ],
     "related_links": [
       "/blog/gmail-delete-emails-by-size.html",
+      "/blog/how-to-find-biggest-emails-gmail.html",
+      "/blog/gmail-delete-old-sent-mail.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/how-to-free-up-gmail-storage.html",
+      "/blog/how-to-permanently-delete-gmail-emails.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-drive-links-vs-attachments-storage": {
     "state": "draft",
