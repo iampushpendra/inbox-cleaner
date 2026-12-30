@@ -5894,5 +5894,86 @@
       "kind": "agent"
     },
     "post_sha256": "e214abe2759e45461b50c9c180043339172f44b0fd2733c3a6011d3cedacb7ae"
+  },
+  "gmail-empty-trash-now-not-working": {
+    "slug": "gmail-empty-trash-now-not-working",
+    "state": "publish_ready",
+    "intent_owner": "gmail-empty-trash-now-not-working",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Trash is under More; Empty Trash now is in the notification at the top; Delete forever removes checked messages; a notification link can select all conversations; messages are permanently deleted after 30 days.",
+        "review_notes": "Opened 2026-12-30: confirmed. The select-all link is described for categories such as Inbox and All mail, not for Trash, so the article says 'if it appears'."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android: Menu, Trash, Empty trash now at the top.",
+        "review_notes": "Opened 2026-12-30: steps confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone and iPad: Menu, Trash, Empty trash now at the top.",
+        "review_notes": "Opened 2026-12-30: steps confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7015314?hl=en",
+        "supports": "Filters that move mail to Trash, deletion in synced mail apps such as Apple Mail, clients that delete or archive automatically, and unrecognized forwarding or access.",
+        "review_notes": "Opened 2026-12-30: confirmed. The page is about missing mail; applying these causes to a refilling Trash is an inference."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6579?hl=en",
+        "supports": "Path to Filters and Blocked Addresses, and that filters can be edited or deleted.",
+        "review_notes": "Opened 2026-12-30: path and edit/delete controls confirmed."
+      },
+      {
+        "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/manage-email-storage-with-auto-delete-settings?hl=en",
+        "supports": "A Workspace administrator can set auto-delete to move messages to Trash, where they stay 30 more days.",
+        "review_notes": "Opened 2026-12-30: confirmed."
+      },
+      {
+        "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email?hl=en",
+        "supports": "A Workspace administrator can restore permanently deleted messages within a 25-day window, with exceptions.",
+        "review_notes": "Opened 2026-12-30: 25-day window and exceptions confirmed from the fetched extract."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6374270?hl=en",
+        "supports": "Trash and Spam count against storage until cleared; storage can take up to 48-72 hours to update after deleting many files.",
+        "review_notes": "Opened 2026-12-30: both statements confirmed."
+      },
+      {
+        "url": "https://www.getmailbird.com/how-to-empty-the-trash-in-gmail/",
+        "supports": "Current-results comparison only; not used to support any article fact.",
+        "review_notes": "Opened 2026-12-30. Covers a missing option (check folder and account), Spam and storage delay. Does not troubleshoot a refilling or partly emptied Trash."
+      },
+      {
+        "url": "https://clean.email/how-to-delete-all-emails/fix-gmail-not-deleting-emails",
+        "supports": "Current-results comparison only; not used to support any article fact.",
+        "review_notes": "Opened 2026-12-30. Names filters, POP, sync and browser caching as causes; the extract showed no way to tell which one is refilling Trash."
+      }
+    ],
+    "limitations": [
+      "Documentation review only. No live Gmail mailbox test and no screenshots.",
+      "No Google documentation was found for a fault called Empty Trash now not working; the fallbacks are workarounds built from documented controls.",
+      "Using message dates to separate a filter from a synced app or admin rule is an editorial inference, presented as a clue and not proof.",
+      "Reload, private window, second browser and app update are general troubleshooting advice without a Gmail-specific source.",
+      "No official statement was found on how Empty Trash now handles very large folders or how long it takes.",
+      "Source pages were read through WebFetch, which returns extracts."
+    ],
+    "information_gain": "A symptom table for a Trash that refills: whether the returned messages are newly arrived or older suggests checking a Delete it filter, a synced mail app or device, or a Workspace auto-delete rule first, with a worked newsletter example. No published guide on this site troubleshoots a refilling Trash, and the two competing pages opened did not offer this way of telling the causes apart. It also gives a Delete forever route when the Empty Trash now link is missing.",
+    "related_links": [
+      "/blog/how-to-permanently-delete-gmail-emails.html",
+      "/blog/gmail-empty-trash-automatically.html",
+      "/blog/gmail-storage-not-updating-after-deleting.html",
+      "/blog/gmail-filters-delete-emails-automatically.html"
+    ],
+    "assets": [],
+    "verified_on": "2026-12-30",
+    "verification_kind": "source_review",
+    "product_manifest_version": "3.4.0",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "c7bd4711b20bc00105721291edb3c13f6ac3b2616adc98505d93df5ab0475498"
   }
 }
