@@ -2986,7 +2986,7 @@
     "slug": "how-much-storage-do-emails-take-gmail",
     "target_query": "how much storage do emails take up in gmail",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "storage",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
@@ -3008,7 +3008,8 @@
       "gmail-mailbox-full-cant-receive-emails",
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail"
-    ]
+    ],
+    "deferred_reason": "The draft's distinctive whole-mailbox estimate does not hold up (conversation counts cannot give maximums, and it was never run on a mailbox), and what remains largely repeats published storage and size-search guides."
   },
   {
     "slug": "gmail-15gb-storage-explained",
