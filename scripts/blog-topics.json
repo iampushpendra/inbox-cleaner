@@ -3043,7 +3043,7 @@
     "slug": "what-happens-when-gmail-storage-full",
     "target_query": "what happens when your gmail storage is full",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "storage",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",

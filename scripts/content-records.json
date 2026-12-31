@@ -3175,24 +3175,71 @@
     "post_sha256": null
   },
   "what-happens-when-gmail-storage-full": {
-    "state": "draft",
+    "slug": "what-happens-when-gmail-storage-full",
+    "state": "publish_ready",
     "intent_owner": "what-happens-when-gmail-storage-full",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+    "target_query": "what happens when your gmail storage is full",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-26",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2026-12-31",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "d7b53d2f875d23ad966f953b6ae315f0dd97dc7f26c184be899b61df788388da",
+    "sources": [
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Shared quota; over-quota effects on account sign-in, Drive, Photos, Gmail ('can be impacted'), Docs-family files and Recorder; 2 years over quota makes content removable from Gmail, Photos, Drive and Android backup; at least 3 months' notice by email and in-product notifications; Inactive Account Manager does not override; Sites, Keep, Blogger and YouTube excluded; Workspace/education differences; shared-file quota rule; 48-72 hour update; queued photo backups can refill space; upgrade up to 24 hours.",
+        "review_notes": "Fetched 2026-12-31 through a summarising fetch tool that returns short quotes and paraphrase, not the full page. Confirmed the over-quota bullets, the Gmail sentence 'Your ability to send and receive email in Gmail can be impacted', the 2-year and 3-month rules, excluded services, shared-folder rule, Inactive Account Manager, Workspace note, 48-72 hours, 24-hour upgrade and queued-backup refill."
+      },
+      {
+        "url": "https://support.google.com/drive/answer/6374270?hl=en",
+        "supports": "At the limit you can't upload or create Drive files, send or receive Gmail, or back up to Photos, and messages sent to you go back to the sender; Trash and Spam count until cleared; space updates after a short period, advanced cleanup if still full after 30 minutes; 48-72 hours; has:attachment larger:10M example.",
+        "review_notes": "Fetched 2026-12-31; confirmed the can't upload or create, send or receive, and back up statements, 'Messages sent to you go back to the sender', Trash/Spam counting, the 30-minute and 48-72 hour statements and the has:attachment larger:10M example."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/9312312?hl=en",
+        "supports": "Up to 15 GB shared across Gmail, Drive and Photos; nobody can edit or copy affected files until usage is reduced.",
+        "review_notes": "Fetched 2026-12-31 (Gmail Help copy of the storage policy); confirmed both sentences."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6558?hl=en",
+        "supports": "Personal accounts include up to 15 GB shared among Drive, Gmail and Photos; a full account can't send or receive and incoming messages go back to the sender.",
+        "review_notes": "Fetched 2026-12-31; confirmed both."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2026-12-31",
+      "query": "what happens when your gmail storage is full",
+      "observation": "Standard web search: Google help pages dominate, alongside clean.email, a University of Michigan KB, Gulf News, AARP, gHacks, MacPaw and an Apple discussion. The result summary covered send/receive loss, bounces, shared quota, emptying Trash and the 2-year rule, not a per-service breakdown.",
+      "limitation": "One US web search summary; third-party pages were not opened. Not a Google ranking capture."
+    },
+    "information_gain": "A side-by-side table of what still works and what stops across the services in Google's over-quota policy (Drive's download/delete/Takeout exception, the Docs edit and copy freeze, Photos and Recorder backups, the excluded services), which the published guides on fixing a full mailbox, missed emails and email retention do not give.",
+    "overlap_check": "Read gmail-mailbox-full-cant-receive-emails (fix steps) and the body of gmail-storage-full-missing-emails-after-cleanup (delivery of missed mail), and searched docs/blog for over-quota, bounce, Takeout and Recorder terms, which showed the 2-year rule in how-long-does-gmail-keep-emails. The timeline and bounce points overlap, so the draft links to those guides; the search found no cross-service consequences table.",
+    "limitations": [
+      "Documentation review only. No account was taken over quota; no effect was observed live and there are no screenshots.",
+      "Google's pages word the Gmail effect differently ('can be impacted' vs 'can't send or receive'); the article reports both.",
+      "Google does not state whether existing Gmail messages stay readable while over quota; the article only says sign-in still works.",
+      "Covers personal Google Accounts; Workspace and education behaviour is out of scope beyond Google's note that it may differ.",
+      "Policy details reflect pages as fetched on 2026-12-31 and may change."
+    ],
     "related_links": [
       "/blog/gmail-mailbox-full-cant-receive-emails.html",
+      "/blog/gmail-storage-full-missing-emails-after-cleanup.html",
+      "/blog/how-long-does-gmail-keep-emails.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/gmail-delete-emails-by-size.html",
+      "/blog/gmail-storage-upgrade-vs-cleanup.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "how-to-check-whats-using-gmail-storage": {
     "state": "draft",
