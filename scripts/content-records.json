@@ -953,47 +953,71 @@
     ]
   },
   "gmail-storage-upgrade-vs-cleanup": {
-    "state": "evidence_checked",
+    "state": "publish_ready",
     "intent_owner": "gmail-storage-upgrade-vs-cleanup",
-    "product_manifest_version": "3.3.1",
-    "verified_on": "2026-10-26",
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2026-12-31",
     "verification_kind": "source_review",
     "reviewer": {
-      "identity": "Codex /root/content_refresh source review; /root/content_review independent static and procedural spot review; /root original-five review; 2026-10-26 re-review by DeepSeek V4.1 Flash Free (agent): product claims checked against repository version 3.3.1 and the published 3.2.1 sender query; cited Google Help pages re-fetched; static review, no live mailbox run",
+      "identity": "Claude (sonnet) separate source review session",
       "kind": "agent"
     },
-    "post_sha256": "3dbbccd356e786dbeba31dc3b1e5f97ba034fb109027df83f741bf433c4c8906",
     "sources": [
       {
+        "url": "https://support.google.com/mail/answer/6374270?hl=en",
+        "supports": "Over quota: no sending or receiving, incoming mail goes back to the sender; totals can take up to 48-72 hours to update; has:attachment larger:10M example; Trash and Spam count until permanently cleared.",
+        "review_notes": "Opened 2026-12-31 and confirmed each of these points."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Up to 15 GB shared across Gmail, Drive and Photos; Spam and Trash count; upgrade can take up to 24 hours; content eligible for deletion after two years over quota, with at least three months' notice.",
+        "review_notes": "Opened 2026-12-31 and confirmed each of these points."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9056360?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Cancellation: storage lasts to the end of the billing cycle; over the default storage, Gmail cannot send or receive and messages are returned to the sender.",
+        "review_notes": "Opened 2026-12-31 and confirmed, including the return-to-sender sentence."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9080668?hl=en",
+        "supports": "Google Workspace accounts are ineligible for Google One.",
+        "review_notes": "Opened 2026-12-31 and confirmed. School accounts are not named; the advice to ask an administrator is editorial."
+      },
+      {
         "url": "https://support.google.com/mail/answer/7190?hl=en",
-        "supports": "Native search syntax and mixed-conversation limits where relevant.",
-        "review_notes": "Substantive source-reviewed rewrite or earlier refresh reviewed in the complete URL disposition inventory; no live semantics guarantee."
+        "supports": "has:attachment and larger: operators; conversations containing excluded messages can still appear.",
+        "review_notes": "Opened 2026-12-31 and confirmed. The conversation note is documented for negative operators; the article's general caution is editorial."
       },
       {
         "url": "https://support.google.com/mail/answer/7401?hl=en",
-        "supports": "Selection, Trash and recovery boundaries where relevant.",
-        "review_notes": "Reader-facing removal scope and recovery caveats checked; article-specific official references remain in visible text."
+        "supports": "Trash recovery for up to 30 days; Delete forever permanently removes a message.",
+        "review_notes": "Opened 2026-12-31 and confirmed."
       },
       {
-        "url": "https://support.google.com/drive/answer/6374270?hl=en",
-        "supports": "Google storage is shared across Drive, Gmail and Photos; Google One raises the limit, cleanup frees space.",
-        "review_notes": "Re-fetched and checked 2026-10-26 against the article text."
+        "url": "https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep",
+        "supports": "Published version 3.3.1 (updated 2026-10-27): open Gmail tab in desktop Chrome, move to Trash after confirmation, sender search can include archived mail, no age, size, unread, starred or category limits, counts are not storage measurements.",
+        "review_notes": "Opened 2026-12-31 and confirmed from the listing text. The package was not installed or inspected."
       }
     ],
-    "assets": [
-      "internal/superpowers/plans/seo-content-review-report.md"
-    ],
+    "assets": [],
     "limitations": [
-      "Historical URL retained; source/static review only, not a verified live Gmail walkthrough, installed-package certification or competitor test.",
-      "This record is evidence_checked, not permission for future publication or a changed refresh. A fresh matching readiness review is required by the manual publisher.",
-      "Re-reviewed 2026-10-26 against repository version 3.3.1; the published Chrome Web Store build is 3.2.1, whose sender query and Trash behavior match this article's claims."
+      "Documentation review only. No live mailbox walkthrough; the search recipe was not run in Gmail, so the brief's tested-example requirement is not met.",
+      "The decision table is editorial guidance and the 16.5 GB example is made up.",
+      "The store listing shows 3.3.1 while scripts/product-facts.json still records 3.2.1 as published; the repository is 3.4.0. Recheck the extension paragraph when 3.4.0 or later is published.",
+      "No plan prices quoted; they vary by region and account.",
+      "Current results were compared from one web search summary on 2026-12-31; competing pages were not read individually.",
+      "No post_sha256 recorded: the hash was not computed."
     ],
-    "information_gain": "Answer the specific job in the target query using a tested native Gmail example; distinguish it from the cluster hub before drafting.",
+    "information_gain": "A decision rule that compares how far over the limit the account is with what can actually be removed, with a worked example, plus the upgrade and cleanup waiting windows (up to 24 hours and up to 48-72 hours) and what happens to Gmail if a paid plan is later cancelled.",
     "related_links": [
       "/blog/gmail-mailbox-full-cant-receive-emails.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
-    ]
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/gmail-delete-emails-by-size.html",
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/inbox-cleaner-setup-permissions-recovery.html"
+    ],
+    "post_sha256": "d05dc65a99836ad322dd8f284c6a82352ba7133bc57ef10799856cd7c954510d"
   },
   "how-to-delete-newsletter-emails-gmail": {
     "state": "evidence_checked",

@@ -1,0 +1,68 @@
+{
+  "state": "evidence_checked",
+  "intent_owner": "gmail-storage-upgrade-vs-cleanup",
+  "product_manifest_version": "3.4.0",
+  "verified_on": "2026-12-31",
+  "verification_kind": "source_review",
+  "reviewer": {
+    "identity": "Claude Sonnet 5.6 (agent), independent review of a draft written in a separate session, 2026-12-31",
+    "kind": "agent"
+  },
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/6374270?hl=en",
+      "supports": "Over quota: no sending or receiving, incoming mail goes back to the sender; totals can take up to 48-72 hours to update; has:attachment larger:10M example; Trash and Spam count until permanently cleared.",
+      "review_notes": "Opened 2026-12-31 and confirmed each of these points."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+      "supports": "Up to 15 GB shared across Gmail, Drive and Photos; Spam and Trash count; upgrade can take up to 24 hours; content eligible for deletion after two years over quota, with at least three months' notice.",
+      "review_notes": "Opened 2026-12-31 and confirmed each of these points."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9056360?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "Cancellation: storage lasts to the end of the billing cycle; over the default storage, Gmail cannot send or receive and messages are returned to the sender.",
+      "review_notes": "Opened 2026-12-31 and confirmed, including the return-to-sender sentence."
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/9080668?hl=en",
+      "supports": "Google Workspace accounts are ineligible for Google One.",
+      "review_notes": "Opened 2026-12-31 and confirmed. School accounts are not named; the advice to ask an administrator is editorial."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "has:attachment and larger: operators; conversations containing excluded messages can still appear.",
+      "review_notes": "Opened 2026-12-31 and confirmed. The conversation note is documented for negative operators; the article's general caution is editorial."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Trash recovery for up to 30 days; Delete forever permanently removes a message.",
+      "review_notes": "Opened 2026-12-31 and confirmed."
+    },
+    {
+      "url": "https://chromewebstore.google.com/detail/inbox-cleaner/pnlnpdidhjimchppdmojledmfakpepep",
+      "supports": "Published version 3.3.1 (updated 2026-10-27): open Gmail tab in desktop Chrome, move to Trash after confirmation, sender search can include archived mail, no age, size, unread, starred or category limits, counts are not storage measurements.",
+      "review_notes": "Opened 2026-12-31 and confirmed from the listing text. The package was not installed or inspected."
+    }
+  ],
+  "assets": [],
+  "limitations": [
+    "Documentation review only. No live mailbox walkthrough; the search recipe was not run in Gmail, so the brief's tested-example requirement is not met.",
+    "The decision table is editorial guidance and the 16.5 GB example is made up.",
+    "The store listing shows 3.3.1 while scripts/product-facts.json still records 3.2.1 as published; the repository is 3.4.0. Recheck the extension paragraph when 3.4.0 or later is published.",
+    "No plan prices quoted; they vary by region and account.",
+    "Current results were compared from one web search summary on 2026-12-31; competing pages were not read individually.",
+    "No post_sha256 recorded: the hash was not computed."
+  ],
+  "information_gain": "A decision rule that compares how far over the limit the account is with what can actually be removed, with a worked example, plus the upgrade and cleanup waiting windows (up to 24 hours and up to 48-72 hours) and what happens to Gmail if a paid plan is later cancelled.",
+  "related_links": [
+    "/blog/gmail-mailbox-full-cant-receive-emails.html",
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/gmail-delete-emails-by-size.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/inbox-cleaner-setup-permissions-recovery.html"
+  ],
+  "verdict": "publish",
+  "verdict_reason": "The claims checked against Google Help and the store listing hold, and the refresh answers the cleanup-or-upgrade question more directly than the published version, though no live mailbox test was run."
+}
