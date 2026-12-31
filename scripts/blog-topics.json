@@ -6314,7 +6314,7 @@
     "slug": "gmail-delete-one-email-not-whole-conversation",
     "target_query": "delete one email in gmail without deleting the whole conversation",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "published",
     "cluster": "selection",
     "priority": 1,
     "evidence_basis": "observed_query",

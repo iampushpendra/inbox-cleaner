@@ -6267,5 +6267,80 @@
       "kind": "agent"
     },
     "post_sha256": "c7bd4711b20bc00105721291edb3c13f6ac3b2616adc98505d93df5ab0475498"
+  },
+  "gmail-delete-one-email-not-whole-conversation": {
+    "state": "publish_ready",
+    "intent_owner": "gmail-delete-one-email-not-whole-conversation",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Delete this message from the More menu next to Reply; Trash, 30-day recovery and Move to.",
+        "review_notes": "Fetched 2026-12-31. Confirmed the single-message path with conversation view on, recovery for up to 30 days, and restoring from Trash with Move to."
+      },
+      {
+        "url": "https://support.google.com/answer/2451981?hl=en",
+        "supports": "The Delete button on an open or checked conversation deletes the entire thread; a single message is deleted from the menu next to Reply.",
+        "review_notes": "Fetched 2026-12-31. Both instructions are present. The page does not name its product and refers to a down arrow, so it appears old."
+      },
+      {
+        "url": "https://www.sc.itc.keio.ac.jp/en/gmail_user_manual_basic_operation_organize_delete.html",
+        "supports": "Selecting a thread and deleting it removes all emails in that thread.",
+        "review_notes": "Fetched 2026-12-31. The warning is present. University manual, secondary source."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "older_than syntax, and that conversations can appear in search results although some of their messages do not meet the criteria.",
+        "review_notes": "Fetched 2026-12-31. The conversation caveat is stated for negative operators; applying it to the older_than example is an inference."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Desktop setting for turning conversation view off and saving.",
+        "review_notes": "Fetched 2026-12-31. Confirmed the Conversation View section, the off option and Save Changes."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android path to turn off conversation view, which may take some time.",
+        "review_notes": "Fetched 2026-12-31. Confirmed Menu, Settings, Inbox customizations, the grouping toggle and the delay note."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone and iPad path to turn conversation view off.",
+        "review_notes": "Fetched 2026-12-31. Confirmed Menu, Settings, Inbox customizations, Conversation view off."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Touch and hold a message and tap Delete on Android; no instruction for deleting one message inside an open conversation.",
+        "review_notes": "Fetched 2026-12-31. Confirmed touch and hold then Delete; the page does not address a single message within a conversation."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "Touch and hold a message and tap Delete on iPhone and iPad; no instruction for deleting one message inside an open conversation.",
+        "review_notes": "Fetched 2026-12-31. Confirmed touch and hold then Delete; the page does not address a single message within a conversation."
+      }
+    ],
+    "limitations": [
+      "No steps were run in a live mailbox.",
+      "The toolbar-button behaviour rests on a Google help page that does not name its product and appears old.",
+      "The search-result row in the table is inferred from conversation-level selection and was not tested.",
+      "Whether the current mobile apps offer a per-message delete inside an open conversation was not established.",
+      "The attachment FAQ follows from an attachment being part of its message; no cited page states it separately.",
+      "Comparison with current search results was limited: one community thread loaded without its answers and one third-party article did not load."
+    ],
+    "information_gain": "Compared with delete-chain-emails-gmail, which mentions Delete this message briefly while covering age-based thread cleanup, this page maps each delete control to what it removes so a reader can see why a whole thread went, and adds the iPhone conversation view route.",
+    "related_links": [
+      "/blog/how-to-select-all-emails-gmail.html",
+      "/blog/delete-chain-emails-gmail.html",
+      "/blog/how-to-select-multiple-emails-gmail-app.html",
+      "/blog/gmail-archive-vs-delete.html"
+    ],
+    "assets": [],
+    "verified_on": "2026-12-31",
+    "verification_kind": "source_review",
+    "product_manifest_version": "3.4.0",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "d5967fb8974d5038d9ee21d400cad24ebf56fd3d41e30fb5a3764349a61e6c3a"
   }
 }
