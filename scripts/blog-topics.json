@@ -2813,7 +2813,7 @@
     "slug": "gmail-find-large-emails-without-attachments",
     "target_query": "how to find large gmail emails without attachments",
     "eyebrow": "Gmail Storage",
-    "status": "pending",
+    "status": "published",
     "cluster": "size",
     "answer_angle": "Explain that message size includes more than downloadable files; show exclusion syntax and inspect inline media.",
     "priority": 1,

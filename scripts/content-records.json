@@ -2876,24 +2876,90 @@
     "post_sha256": null
   },
   "gmail-find-large-emails-without-attachments": {
-    "state": "draft",
+    "slug": "gmail-find-large-emails-without-attachments",
+    "state": "publish_ready",
     "intent_owner": "gmail-find-large-emails-without-attachments",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "gmail-delete-emails-by-size",
+    "target_query": "how to find large gmail emails without attachments",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-25",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2026-12-31",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "7fdee3c46bb20a4c6260425ef71f1e745cd64bf7f4ca8b0c65167685f47bda20",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "size/larger/smaller find emails by size; '-' excludes criteria; has: lists inline images separately from attachments; excluded criteria may still appear in conversations because Gmail matches messages first.",
+        "review_notes": "Fetched 2026-12-31: confirmed all four. The fetched summary showed nothing saying whether has:attachment matches inline images."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6593?hl=en",
+        "supports": "Gmail searches that return no results show related results instead.",
+        "review_notes": "Fetched 2026-12-31: sentence confirmed verbatim."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/29436?hl=en",
+        "supports": "Computer: next to Reply, More, Show original opens the full header in a new window.",
+        "review_notes": "Fetched 2026-12-31: the page says 'full header', not full message. The draft's earlier 'full message' wording was corrected, and seeing message parts there is now conditional."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "Delete moves mail to Trash; 'Delete this message' removes one message; permanent deletion after 30 days.",
+        "review_notes": "Fetched 2026-12-31: confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6584?hl=en",
+        "supports": "Personal account limit is 25 MB; over-limit attachments are removed and added as a Google Drive link.",
+        "review_notes": "Fetched 2026-12-31: confirmed."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Gmail messages and attachments including Spam and Trash count toward storage; updates can take 48-72 hours after deleting many files.",
+        "review_notes": "Fetched 2026-12-31: confirmed."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2392",
+        "supports": "cid: URLs let HTML mail refer to images carried as other parts of the same message.",
+        "review_notes": "Fetched 2026-12-31: confirmed."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2045#section-6.8",
+        "supports": "Base64 encoded data is about 33 percent larger than unencoded data.",
+        "review_notes": "Fetched 2026-12-31: confirmed."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2026-12-31",
+      "query": "how to find large gmail emails without attachments",
+      "observation": "One standard web search returned general size-search and large-attachment pages. No returned title addressed large emails without attachments, and the search summary found no source stating the -has:attachment combination.",
+      "limitation": "Titles and search summary only; result pages were not read in full."
+    },
+    "information_gain": "Gives the complementary search larger:5M -has:attachment, explains that data stored inside a message (inline pictures, base64 encoding overhead) differs from remotely loaded newsletter images, and shows how to check results including the exclusion caveat. The published how-to-find-biggest-emails-gmail and gmail-delete-emails-by-size guides cover size and has:attachment searches but not this.",
+    "overlap_check": "Compared on 2026-12-31 with docs/blog/how-to-find-biggest-emails-gmail.html and docs/blog/gmail-delete-emails-by-size.html; neither answers the without-attachments question. delete-invoice-emails-gmail uses -has:attachment only for invoices, without a size search.",
+    "limitations": [
+      "No live Gmail mailbox test was run, so what larger:5M -has:attachment returns has not been observed.",
+      "Whether has:attachment matches inline images is not established; the article says Google's operator page does not say.",
+      "Explanations of message size rely on email standards (RFC 2045, RFC 2392), not on measurements of Gmail; that remotely loaded images are not stored in the message is general email knowledge.",
+      "Google documents Show original for the full header only; finding message parts there is general knowledge and worded conditionally.",
+      "Inbox Cleaner statements were checked against scripts/product-facts.json, not an installed package.",
+      "Computer instructions only; mobile apps were not reviewed."
+    ],
     "related_links": [
       "/blog/gmail-delete-emails-by-size.html",
+      "/blog/how-to-find-biggest-emails-gmail.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html"
+      "/blog/delete-all-emails-from-one-sender-gmail.html",
+      "/blog/how-to-free-up-gmail-storage.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-save-attachments-before-delete": {
     "state": "draft",
