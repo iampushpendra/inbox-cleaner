@@ -1,0 +1,74 @@
+{
+  "state": "draft",
+  "intent_owner": "gmail-archive-vs-delete",
+  "product_manifest_version": "3.4.0",
+  "verified_on": "2027-01-01",
+  "verification_kind": "source_review",
+  "reviewer": {
+    "identity": "Claude Sonnet 5.6 (agent), independent review of the draft",
+    "kind": "agent"
+  },
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en",
+      "supports": "Archiving keeps mail under All Mail; in:archive; Move to Inbox; a reply returns an archived message to the inbox.",
+      "review_notes": "Fetched 2027-01-01 through a summarizing tool; confirmed each of these points."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6576?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android: Menu then All mail; Settings, Inbox customizations, Mail swipe actions, Change next to Right or Left swipe.",
+      "review_notes": "Fetched 2027-01-01; All mail confirmed on this URL. The numbered swipe steps were read on the en-IN version of the same page, which shows choosing Archive; choosing Delete at the same control relies on answer 2819492 listing Delete as an option."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en",
+      "supports": "Delete moves mail to Trash; recovery for up to 30 days; Delete forever and Empty Trash; deleting one message in a conversation.",
+      "review_notes": "Fetched 2027-01-01; confirmed. The fetched text did not describe a trash can icon, so that wording was removed from the article."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "Trash can be set as a swipe action on iPhone and iPad; 30-day Trash retention.",
+      "review_notes": "Fetched 2027-01-01; confirmed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DiOS",
+      "supports": "iPhone and iPad: Settings, Inbox customizations, Mail swipe actions, Right swipe or Left swipe.",
+      "review_notes": "Fetched 2027-01-01; path confirmed. It says a swipe archives by default unless the removal preference was changed."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/2819492?hl=en&co=GENIE.Platform%3DAndroid",
+      "supports": "Android General settings Swipe actions; redesigned Inbox settings with Mail swipe actions including Delete; Default notification action.",
+      "review_notes": "Fetched 2027-01-01 through a summarizing tool; confirmed. The page describes the redesigned settings as rolling out. The article states no Android swipe default."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/16594169?hl=en",
+      "supports": "Replies to a muted conversation skip the inbox and go to the archive, with exceptions for messages sent only to you, to your Google Group, or adding you to To or Cc.",
+      "review_notes": "Fetched 2027-01-01; confirmed. The draft omitted the exceptions, now added to the FAQ and its JSON-LD."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/9312312?hl=en",
+      "supports": "Gmail messages and attachments, including Spam and Trash, count toward storage; the figure can take 48-72 hours to update after deleting many files.",
+      "review_notes": "Fetched 2027-01-01; confirmed. That archived mail counts is an inference from all Gmail messages counting."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "in:archive and larger:10M syntax.",
+      "review_notes": "Fetched 2027-01-01; both operators confirmed."
+    }
+  ],
+  "assets": [],
+  "limitations": [
+    "Documentation review only: no live mailbox or device run. Menu labels can differ by app version.",
+    "Extension statements were compared with scripts/product-facts.json (3.4.0, unreleased; store version 3.2.1). The installed store package was not checked.",
+    "Competitor check was partial: Stony Brook IT, SlashGear and Android Central pages were fetched; other search results were not opened."
+  ],
+  "information_gain": "Compared with the currently published version of this guide, adds device-specific steps to stop a Gmail swipe from archiving, the notification action setting, and a direct storage answer. Of the competing pages fetched, Stony Brook IT and SlashGear showed no swipe setting and Android Central covered only an older on/off toggle.",
+  "related_links": [
+    "/blog/how-to-select-all-emails-gmail.html",
+    "/blog/delete-all-emails-from-one-sender-gmail.html",
+    "/blog/how-to-free-up-gmail-storage.html",
+    "/blog/gmail-delete-one-email-not-whole-conversation.html",
+    "/blog/how-to-permanently-delete-gmail-emails.html"
+  ],
+  "verdict": "publish",
+  "verdict_reason": "The Gmail claims match the help pages fetched today after corrections, and the refresh adds a swipe-setting fix the published version lacks."
+}
