@@ -2430,24 +2430,83 @@
     "post_sha256": null
   },
   "gmail-selected-emails-count-wrong": {
-    "state": "draft",
+    "slug": "gmail-selected-emails-count-wrong",
+    "state": "publish_ready",
     "intent_owner": "gmail-selected-emails-count-wrong",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "target_query": "why does gmail show a different number of selected emails",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-22",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2027-01-01",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "d395a2555849c82eb1c13f9b1b579e34e45ce4d50b5a3194e1aa77f302871140",
+    "sources": [
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Conversation view groups replies ('Gmail groups their responses together in conversations'); with it off each email shows separately; a conversation breaks when the subject changes or it passes 100 emails; computer setting path Settings > See all settings > Conversation View > Save Changes.",
+        "review_notes": "Fetched 2027-01-01 through the web-fetch tool. Confirmed the quoted grouping fragment, the separate-display wording, the 100-email and subject-change split and the setting path."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Selection notice counts conversations on the current page, example 'All 50 conversations on this page are selected. Select all 2,000 conversations in Inbox.'; link extends the selection; Delete this message via More next to Reply; Trash recovery up to 30 days.",
+        "review_notes": "Fetched 2027-01-01. Confirmed the notice description and example, the Delete this message steps and the 30-day statement, including that mail can be deleted permanently from Trash."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android app: Select all; 'By default, Gmail selects up to 50 messages to delete'; scroll to the top and tap Select all again for 50 more.",
+        "review_notes": "Fetched 2027-01-01. Confirmed the quote and the repeat step. The page does not say how multi-email conversations are counted, so the draft's claim that the app counts messages instead of conversations was removed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone and iPad app: same Select all steps and the 50-message default.",
+        "review_notes": "Fetched 2027-01-01. Confirmed the same quote and repeat step."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "Negative search operators can still return conversations with excluded criteria because Gmail matches messages first; -is:starred example.",
+        "review_notes": "Fetched 2027-01-01. Confirmed the opening sentence and the example. The draft's quoted phrase 'identifies matching messages first' was changed to a paraphrase."
+      }
     ],
-    "information_gain": null,
+    "product_source_review": {
+      "files": [
+        "scripts/product-facts.json",
+        "content.js"
+      ],
+      "observation": "Product facts: counts are Gmail conversation/result counts, not bytes; published store version 3.2.1, repository 3.4.0 unreleased. A search of content.js found no tilde character, so the draft's tilde claim was removed.",
+      "limitation": "The installed Chrome Web Store package was not inspected."
+    },
+    "serp_review": {
+      "checked_on": "2027-01-01",
+      "query": "why does Gmail show a different number of selected emails conversations vs messages count",
+      "observation": "Results were mostly Mozilla forum and bug pages, a university count article, select-all how-tos and one third-party analytics FAQ about Gmail counting threads.",
+      "limitation": "One standard web search; result pages were not opened and this is not a Google ranking capture."
+    },
+    "information_gain": "A table separating the numbers a reader may be comparing (page notice, all-conversations link, conversation view off, app Select all, other tools) by unit, plus a labelled synthetic example showing 3 selected conversations, 5 matching emails and 8 emails inside the selection.",
+    "overlap_check": "Compared on 2027-01-01: how-to-select-all-emails-gmail covers page versus all results and the app's 50 default but not why selected counts differ from email counts; gmail-delete-one-email-not-whole-conversation covers deleting within a thread; gmail-deleting-emails-number-not-going-down covers totals after deletion. This draft links to all three.",
+    "limitations": [
+      "Documentation and source review only. No live Gmail mailbox test was run; the mixed-conversation table is synthetic and labelled as such.",
+      "Google documents the notice unit through its description and example, not as a formal rule for every view.",
+      "Google's app pages do not say how multi-email conversations are counted, and the article says so.",
+      "That a conversation-level action covers every email in it is presented as a precaution, not a tested behaviour.",
+      "The released 3.2.1 extension package was not inspected."
+    ],
     "related_links": [
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/delete-all-emails-from-one-sender-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
+      "/blog/how-to-delete-old-emails-gmail.html",
+      "/blog/gmail-delete-one-email-not-whole-conversation.html",
+      "/blog/gmail-deleting-emails-number-not-going-down.html",
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/delete-all-emails-from-one-sender-gmail.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-select-all-conversations-desktop-site-mobile": {
     "state": "draft",

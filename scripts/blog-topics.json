@@ -2316,7 +2316,7 @@
     "slug": "gmail-selected-emails-count-wrong",
     "target_query": "why does gmail show a different number of selected emails",
     "eyebrow": "Gmail Selection",
-    "status": "pending",
+    "status": "published",
     "cluster": "selection",
     "answer_angle": "Explain messages versus conversations with a mixed-thread example and an explicit selection scope.",
     "priority": 1,
