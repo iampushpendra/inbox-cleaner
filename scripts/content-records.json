@@ -3510,24 +3510,82 @@
     "post_sha256": null
   },
   "gmail-storage-warning-wrong-account": {
-    "state": "draft",
+    "slug": "gmail-storage-warning-wrong-account",
+    "state": "publish_ready",
     "intent_owner": "gmail-storage-warning-wrong-account",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "gmail-mailbox-full-cant-receive-emails",
+    "target_query": "why does gmail show storage full for a different google account",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-27",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2027-01-01",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "4d167a5fd35f9f0eeee2dda3bb48b33b5bbb4c3fddc4988fdbd16d0c61280146",
+    "sources": [
+      {
+        "url": "https://support.google.com/googleone/answer/9312312?hl=en",
+        "supports": "Each Google Account's storage is shared across Gmail, Drive and Photos. Spam and Trash count. Totals can take up to 48\u201372 hours to update. Content is eligible for deletion after 2 years over quota, with notice.",
+        "review_notes": "Fetched 2027-01-01: confirmed the shared-storage, per-account, Spam and Trash, 48\u201372 hour and 2-year statements."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6374270?hl=en",
+        "supports": "At the storage limit Gmail can't send or receive, and messages sent to you go back to the sender. Trash and Spam count until cleared.",
+        "review_notes": "Fetched 2027-01-01: confirmed 'Messages sent to you go back to the sender', the Trash and Spam statement, the 48\u201372 hour update time and the 2-year statement."
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/1721977?hl=en&co=GENIE.Platform%3DDesktop",
+        "supports": "Switch accounts from the profile menu. The default account is often the first signed in. The mobile default varies by operating system and app.",
+        "review_notes": "Fetched 2027-01-01: confirmed all three. The page does not say which account a storage link opens."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9004014?hl=en",
+        "supports": "Family group members keep their own Google Account storage. An upgraded plan adds a pool the family group shares.",
+        "review_notes": "Fetched 2027-01-01: the page's example is now an 85 GB shared pool on a 100 GB plan, not 100 GB shared. Corrected the article and removed the figure."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/10957?hl=en",
+        "supports": "Automatic forwarding sends all new messages to another address, except spam.",
+        "review_notes": "Fetched 2027-01-01: confirmed, and added the spam exception. The page does not discuss storage warning emails."
+      },
+      {
+        "url": "https://support.google.com/googleone/answer/9080668?hl=en",
+        "supports": "Google Workspace accounts are ineligible for Google One.",
+        "review_notes": "Fetched 2027-01-01: confirmed the sentence 'Google Workspace accounts are ineligible for Google One.'"
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2027-01-01",
+      "query": "why does gmail show storage full for a different google account",
+      "observation": "One standard web search returned mainly variants of Google's storage help pages, a Google Account community thread about a warning that did not match the account page, a Mozilla support thread and an AARP article.",
+      "limitation": "Result pages other than the community thread were not opened, and the thread's answers were truncated. Not a Google ranking capture."
+    },
+    "information_gain": "A where-you-saw-it table that identifies which account a storage warning concerns (bounce, forwarded mail, another signed-in account, phone app, family pool, work or school account), with how to confirm and what not to do. The published hub and storage-not-updating guides each have only one row about the wrong account.",
+    "overlap_check": "Compared on 2027-01-01 with the hub, storage-not-updating-after-deleting and what-happens-when-gmail-storage-full: none answers which account a warning is about. The bounce case is covered in depth by gmail-recipient-inbox-full-bounce, which the draft now links.",
+    "product_claims_check": "Checked against scripts/product-facts.json: Trash only, open Gmail tab in desktop Chrome, counts not sizes. No account safeguard is claimed. Date, size, category and starred limits are worded as not to be relied on in the installed version, since the store release is 3.2.1.",
+    "limitations": [
+      "Documentation review only. No live multi-account, phone app, forwarding, family-plan or bounce test, and no screenshots.",
+      "No Google source was found or checked for which account a storage warning link opens.",
+      "Whether Google's storage warning emails are forwarded was not tested.",
+      "The phone app banner row (selected account) is practical guidance, not a documented statement.",
+      "Released extension 3.2.1 behaviour was not tested."
+    ],
     "related_links": [
       "/blog/gmail-mailbox-full-cant-receive-emails.html",
+      "/blog/gmail-recipient-inbox-full-bounce.html",
+      "/blog/gmail-storage-not-updating-after-deleting.html",
+      "/blog/gmail-storage-upgrade-vs-cleanup.html",
+      "/blog/how-to-free-up-gmail-storage.html",
       "/blog/how-to-select-all-emails-gmail.html",
       "/blog/delete-all-emails-from-one-sender-gmail.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-storage-full-google-photos-first": {
     "state": "draft",

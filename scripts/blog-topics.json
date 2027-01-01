@@ -3239,7 +3239,7 @@
     "slug": "gmail-storage-warning-wrong-account",
     "target_query": "why does gmail show storage full for a different google account",
     "eyebrow": "Gmail Storage",
-    "status": "pending",
+    "status": "published",
     "cluster": "storage",
     "answer_angle": "An account identity checklist before buying storage or deleting mail; do not imply extension multi-account safeguards are shipped.",
     "priority": 1,
