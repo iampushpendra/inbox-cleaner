@@ -1,0 +1,66 @@
+{
+  "slug": "gmail-sort-by-oldest-first",
+  "state": "draft",
+  "intent_owner": "gmail-sort-by-oldest-first",
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/9259955?hl=en",
+      "supports": "Point to the numbers above the inbox and click Oldest or Newest; 'To see the oldest messages first, click Oldest.'",
+      "review_notes": "Fetched 2027-01-01. Confirmed the quoted sentence and the 1-42 of 42 style count. The page says nothing about search results and says its instructions are primarily for web."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "Search results can be ordered by Most relevant or Most recent.",
+      "review_notes": "Fetched 2027-01-01. Confirmed both options; no oldest option is mentioned."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7190?hl=en",
+      "supports": "before:, older_than: and larger: operators; Gmail matches individual messages, so conversations can include non-matching mail.",
+      "review_notes": "Fetched 2027-01-01. Confirmed the operators. The conversation note is written about excluded (negative) criteria; the article applies it to date searches with 'can'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/5900?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "Conversation view groups replies and is turned off under Settings, See all settings, Conversation View, Save Changes.",
+      "review_notes": "Fetched 2027-01-01. Confirmed the steps. The effect of a recent reply on an old thread's position is not stated; the article says 'may'."
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DDesktop",
+      "supports": "Select box covers the current page, a notification link selects all, Delete moves mail to Trash for up to 30 days.",
+      "review_notes": "Fetched 2027-01-01. Confirmed the steps and the 30-day statement."
+    },
+    {
+      "url": "https://www.gtricks.com/gmail/how-to-sort-emails-in-gmail-by-oldest-quick-tip/",
+      "supports": "A reader said Oldest does not reverse the rows and the author agreed; another reader said the option does not work in a filtered search.",
+      "review_notes": "Fetched 2027-01-01. Confirmed Mark Saltzman's comment, Karrar Haider's reply and Scott's filtered-search comment. These are reader comments, attributed as such."
+    },
+    {
+      "url": "https://www.techjunkie.com/how-to-sort-gmail-oldest-to-newest/",
+      "supports": "The Gmail mobile app does not offer the Oldest option.",
+      "review_notes": "Fetched 2027-01-01. Confirmed the sentence; third-party claim, attributed in the text."
+    },
+    {
+      "url": "https://www.getinboxzero.com/blog/post/how-to-find-oldest-emails-in-gmail",
+      "supports": "Says the Oldest dropdown can be used within search results.",
+      "review_notes": "Fetched 2027-01-01. Confirmed the statement; it also says the mobile apps lack the feature."
+    }
+  ],
+  "limitations": [
+    "Documentation and source review only. No live Gmail mailbox test was run.",
+    "Row order within the Oldest page, and availability in search results and the mobile app, rest on third-party reports.",
+    "Google's help pages do not say whether the Oldest choice appears on search results.",
+    "The year-by-year search table is an illustrative example.",
+    "The installed Chrome Web Store package was not inspected."
+  ],
+  "information_gain": "Compared with the short 'find my oldest email' steps in how-long-does-gmail-keep-emails, adds that the oldest message may be at the bottom of the Oldest page, separates lists from search results and the phone app, and gives a year-narrowing before: method for reaching the first email.",
+  "related_links": [
+    "/blog/how-to-delete-emails-older-than-a-year-gmail.html",
+    "/blog/how-to-delete-old-emails-gmail.html",
+    "/blog/gmail-older-than-not-working.html",
+    "/blog/gmail-archive-vs-delete.html",
+    "/blog/how-long-does-gmail-keep-emails.html",
+    "/blog/gmail-delete-one-email-not-whole-conversation.html"
+  ],
+  "assets": [],
+  "verdict": "publish",
+  "verdict_reason": "It answers a distinct sorting question with a bottom-of-page caveat and search and mobile fallbacks that the published guides do not cover, and its claims are supported by sources fetched today or attributed as third-party reports."
+}
