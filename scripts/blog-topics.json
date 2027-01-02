@@ -2435,7 +2435,7 @@
     "slug": "gmail-change-page-size-before-cleanup",
     "target_query": "how to change gmail page size before cleaning up emails",
     "eyebrow": "Gmail Selection",
-    "status": "pending",
+    "status": "published",
     "cluster": "selection",
     "answer_angle": "Show the tested setting and explain why changing page size does not select every matching conversation.",
     "priority": 1,

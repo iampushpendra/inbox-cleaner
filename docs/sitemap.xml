@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://inbox-cleaner.vercel.app/</loc></url>
-  <url><loc>https://inbox-cleaner.vercel.app/blog/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://inbox-cleaner.vercel.app/blog/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/privacy.html</loc></url>
   <url><loc>https://inbox-cleaner.vercel.app/tools/gmail-cleanup-search-builder/</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/tools/gmail-storage-troubleshooter/</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/tools/gmail-filter-generator/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://inbox-cleaner.vercel.app/blog/gmail-change-page-size-before-cleanup.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/blog/gmail-selected-emails-count-wrong.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/blog/gmail-sort-by-oldest-first.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://inbox-cleaner.vercel.app/blog/gmail-storage-warning-wrong-account.html</loc><lastmod>2027-01-01</lastmod></url>

@@ -2599,24 +2599,89 @@
     "post_sha256": null
   },
   "gmail-change-page-size-before-cleanup": {
-    "state": "draft",
+    "slug": "gmail-change-page-size-before-cleanup",
+    "state": "publish_ready",
     "intent_owner": "gmail-change-page-size-before-cleanup",
-    "product_manifest_version": "3.2.1",
-    "sources": [],
-    "assets": [],
+    "hub_slug": "how-to-select-all-emails-gmail",
+    "target_query": "how to change gmail page size before cleaning up emails",
+    "product_manifest_version": "3.4.0",
+    "drafted_on": "2026-11-23",
+    "drafted_by": {
+      "identity": "Claude Opus 5.5 scheduled editorial draft job (Claude Code)",
+      "kind": "agent"
+    },
     "verification_kind": "source_review",
-    "verified_on": null,
-    "limitations": [
-      "Legacy publication or editorial brief does not establish an evidence review. No live mailbox verification recorded."
+    "verified_on": "2027-01-02",
+    "reviewer": {
+      "identity": "Claude (sonnet) separate source review session",
+      "kind": "agent"
+    },
+    "post_sha256": "a2801029eeb89e814cec204824594b133bac7aff31945c6d79b92a595cc4b168",
+    "sources": [
+      {
+        "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-is-slow-for-my-users?hl=en",
+        "supports": "Settings > See all settings; scroll to Maximum page size; select the number of messages to show on a page; Save Changes. Showing fewer messages per page makes Gmail load more quickly.",
+        "review_notes": "Fetched 2027-01-02. Steps and the speed advice confirmed; page shows last updated 2026-12-17. It lists no values, default or tab name."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/6562?hl=en",
+        "supports": "Settings > See all settings, and Save Changes at the bottom of each settings page.",
+        "review_notes": "Fetched 2027-01-02. Confirmed. Page size is not mentioned."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en",
+        "supports": "The Select box selects messages on the current page; a notification link extends to all conversations; Trash keeps messages up to 30 days.",
+        "review_notes": "Fetched the desktop variant (co=GENIE.Platform=Desktop) on 2027-01-02. Current-page wording, the 50 and 2,000 notice example and 30-day Trash confirmed. That page size affects only the first stage is an inference."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/5900?hl=en",
+        "supports": "Conversation view can be turned off under See all settings; conversations break on a subject change or past 100 emails.",
+        "review_notes": "Fetched 2027-01-02. Both confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7190?hl=en",
+        "supports": "Negative operators such as -is:starred can still return conversations containing excluded messages.",
+        "review_notes": "Fetched 2027-01-02. Confirmed."
+      },
+      {
+        "url": "https://it.stonybrook.edu/help/kb/selecting-all-messages-from-search",
+        "supports": "Default page size is 50 and a Gmail setting extends it to 100.",
+        "review_notes": "Fetched 2027-01-02. Both figures confirmed; page dated 2025-11-17. University help page, not Google."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android Select all picks up to 50 messages by default.",
+        "review_notes": "Fetched 2027-01-02. Confirmed."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DiOS",
+        "supports": "iPhone Select all picks up to 50 messages by default.",
+        "review_notes": "Fetched 2027-01-02. Confirmed."
+      }
     ],
-    "information_gain": null,
+    "serp_review": {
+      "checked_on": "2027-01-02",
+      "query": "how to change Gmail page size conversations per page before deleting emails",
+      "observation": "One standard web search returned mostly third-party how-tos giving the settings path and page-size values, with disagreement on the default.",
+      "limitation": "Result pages were not opened; based on the search tool's titles and summary. Not a Google ranking capture."
+    },
+    "information_gain": "Published guides mention page size only in passing (50 default, set to 100 for fewer rounds). This page gives the steps to change it, a table of which cleanup jobs it helps, its use as a cap on a current-page batch, and why a page of conversations is not a fixed number of emails.",
+    "overlap_check": "Compared on 2027-01-02 with how-to-select-all-emails-gmail, gmail-select-all-conversations-not-showing and gmail-bulk-delete-not-working in docs/blog. None gives the steps to change Maximum page size.",
+    "limitations": [
+      "Documentation review only; no live mailbox or settings test. The brief's request to show a tested setting is not met, and the article says no setting test is claimed.",
+      "The 50 default and 100 maximum come from a Stony Brook University page, not from Google.",
+      "The decision table and batch-cap advice are inferences from the documented two-stage selection and were not tested.",
+      "The phone-app answer reflects only that the checked Google pages do not describe the setting in the app.",
+      "The extension paragraph was checked against scripts/product-facts.json (repository 3.4.0 unreleased, store 3.2.1), not against an installed package."
+    ],
     "related_links": [
       "/blog/how-to-select-all-emails-gmail.html",
+      "/blog/gmail-select-all-conversations-not-showing.html",
+      "/blog/gmail-bulk-delete-not-working.html",
       "/blog/delete-all-emails-from-one-sender-gmail.html",
       "/blog/gmail-archive-vs-delete.html"
     ],
-    "reviewer": null,
-    "post_sha256": null
+    "assets": []
   },
   "gmail-auto-delete-emails-after-30-days": {
     "state": "draft",
