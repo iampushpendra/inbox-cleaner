@@ -2374,7 +2374,7 @@
     "slug": "gmail-select-all-search-results-keyboard",
     "target_query": "how to select gmail search results with keyboard shortcuts",
     "eyebrow": "Gmail Selection",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "answer_angle": "Explain enabled shortcut prerequisites and current-page versus all-results scope with a reproducible keyboard sequence.",
     "priority": 1,
@@ -2397,7 +2397,8 @@
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail",
       "gmail-archive-vs-delete"
-    ]
+    ],
+    "deferred_reason": "The core answer, a reproducible keyboard sequence and how far * a selects, is not documented by Google and was not tested live, which the topic brief requires before publication."
   },
   {
     "slug": "gmail-delete-search-results-keep-coming-back",
