@@ -2227,7 +2227,7 @@
     "slug": "gmail-mobile-vs-desktop-bulk-delete",
     "target_query": "gmail mobile vs desktop bulk delete which is faster",
     "eyebrow": "Gmail Tips",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "priority": 1,
     "evidence_basis": "adjacent_cluster",
@@ -2250,7 +2250,8 @@
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail",
       "gmail-archive-vs-delete"
-    ]
+    ],
+    "deferred_reason": "Published guides (chiefly how-to-select-multiple-emails-gmail-app, how-to-select-all-emails-gmail and how-to-bulk-delete-gmail-emails) already say the app works in batches of 50 while a computer can select every match, and the only addition here is an untimed, untested action-count table that is too thin for a separate page."
   },
   {
     "slug": "how-long-does-bulk-delete-take-gmail",
