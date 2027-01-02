@@ -2345,7 +2345,7 @@
     "slug": "gmail-select-all-conversations-desktop-site-mobile",
     "target_query": "can i use gmail desktop site on my phone to select all conversations",
     "eyebrow": "Gmail Selection",
-    "status": "pending",
+    "status": "deferred",
     "cluster": "selection",
     "answer_angle": "Test browser desktop mode separately from native apps; state observed limits and give a real desktop handoff.",
     "priority": 1,
@@ -2368,7 +2368,8 @@
       "how-to-select-all-emails-gmail",
       "delete-all-emails-from-one-sender-gmail",
       "gmail-archive-vs-delete"
-    ]
+    ],
+    "deferred_reason": "The article's main question is still unanswered because the brief requires testing on a phone before publication and no such test has been run."
   },
   {
     "slug": "gmail-select-all-search-results-keyboard",
