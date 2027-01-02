@@ -1333,42 +1333,70 @@
     ]
   },
   "delete-bank-statement-emails-safely-gmail": {
-    "state": "evidence_checked",
+    "state": "publish_ready",
     "intent_owner": "delete-bank-statement-emails-safely-gmail",
-    "product_manifest_version": "3.3.1",
-    "verified_on": "2026-10-26",
+    "product_manifest_version": "3.4.0",
+    "verified_on": "2027-01-02",
     "verification_kind": "source_review",
     "reviewer": {
-      "identity": "Codex /root/content_refresh source review; /root/content_review independent static and procedural spot review; /root original-five review; 2026-10-26 re-review by DeepSeek V4.1 Flash Free (agent): product claims checked against repository version 3.3.1 and the published 3.2.1 sender query; cited Google Help pages re-fetched; static review, no live mailbox run",
+      "identity": "Claude (sonnet) separate source review session",
       "kind": "agent"
     },
-    "post_sha256": "77d9b531779329504dec7f6573dfc83ca9cc421bfaec62da87e082b8c4d8474a",
     "sources": [
       {
         "url": "https://support.google.com/mail/answer/7190?hl=en",
-        "supports": "Native search syntax and mixed-conversation limits where relevant.",
-        "review_notes": "Substantive source-reviewed rewrite or earlier refresh reviewed in the complete URL disposition inventory; no live semantics guarantee."
+        "supports": "from:, subject:, has:attachment, filename:, before:, negative operators and the caveat that excluded messages may appear in conversations.",
+        "review_notes": "Fetched 2027-01-02; confirmed the listed operators and the negative-operator conversation caveat. The combined queries were not run."
       },
       {
         "url": "https://support.google.com/mail/answer/7401?hl=en",
-        "supports": "Selection, Trash and recovery boundaries where relevant.",
-        "review_notes": "Reader-facing removal scope and recovery caveats checked; article-specific official references remain in visible text."
+        "supports": "Selecting a page and all matching conversations, deleting one message in a conversation, 30-day Trash recovery.",
+        "review_notes": "Fetched 2027-01-02; confirmed the Select box, the select-all-conversations link, More > Delete this message, moving mail out of Trash and the 30-day limit."
+      },
+      {
+        "url": "https://support.google.com/mail/answer/7401?hl=en&co=GENIE.Platform%3DAndroid",
+        "supports": "Android: touch and hold messages then Delete; a Select all box exists.",
+        "review_notes": "Fetched 2027-01-02; confirmed both. Corrected the draft, which had implied the app only supports individual picks. iPhone steps were not checked and are not claimed."
+      },
+      {
+        "url": "https://www.regions.com/help/online-banking-help/login-and-security/managing-customer-profile/how-to-change-your-email-address",
+        "supports": "Example of replacing the email address held by a bank.",
+        "review_notes": "Fetched 2027-01-02; confirmed edit steps in Online Banking. The page does not mention removing an address."
+      },
+      {
+        "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069687.html",
+        "supports": "Example of replacing the bank email address; alert addresses are updated separately.",
+        "review_notes": "Fetched 2027-01-02; confirmed both. The page does not explain removing the email address."
+      },
+      {
+        "url": "https://www.regions.com/help/online-banking-help/manage-accounts/enrolling-in-online-statements/Can-I-switch-back-to-paper-statements",
+        "supports": "Unenrolling ends online statement access immediately, paper statements resume, fees may apply.",
+        "review_notes": "Fetched 2027-01-02; confirmed, including the advice to save statements first and that fees depend on the account."
+      },
+      {
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+        "supports": "US tax record periods from 3 years to indefinitely, and that insurers or creditors may require longer.",
+        "review_notes": "Fetched 2027-01-02; confirmed both. General record guidance, not specific to bank emails."
       }
     ],
-    "assets": [
-      "internal/superpowers/plans/seo-content-review-report.md"
-    ],
+    "assets": [],
     "limitations": [
-      "Historical URL retained; source/static review only, not a verified live Gmail walkthrough, installed-package certification or competitor test.",
-      "This record is evidence_checked, not permission for future publication or a changed refresh. A fresh matching readiness review is required by the manual publisher.",
-      "Re-reviewed 2026-10-26 against repository version 3.3.1; the published Chrome Web Store build is 3.2.1, whose sender query and Trash behavior match this article's claims."
+      "Documentation review only: no search, selection or deletion was run in a live mailbox, so the brief's tested native example was not produced.",
+      "Bank examples are two US banks; other banks and countries differ. Neither bank page says whether an email address can be removed outright.",
+      "Current search results were checked through one web search summary; competing pages were not opened and live Google ranking was not observed.",
+      "The installed or published extension was not tested; product statements were checked against scripts/product-facts.json.",
+      "JSON-LD was checked by reading it, not with a validator.",
+      "post_sha256 is omitted because it was not computed."
     ],
-    "information_gain": "Answer the specific job in the target query using a tested native Gmail example; distinguish it from the cluster hub before drafting.",
+    "information_gain": "Separates attached PDF statements from attachment-free statement notices with two bounded searches and states what each can miss or wrongly include, then separates Gmail cleanup from changing the bank's email address or statement delivery.",
     "related_links": [
       "/blog/delete-all-emails-from-one-sender-gmail.html",
       "/blog/how-to-select-all-emails-gmail.html",
-      "/blog/gmail-archive-vs-delete.html"
-    ]
+      "/blog/gmail-archive-vs-delete.html",
+      "/blog/how-to-unsubscribe-from-emails-gmail.html",
+      "/blog/inbox-cleaner-setup-permissions-recovery.html"
+    ],
+    "post_sha256": "66871ff12d2b7295c8190bf3f3458f77448a5b07db8fece27ce78e2f2a8eb472"
   },
   "delete-shipping-confirmation-emails-gmail": {
     "state": "evidence_checked",
